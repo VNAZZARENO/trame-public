@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Banc du Workspace poc-2</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/atelier/jetons.css">
+  <link rel="stylesheet" href="/static/css/atelier/workspace.css">
+  <link rel="stylesheet" href="/static/css/atelier/panels.css">
+  <link rel="stylesheet" href="/static/css/atelier/tableaux-graphiques.css">
+  <style>html, body { margin: 0; height: 100%; } #racine { height: 100vh; }</style>
+</head>
+<body>
+  <div id="racine"></div>
+  <script src="/static/js/atelier/contrats.js"></script>
+  <script src="/static/js/atelier/table-render.js"></script>
+  <script src="/static/js/atelier/axis-x.js"></script>
+  <script src="/static/js/atelier/chart-render.js"></script>
+  <script src="/static/js/atelier/element-ops.js"></script>
+  <script src="/static/js/atelier/table-structure.js"></script>
+  <script src="/static/js/atelier/table-clipboard.js"></script>
+  <script src="/static/js/atelier/arrange-ops.js"></script>
+  <script src="/static/js/atelier/slide-search.js"></script>
+  <script src="/static/js/atelier/selection-pane.js"></script>
+  <script src="/static/js/atelier/slide-ops.js"></script>
+  <script src="/static/js/atelier/slide-structure.js"></script>
+  <script src="/static/js/atelier/chart-data-editor.js"></script>
+  <script src="/static/js/atelier/image-crop.js"></script>
+  <script src="/static/js/atelier/workspace-render.js"></script>
+  <script src="/static/js/atelier/workspace.js"></script>
+  <script src="/static/js/atelier/text-model.js"></script>
+  <script src="/static/js/atelier/text-editor.js"></script>
+  <script src="/static/js/atelier/format-ops.js"></script>
+  <script src="/static/js/atelier/ribbon-commands.js"></script>
+  <script src="/static/js/atelier/customize-panel.js"></script>
+  <script>
+    window.__erreurs = [];
+    document.addEventListener('dm:error', function (e) { window.__erreurs.push(e.detail); });
+    window.__envois = [];
+    // avecServeur : faux enregistrement serveur (options.saver de trame-atelier.js) qui note chaque envoi
+    window.monter = function (projet, avecServeur) {
+      try { localStorage.clear(); } catch (e) { /* stockage indisponible : sans effet sur le test */ }
+      var opts = { project: projet, lookup: {} };
+      opts.panelFactories = { customize: DeckMaker.panels.createCustomizePanel };
+      if (avecServeur) opts.saver = function (p) { window.__envois.push(p); return Promise.resolve({ ok: true, savedAt: '2026-10-19T09:00:00Z' }); };
+      window.__ws = DeckMaker.workspace.mount(document.getElementById('racine'), opts);
+      return !!window.__ws;
+    };
+    window.toasts = function () {
+      return Array.prototype.map.call(document.querySelectorAll('.dm-workspace-toast__msg'), function (t) { return t.textContent; });
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,1270 @@
+/* ══════════════════════════════════════════════════════════════════
+   GETSCREENERDATA — charte Acme AM Tools (même système que PortfolioService :
+   encre / papier / filet + quadrant indigo / teal / bordeaux / or).
+   Les anciennes variables (--gray-*, --white, --logo-*, --bg-*, --border-dark…) sont
+   conservées en alias : le reste de la feuille et les scripts en héritent sans changement.
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+    --indigo: #3b2099;
+    --indigo-fort: #2d1875;
+    --indigo-doux: #5a3db8;
+    --hausse: #028282;
+    --baisse: #96174b;
+    --or: #cc9017;
+
+    --papier: #f4f3f0;          /* fond de page, papier chaud */
+    --carte: #ffffff;           /* surface des cartes */
+    --creux: #edecea;           /* surfaces en retrait (inputs, zones inset) */
+    --encre: #17131f;           /* texte principal */
+    --encre-2: #45404f;         /* texte secondaire */
+    --encre-3: #837e8c;         /* métadonnées */
+    --estompe: #aca8b3;         /* désactivé / silencieux */
+    --filet: rgba(23, 19, 31, 0.09);
+    --filet-doux: rgba(23, 19, 31, 0.05);
+    --anneau: 0 0 0 1px rgba(23,19,31,.05), 0 1px 2px -1px rgba(23,19,31,.05), 0 2px 4px rgba(23,19,31,.03);
+
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 64px;
+
+    /* ── Alias hérités ── */
+    --logo-blue: var(--indigo);
+    --logo-green: var(--hausse);
+    --logo-yellow: var(--or);
+    --logo-red: var(--baisse);
+    --focus-ring: var(--indigo);
+
+    --primary: var(--hausse);
+    --primary-dark: #016666;
+    --primary-light: #03a3a3;
+
+    --success: var(--hausse);
+    --success-bg: color-mix(in srgb, var(--hausse) 10%, transparent);
+    --warning: var(--or);
+    --warning-bg: color-mix(in srgb, var(--or) 12%, transparent);
+    --danger: var(--baisse);
+    --danger-bg: color-mix(in srgb, var(--baisse) 10%, transparent);
+    --info-bg: color-mix(in srgb, var(--indigo) 10%, transparent);
+
+    /* Graphe courbe de taux (/bonds) : palette validée séparément (skill dataviz), pas
+       une extension de la palette catégorielle de l'app. Deux teintes seulement (courbe
+       ajustée, positions des fonds) : une troisième déclencherait un avertissement de
+       contraste avec l'or de la charte. Choisies pour mode clair et mode sombre, non
+       héritées par inversion automatique (cf. bloc [data-theme="dark"] ci-dessous). */
+    --curve-line: #0FA093;
+    --curve-held: #C42B63;
+    /* Couleur par fonds sur le nuage (2026-09-02), ordre figé FUND_E, FUND_D, FUND_H, FUND_G :
+       palette catégorielle validée (skill dataviz, ΔE deutan/protan >= 13,9, contraste >= 3:1),
+       FUND_G garde l'ancien magenta du book. Devise en couleur des points : mêmes 4 teintes
+       plus un gris pour « autre », la forme (disque / losange) sépare les deux lectures. */
+    --fund-0: #2a78d6;
+    --fund-1: #eb6834;
+    --fund-2: #4a3aa7;
+    --fund-3: #C42B63;
+    --cat-other: #8a8593;
+
+    --gray-900: var(--encre);
+    --gray-800: var(--encre);
+    --gray-700: var(--encre-2);
+    --gray-600: var(--encre-2);
+    --gray-500: var(--encre-3);
+    --gray-400: var(--estompe);
+    --gray-300: #cfccd4;
+    --gray-200: var(--filet);
+    --gray-100: var(--creux);
+    --gray-50: var(--papier);
+    --white: var(--carte);
+
+    --bg-body: var(--papier);
+    --bg-sidebar: var(--papier);
+    --bg-card: var(--carte);
+    --bg-card-hover: var(--creux);
+    --bg-elevated: var(--carte);
+    --border-dark: var(--filet);
+
+    --shadow-sm: var(--anneau);
+    --shadow: var(--anneau);
+    --shadow-md: 0 4px 6px -1px rgba(23,19,31,.08), 0 2px 4px -2px rgba(23,19,31,.06);
+    --shadow-lg: 0 10px 15px -3px rgba(23,19,31,.10), 0 4px 6px -4px rgba(23,19,31,.08);
+}
+
+/* ===== MODE SOMBRE : nuit indigo (mêmes valeurs que PortfolioService) ===== */
+[data-theme="dark"] {
+    --indigo: #a290df;
+    --indigo-fort: #846dd5;
+    --indigo-doux: #c3b8ea;
+    --hausse: #2dd4bf;
+    --baisse: #f472b6;
+    --or: #fbbf24;
+
+    --papier: #131019;
+    --carte: #1a1622;
+    --creux: #100d16;
+    --encre: #f2f0f6;
+    --encre-2: #c2bdcc;
+    --encre-3: #8b8598;
+    --estompe: #5f5a6b;
+    --filet: rgba(242, 240, 246, 0.09);
+    --filet-doux: rgba(242, 240, 246, 0.05);
+    --anneau: 0 0 0 1px rgba(242,240,246,.07);
+
+    --primary-dark: #14b8a6;
+    --primary-light: #5eead4;
+    --gray-300: #4a4556;
+    --bg-card-hover: #221d2c;
+    --bg-elevated: #241f2e;
+
+    /* Mêmes teintes qu'en mode clair : la validation du skill dataviz porte sur les deux
+       modes avec ces valeurs (ΔE deutan 8,7, contraste > 3:1 sur les deux fonds). */
+    --curve-line: #0FA093;
+    --curve-held: #C42B63;
+    --fund-0: #3987e5;
+    --fund-1: #d95926;
+    --fund-2: #9085e9;
+    --fund-3: #e0578a;
+    --cat-other: #8b8598;
+
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,.4), 0 2px 4px -2px rgba(0,0,0,.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.4), 0 4px 6px -4px rgba(0,0,0,.4);
+}
+html.sidebar-collapsed { --sidebar-width: var(--sidebar-collapsed-width); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    font-family: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--papier);
+    color: var(--encre);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+/* chiffres : mono tabulaire partout */
+.numeric, .data-table td.numeric, .table-header .meta-value, .top-bar .meta-value, .facet-count, .ph-kpi-value { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }   /* .meta-value en mono seulement dans les en-têtes (compteurs, dates) : en prose (légende, notes) il reste en Schibsted */
+
+/* scrollbars discrètes */
+* { scrollbar-width: thin; scrollbar-color: var(--gray-300) transparent; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* SIDEBAR : même fond que le canvas, seul le filet sépare (pattern ATS / PortfolioService).
+   Repliable : html.sidebar-collapsed réduit --sidebar-width à 64 px, ne garde que les icônes
+   (titre des entrées en infobulle), état mémorisé dans localStorage (screener-sidebar). */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--papier);
+    border-right: 1px solid var(--filet);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: width 0.15s ease, transform 0.2s ease;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--filet-doux);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 59px;
+}
+.side-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; min-width: 0; }
+.logo-squares { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; flex-shrink: 0; }
+.logo-square { width: 10px; height: 10px; border-radius: 2.5px; }
+.logo-square.blue { background: var(--indigo); }
+.logo-square.teal { background: var(--hausse); }
+.logo-square.gold { background: var(--or); }
+.logo-square.red { background: var(--baisse); }
+.logo-text { font-size: 12px; font-weight: 700; letter-spacing: 2.6px; color: var(--encre); white-space: nowrap; }
+.logo-back { font-size: 11px; color: var(--estompe); white-space: nowrap; }
+
+.sidebar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.theme-toggle, .sidebar-collapse {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 1px solid var(--filet);
+    background: var(--carte);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--encre-2);
+    transition: background 0.13s ease, transform 0.13s ease;
+    flex-shrink: 0;
+}
+.theme-toggle:hover, .sidebar-collapse:hover { background: var(--creux); }
+.theme-toggle:active, .sidebar-collapse:active { transform: scale(0.94); }
+.theme-toggle:focus-visible, .sidebar-collapse:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.theme-toggle svg, .sidebar-collapse svg { width: 15px; height: 15px; }
+.theme-toggle .icon-moon { display: block; }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+.sidebar-collapse svg { transition: transform 0.15s ease; }
+html.sidebar-collapsed .sidebar-collapse svg { transform: rotate(180deg); }
+
+.sidebar-nav { flex: 1; padding: 14px 12px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+.nav-section { margin-bottom: 14px; }
+.nav-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--estompe);
+    padding: 0 10px;
+    margin-bottom: 5px;
+    white-space: nowrap;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--encre-3);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: background 0.1s ease, color 0.06s ease;
+    cursor: pointer;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    white-space: nowrap;
+    margin-bottom: 2px;
+}
+.nav-item:hover { background: color-mix(in srgb, var(--encre-2) 8%, transparent); color: var(--encre-2); }
+.nav-item.active { background: color-mix(in srgb, var(--primary) 13%, transparent); color: var(--primary); font-weight: 700; }
+.nav-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.nav-icon, .nav-item svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; flex-shrink: 0; }
+.sidebar-footer { padding: 12px 16px; border-top: 1px solid var(--filet-doux); }
+
+/* Replié : icônes seules, centrées ; en-tête empilé (carrés, puis les deux boutons). */
+html.sidebar-collapsed .sidebar-header { flex-direction: column; padding: 12px 8px; gap: 8px; }
+html.sidebar-collapsed .side-logo > span:last-child, html.sidebar-collapsed .nav-section-title, html.sidebar-collapsed .nav-label { display: none; }   /* les carrés (premier span) restent visibles */
+html.sidebar-collapsed .sidebar-actions { flex-direction: column; }
+html.sidebar-collapsed .sidebar-nav { padding: 10px 8px; }
+html.sidebar-collapsed .nav-item { justify-content: center; padding: 9px 0; }
+html.sidebar-collapsed .sidebar-footer { padding: 12px 8px; }
+
+/* Mobile : barre hors écran, bouton hamburger ; .sidebar.open la fait glisser. */
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 101;
+    padding: 8px;
+    background: var(--carte);
+    border: 1px solid var(--filet);
+    border-radius: 8px;
+    color: var(--encre-2);
+    cursor: pointer;
+}
+.mobile-menu-toggle svg { width: 18px; height: 18px; display: block; }
+
+/* MAIN */
+.main { margin-left: var(--sidebar-width); min-height: 100vh; min-width: 0; background: var(--papier); transition: margin-left 0.15s ease; }
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 24px 12px;
+}
+.page-title { font-size: 17px; font-weight: 600; color: var(--encre); letter-spacing: -0.02em; }
+.page-subtitle { font-size: 12.5px; color: var(--encre-3); margin-top: 4px; }
+.top-bar-right { display: flex; align-items: center; gap: 8px; }
+.main-content { padding: 4px 24px 24px; }
+
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); width: 260px; }
+    .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+    html.sidebar-collapsed .sidebar { width: 260px; }
+    .main { margin-left: 0; }
+    .mobile-menu-toggle { display: flex; }
+    .top-bar { padding-left: 60px; }
+}
+
+/* BUTTONS */
+.btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.13s ease, transform 0.13s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: #ffffff; }
+.btn-primary:hover { background: var(--primary-dark); }
+[data-theme="dark"] .btn-primary { color: #0c2b28; }
+.btn-secondary { background: var(--carte); color: var(--encre-2); box-shadow: var(--anneau); }
+.btn-secondary:hover { background: var(--creux); }
+.btn-ghost { background: transparent; color: var(--indigo); padding: 7px 12px; }
+.btn-ghost:hover { background: color-mix(in srgb, var(--indigo) 9%, transparent); transform: none; }
+.btn-danger { background: var(--baisse); color: #ffffff; }
+.btn-sm { padding: 6px 11px; font-size: 12px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }   /* « Précédente » en page 1 doit se lire comme inactif */
+.btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* INPUTS */
+.input-search {
+    border: 1px solid var(--filet);
+    background: var(--carte);
+    color: var(--encre);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    min-width: 220px;
+    font-family: inherit;
+    transition: border-color 0.13s, box-shadow 0.13s;
+}
+.input-search:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent); }
+input, select, textarea, button { accent-color: var(--primary); }
+
+/* BADGES */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--gray-100);
+    color: var(--gray-700);
+}
+[data-theme="dark"] .badge { background: var(--bg-elevated); color: var(--gray-700); }
+
+/* SCREEN CARDS */
+/* Dashboard : cartes groupées par visibilité ATS */
+.screen-groups { display: flex; flex-direction: column; gap: 30px; }
+.screen-group[hidden] { display: none; }
+.screen-group-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 9px; border-bottom: 1px solid var(--filet); }
+.screen-group-title { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.4px; color: var(--encre-2); margin: 0; }
+.screen-group[data-group="on"] .screen-group-title { color: var(--logo-blue); }
+.screen-group-count { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: var(--encre-3); background: var(--creux); border-radius: 9px; padding: 1px 8px; }
+.screen-group-hint { font-size: 12px; color: var(--encre-3); }
+.screen-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 18px;
+}
+.screen-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.screen-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+[data-theme="dark"] .screen-card { background: var(--bg-card); border-color: var(--border-dark); }
+
+.screen-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.screen-card-title { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.screen-card-name { font-size: 15px; font-weight: 700; color: var(--gray-900); letter-spacing: -0.2px; }
+[data-theme="dark"] .screen-card-name { color: var(--encre); }
+.screen-card-desc {
+    font-size: 12px;
+    color: var(--gray-500);
+    font-weight: 400;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+.screen-card-badge { background: var(--info-bg); color: var(--logo-blue); flex-shrink: 0; }
+
+/* Interrupteur ATS. L'état se lit d'abord dans le libellé ("ATS actif" / "Hors ATS") :
+   la couleur de la piste ne fait que le redoubler (charte, lisibilité deutan). */
+.ats-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--gray-500); user-select: none; align-self: flex-start; }
+.ats-toggle-input { position: absolute; opacity: 0; width: 0; height: 0; }
+.ats-toggle-track { position: relative; width: 28px; height: 16px; border-radius: 8px; background: var(--gray-300); transition: background .15s; flex-shrink: 0; }
+.ats-toggle-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.ats-toggle-input:checked + .ats-toggle-track { background: var(--logo-blue); }
+.ats-toggle-input:checked + .ats-toggle-track::after { transform: translateX(12px); }
+.ats-toggle-input:checked ~ .ats-toggle-text { color: var(--logo-blue); }
+.ats-toggle-input:focus-visible + .ats-toggle-track { outline: 2px solid var(--logo-blue); outline-offset: 2px; }
+.ats-toggle-input:disabled + .ats-toggle-track { opacity: .5; }
+.sf-field.sf-check { flex-direction: row; align-items: center; gap: 8px; font-size: 13px; }
+.sf-field.sf-check input { width: auto; }
+.sf-check small { color: var(--gray-500); font-weight: 400; }
+
+.screen-card-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.screen-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 6px;
+    border-radius: 8px;
+    background: var(--gray-50);
+}
+[data-theme="dark"] .screen-kpi { background: var(--bg-elevated); }
+.screen-kpi-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-500);
+}
+.screen-kpi-value { font-size: 17px; font-weight: 700; color: var(--gray-900); font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .screen-kpi-value { color: var(--encre); }
+
+.screen-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gray-100);
+    font-size: 12px;
+}
+[data-theme="dark"] .screen-card-footer { border-color: var(--border-dark); }
+
+/* TABLES */
+.table-card {
+    background: var(--carte);
+    border: none;
+    border-radius: 10px;
+    box-shadow: var(--anneau);
+    overflow: hidden;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--filet-doux);
+    background: var(--carte);
+}
+
+.table-title { font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--encre); display: flex; align-items: center; gap: 7px; }
+/* marqueur signature devant chaque titre de carte (charte Acme AM Tools) */
+.table-title::before { content: ''; width: 7px; height: 7px; border-radius: 2px; background: var(--primary); flex-shrink: 0; }
+
+.table-scroll { overflow-x: auto; max-width: 100%; }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.data-table th, .data-table td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--gray-100); }
+[data-theme="dark"] .data-table th, [data-theme="dark"] .data-table td { border-color: var(--border-dark); }
+.data-table th {
+    background: var(--carte);
+    color: var(--encre-3);
+    font-weight: 600;
+    font-size: 11.5px;
+    position: sticky;
+    top: 0;
+}
+/* En-têtes triables : la flèche est écrite par bonds_search.js dans .th-arrow, de largeur
+   fixe pour que le libellé ne bouge pas d'une colonne à l'autre quand le tri change. */
+.data-table th[data-sort] { white-space: nowrap; }
+.data-table th[data-sort] .th-arrow { display: inline-block; width: 0.9em; margin-left: 3px; text-align: center; }
+.data-table th[data-sort]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* Liens du tableau (ISIN vers LuxSE) : sans règle ils tombent sur le bleu par défaut du
+   navigateur, illisible sur --bg-card en thème sombre (1,6:1). --focus-ring y donne 6,5:1. */
+.data-table a { color: var(--indigo); }
+.data-table td { color: var(--encre); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.data-table tbody tr:hover td { background: var(--gray-50); }
+[data-theme="dark"] .data-table tbody tr:hover td { background: var(--bg-card-hover); }
+.data-table td.positive, .screen-kpi-value.positive { color: var(--logo-green); }
+.data-table td.negative, .screen-kpi-value.negative { color: var(--logo-red); }
+.data-table td.numeric { text-align: right; }
+.data-table th.numeric { font-family: inherit; }   /* en-tête : police du texte, la chasse fixe reste aux chiffres */
+
+/* Fund tags (earnings page) */
+.fund-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    margin-right: 4px;
+    border-radius: 5px;
+    background: var(--info-bg);
+    color: var(--logo-blue);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: help;
+}
+[data-theme="dark"] .fund-tag { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+
+/* Toggle label */
+.toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--gray-700);
+    cursor: pointer;
+    user-select: none;
+}
+.toggle-label input { cursor: pointer; }
+[data-theme="dark"] .toggle-label { color: var(--gray-600); }
+
+/* META BAR (screen detail) */
+.screen-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 16px 20px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+[data-theme="dark"] .screen-meta-bar { background: var(--bg-card); border-color: var(--border-dark); }
+.meta-item { display: flex; flex-direction: column; gap: 2px; }
+.meta-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gray-500);
+    font-weight: 600;
+}
+.meta-value { font-size: 11.5px; font-weight: 500; color: var(--encre-3); }
+
+/* LOADING / EMPTY STATES */
+.loading-state, .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--gray-500);
+    font-size: 13px;
+}
+
+/* TOAST */
+#toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--encre);
+    color: var(--papier);
+    font-size: 12.5px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+    z-index: 1000;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+#toast.toast-error { background: var(--logo-red); }
+#toast.toast-success { background: var(--logo-green); }
+
+/* ---------- Screen builder modal ---------- */
+
+.modal-overlay[hidden] { display: none; }
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 4vh 16px;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.modal {
+    background: var(--white);
+    color: var(--gray-900);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    width: min(860px, 100%);
+    box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.modal-header h2 { font-size: 1rem; margin: 0; }
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.6;
+}
+.modal-close:hover { opacity: 1; }
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--gray-200);
+}
+.modal-footer-spacer { flex: 1; }
+
+.sf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 16px 18px;
+}
+.sf-span-1 { grid-column: span 1; }
+.sf-span-2 { grid-column: span 2; }
+.sf-span-3 { grid-column: span 3; }
+
+.sf-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.sf-label { font-size: 0.75rem; font-weight: 600; color: var(--gray-600); }
+.sf-label small { font-weight: 400; opacity: 0.7; }
+
+.sf-field input[type="text"],
+.sf-field input[type="number"],
+.sf-field select,
+.sf-field textarea,
+.sf-filter-row input,
+.sf-filter-row select,
+.sf-filter-row textarea {
+    font: inherit;
+    font-size: 0.82rem;
+    padding: 6px 8px;
+    border: 1px solid var(--gray-300);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--gray-900);
+    min-width: 0;
+    width: 100%;
+}
+
+.sf-filter-row {
+    display: grid;
+    grid-template-columns: 1fr 150px 1fr 30px;
+    gap: 6px;
+    align-items: start;
+    margin-bottom: 6px;
+}
+.sf-f-val { display: flex; gap: 6px; min-width: 0; }
+.sf-f-remove {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.5;
+    font-size: 0.95rem;
+    padding: 6px 0;
+}
+.sf-f-remove:hover { opacity: 1; color: var(--danger); }
+
+.sf-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sf-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border: 1px solid var(--gray-300);
+    border-radius: 999px;
+    background: var(--gray-50);
+}
+.sf-tag button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.5;
+    padding: 0;
+    font-size: 0.8rem;
+}
+.sf-tag button:hover { opacity: 1; color: var(--danger); }
+.sf-tags-add { display: flex; gap: 6px; margin-top: 6px; }
+.sf-tags-add input { flex: 1; }
+
+.sf-test-result {
+    margin: 0 18px 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 0.78rem;
+    max-height: 260px;
+    overflow: auto;
+}
+.sf-test-result table { border-collapse: collapse; width: 100%; margin-top: 6px; }
+.sf-test-result th, .sf-test-result td {
+    text-align: left;
+    padding: 3px 8px 3px 0;
+    border-bottom: 1px solid var(--gray-200);
+    white-space: nowrap;
+}
+.sf-test-error { color: var(--danger); font-weight: 600; }
+
+.screen-card-footer .btn-icon {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.55;
+    padding: 4px;
+}
+.screen-card-footer .btn-icon:hover { opacity: 1; }
+.screen-card-footer .btn-icon.danger:hover { color: var(--danger); }
+
+/* ---------- Graphe courbe de taux (/bonds) ---------- */
+/* Trois identités : nuage de l'univers (récessif, gris), courbe ajustée (teal),
+   positions des fonds (burgundy) - le sens passe par la forme et le trait autant que
+   par la couleur (deutan) : disque plein pour le nuage, losange pour le book. Qualité à
+   trois valeurs sur les marques, remplissage + trait (courbe : pointillés en
+   extrapolation) : plein = écart publié dans la plage calibrée ; contour creux trait
+   plein = hors plage de calibration (écart affiché quand même) ; contour creux trait
+   pointillé = écart annulé par une garde de justesse, rien à afficher. */
+/* Correction 4 : largeur minimale + défilement horizontal plutôt qu'une mise à l'échelle
+   qui écrase tout (même motif que .table-scroll pour les tableaux du dépôt). */
+.curve-plot { overflow-x: auto; }
+.yc-frame { position: relative; }               /* largeur calculée par bonds_curve.js à chaque tracé, plus de min-width */
+.yc-frame svg { display: block; cursor: pointer; max-width: 100%; }   /* tout le cadre ouvre le point le plus proche */
+.yc-axis { stroke: var(--gray-300); stroke-width: 1; }
+.yc-grid { stroke: var(--gray-200); stroke-width: 1; }
+.yc-label { fill: var(--gray-500); font-size: 11px; }
+.yc-dot { fill: var(--gray-500); fill-opacity: 0.85; }   /* plus foncé que l'ancien --gray-400 : le nuage se lisait mal (2026-09-02) */
+.yc-dot-extra { fill: none; stroke: var(--gray-500); stroke-width: 1.2; }
+.yc-dot-annule { fill: none; stroke: var(--gray-500); stroke-width: 1.2; stroke-dasharray: 1.5 1.2; }
+/* Couleur catégorielle des points (devise) : classes posées par bonds_curve.js. */
+.yc-dot.yc-cat-0 { fill: var(--fund-0); } .yc-dot-extra.yc-cat-0, .yc-dot-annule.yc-cat-0 { stroke: var(--fund-0); }
+.yc-dot.yc-cat-1 { fill: var(--fund-1); } .yc-dot-extra.yc-cat-1, .yc-dot-annule.yc-cat-1 { stroke: var(--fund-1); }
+.yc-dot.yc-cat-2 { fill: var(--fund-2); } .yc-dot-extra.yc-cat-2, .yc-dot-annule.yc-cat-2 { stroke: var(--fund-2); }
+.yc-dot.yc-cat-3 { fill: var(--fund-3); } .yc-dot-extra.yc-cat-3, .yc-dot-annule.yc-cat-3 { stroke: var(--fund-3); }
+.yc-dot.yc-cat-4 { fill: var(--cat-other); } .yc-dot-extra.yc-cat-4, .yc-dot-annule.yc-cat-4 { stroke: var(--cat-other); }
+.yc-ramp { display: inline-block; width: 64px; height: 8px; border-radius: 2px; vertical-align: middle; }
+.yc-controls { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 6px; font-size: 11px; color: var(--gray-500); }
+.yc-controls label { display: inline-flex; align-items: center; gap: 4px; }
+.yc-controls select { font-size: 11px; padding: 2px 4px; border: 1px solid var(--gray-300); border-radius: 4px; background: var(--white); color: var(--gray-900); }
+[data-theme="dark"] .yc-controls select { background: var(--bg-elevated); border-color: var(--border-dark); }
+.yc-curve { stroke: var(--curve-line); stroke-width: 2; fill: none; }
+.yc-curve-extra { stroke: var(--curve-line); stroke-width: 2; fill: none; stroke-dasharray: 5 4; }
+.yc-held { fill: var(--curve-held); stroke: var(--white); stroke-width: 2; }
+.yc-held-extra { fill: none; stroke: var(--curve-held); stroke-width: 2; }
+.yc-held-annule { fill: none; stroke: var(--curve-held); stroke-width: 2; stroke-dasharray: 3 2; }
+/* Losanges colorés par fonds (ordre FUND_ORDER de bonds_curve.js). */
+.yc-held.yc-fund-0 { fill: var(--fund-0); } .yc-held-extra.yc-fund-0, .yc-held-annule.yc-fund-0 { stroke: var(--fund-0); }
+.yc-held.yc-fund-1 { fill: var(--fund-1); } .yc-held-extra.yc-fund-1, .yc-held-annule.yc-fund-1 { stroke: var(--fund-1); }
+.yc-held.yc-fund-2 { fill: var(--fund-2); } .yc-held-extra.yc-fund-2, .yc-held-annule.yc-fund-2 { stroke: var(--fund-2); }
+.yc-held.yc-fund-3 { fill: var(--fund-3); } .yc-held-extra.yc-fund-3, .yc-held-annule.yc-fund-3 { stroke: var(--fund-3); }
+[data-theme="dark"] .yc-grid { stroke: var(--bg-elevated); }
+[data-theme="dark"] .yc-held { stroke: var(--bg-card); }
+
+/* Correction 3 : couche de survol (skill dataviz, references/interaction.md). Anneau de
+   survol : un seul nœud SVG repositionné (jamais une classe togglée sur ~1900 points),
+   état visuel de la marque survolée par le contour, pas la seule couleur. */
+.yc-hover-ring { fill: none; stroke: var(--gray-900); stroke-width: 1.5; opacity: 0; pointer-events: none; }
+.yc-hover-ring.visible { opacity: 1; }
+.yc-brush { fill: var(--info-bg); stroke: var(--primary); stroke-width: 1; stroke-dasharray: 3 2; opacity: 0; pointer-events: none; }
+.yc-brush.visible { opacity: 0.8; }
+.yc-selected { fill: var(--primary) !important; stroke: var(--white) !important; stroke-width: 1.5 !important; stroke-dasharray: none !important; }
+.yc-frame svg { touch-action: none; }             /* la brosse et le zoom prennent le pointeur */
+.yc-toolbar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 4px; min-height: 22px; }
+.yc-toolbar .yc-hint { margin-right: auto; }
+.yc-hint { font-size: 11px; color: var(--gray-500); }
+.yc-held-mark:focus { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* Infobulle HTML positionnée au-dessus du graphe (plus de <title> SVG natif) : valeur en
+   tête (forte), libellé ensuite (skill dataviz, hiérarchie inversée par rapport à la
+   légende). N'engage jamais l'accès à l'info : le tableau ci-dessous et l'aria-label des
+   points du book portent la même donnée sans survol. */
+.yc-tooltip {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    transform: translate(-50%, calc(-100% - 10px));
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    max-width: 220px;
+    white-space: normal;
+}
+[data-theme="dark"] .yc-tooltip { background: var(--bg-elevated); border-color: var(--border-dark); }
+.yc-tooltip-kicker { color: var(--gray-500); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
+.yc-tooltip-value { color: var(--gray-900); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .yc-tooltip-value { color: var(--encre); }
+.yc-tooltip-label { color: var(--gray-700); font-weight: 600; margin-top: 2px; }
+.yc-tooltip-meta { color: var(--gray-500); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.yc-tooltip-extra { color: var(--gray-600); margin-top: 4px; font-style: italic; }
+
+/* ---------- /bonds : recherche par facettes (spec 2026-09-01, §4.8) ---------- */
+/* Deux colonnes : facettes à gauche (220 px), contenu à droite. Aucune couleur en dur :
+   variables de thème existantes, déclinaisons [data-theme="dark"] sur --bg-card,
+   --bg-elevated et --border-dark comme le reste de la feuille. */
+.bonds-layout { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: start; transition: padding-right 0.2s ease; }
+/* Fiche ouverte : le contenu se resserre à gauche du panneau (480 px) au lieu de passer
+   dessous ; le graphe (SVG en largeur 100 %) se redimensionne avec la colonne. Sous 1 280 px
+   le panneau recouvre, il n'y a plus la place pour les deux. */
+@media (min-width: 1280px) { body.has-sheet .bonds-layout { padding-right: 480px; } }
+.bonds-main { min-width: 0; }                    /* laisse .table-scroll défiler au lieu d'élargir la grille */
+.bonds-main .table-scroll { max-height: calc(100vh - 220px); overflow: auto; overscroll-behavior: contain; }   /* donne à .data-table th sticky une ancêtre défilante */
+
+.facets {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;       /* arrivé en bout de colonne, la molette ne fait pas défiler la page derrière */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+[data-theme="dark"] .facets { background: var(--bg-card); border-color: var(--border-dark); }
+.facets-saved:empty { display: none; }           /* emplacement « recherches et listes », rempli au lot 3 */
+.facets-fields { display: flex; flex-direction: column; gap: 6px; }
+.facets-fields .input-search { width: 100%; min-width: 0; font-size: 12px; padding: 6px 8px; }   /* .input-search impose 220 px ailleurs */
+.facets-fields select,
+.facets-fields input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--gray-200);
+    background: var(--white);
+    color: var(--gray-900);
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: inherit;
+}
+[data-theme="dark"] .facets-fields select,
+[data-theme="dark"] .facets-fields input[type="number"] {
+    background: var(--bg-card);
+    color: var(--gray-900);
+    border-color: var(--border-dark);
+}
+.facets-fields select:focus,
+.facets-fields input[type="number"]:focus { outline: 2px solid var(--focus-ring); outline-offset: 0; border-color: transparent; }
+.facets-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.facets-caption { font-size: 11px; color: var(--gray-500); }   /* unité de la paire quand le placeholder ne la tient pas */
+.facets-caption-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; }
+.facets-fields .facets-caption-row select { width: auto; font-size: 11px; padding: 2px 4px; }
+.facets-check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-700); cursor: pointer; }
+ /* Liste déroulante à cases pour les fonds (2026-09-02), sous « Détenues par les fonds ». */
+.facets-dd { margin-left: 20px; position: relative; font-size: 12px; }
+.facets-dd summary { list-style: none; cursor: pointer; padding: 5px 8px; border: 1px solid var(--gray-300); border-radius: 6px; background: var(--white); color: var(--gray-900); }
+.facets-dd summary::-webkit-details-marker { display: none; }
+.facets-dd summary::after { content: '▾'; float: right; color: var(--gray-500); }
+.facets-dd[open] summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.facets-dd-panel { border: 1px solid var(--gray-300); border-top: 0; border-radius: 0 0 6px 6px; padding: 6px 8px; background: var(--white); display: flex; flex-direction: column; gap: 4px; }
+.facets-dd-panel label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--gray-700); }
+[data-theme="dark"] .facets-dd summary, [data-theme="dark"] .facets-dd-panel { background: var(--bg-elevated); border-color: var(--border-dark); }
+
+.facet-group { border-top: 1px solid var(--gray-100); padding-top: 6px; }
+[data-theme="dark"] .facet-group { border-color: var(--border-dark); }
+.facet-group summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+    padding: 4px 0;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--gray-500);
+}
+.facet-group summary::-webkit-details-marker { display: none; }
+.facet-group summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.facet-group summary::before { content: '▸'; margin-right: 6px; color: inherit; }
+.facet-group[open] summary::before { content: '▾'; }
+.facet-group summary > span:first-of-type { flex: 1; }
+.facet-group ul { list-style: none; margin: 2px 0 4px; max-height: 220px; overflow-y: auto; overscroll-behavior: contain; }
+.facet-group li label { display: flex; align-items: flex-start; gap: 6px; padding: 2px 0; font-size: 12px; color: var(--gray-800); cursor: pointer; }
+.facet-group li label > span:first-of-type { flex: 1; min-width: 0; white-space: normal; line-height: 1.3; }
+.facet-count { font-size: 11px; color: var(--gray-500); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.facet-empty { font-size: 11px; color: var(--gray-500); font-style: italic; padding: 2px 0 4px; }
+
+/* Puces des filtres actifs : chaque puce retire sa valeur. */
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 26px; margin-bottom: 12px; }
+.chips:empty { display: none; }              /* aucun filtre : pas de rangée vide au-dessus du graphe */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 4px 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--info-bg);
+    color: var(--indigo);
+}
+.chip button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 4px;
+    border-radius: 999px;
+}
+.chip button:hover { background: var(--gray-100); }
+[data-theme="dark"] .chip button:hover { background: var(--bg-elevated); }
+.chip button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.chip-clear { border: 0; background: transparent; color: var(--gray-500); font-size: 12px; cursor: pointer; text-decoration: underline; font-family: inherit; }
+.chip-clear:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* Tableau paginé (200 lignes par page, §3.3) ; ligne cliquable -> événement bonds:open. */
+.pager { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 10px 20px; font-size: 12px; color: var(--gray-600); border-top: 1px solid var(--gray-100); }
+.pager:empty { display: none; }               /* une seule page : ni bande ni filet sous le tableau */
+[data-theme="dark"] .pager { border-color: var(--border-dark); }
+.data-table tbody tr.row-open { cursor: pointer; }
+.data-table tbody tr.row-open:focus { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+/* Fiche obligation : panneau fixe à droite (480 px), fermé par translateX(100%) ; rempli au lot 2. */
+.sheet {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 480px;
+    max-width: 100%;            /* 100vw compte la barre de défilement : le panneau déborderait à gauche sur un écran étroit */
+    height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;       /* même règle que .facets : le panneau ne transmet pas son défilement à la page */
+    z-index: 50;
+    background: var(--white);
+    border-left: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-md);
+    transform: translateX(100%);
+    transition: transform 0.2s ease;
+}
+.sheet.open { transform: translateX(0); }
+.sheet[hidden] { display: none; }                /* garde défensive, même motif que .modal-overlay[hidden] */
+[data-theme="dark"] .sheet { background: var(--bg-card); border-color: var(--border-dark); }
+
+/* Sous 1 100 px la colonne de facettes passe au-dessus du contenu (§4.8). */
+@media (max-width: 1100px) {
+    .bonds-layout { grid-template-columns: 1fr; }
+    .facets { position: static; max-height: 50vh; overflow-y: auto; }
+}
+
+
+/* Zone vivante de la fiche : #sheet-live vit hors de #bond-sheet, dont le contenu est
+   entièrement réécrit à chaque rendu (une zone aria-live recréée avec son texte n'annonce
+   rien). Visuellement absente, mais lue par les lecteurs d'écran : ni display:none ni
+   visibility:hidden, qui la retireraient aussi de l'arbre d'accessibilité. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Fiche obligation (lot 2, spec 2026-09-01 §3.6 à §3.8, §4.8) ---------- */
+/* Le panneau .sheet (fixe, 480 px) est posé au lot 1 ; ici son contenu : en-tête collant
+   avec le bouton fermer, corps en sections, blocs de position par fonds (.ph-*) et le graphe
+   à trois panneaux. Aucune couleur en dur : --gray-*, --curve-line (séries), --curve-held
+   (points d'entrée et de sortie), --info-bg (ligne ouverte), déclinaisons sombres sur
+   --bg-card, --bg-elevated, --border-dark et --focus-ring. */
+.sheet-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px 10px;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+}
+[data-theme="dark"] .sheet-head { background: var(--bg-card); border-color: var(--border-dark); }
+.sheet-head-text { min-width: 0; }
+.sheet-title { font-size: 15px; font-weight: 700; color: var(--gray-900); line-height: 1.3; overflow-wrap: anywhere; }
+.sheet-sub { font-size: 12px; color: var(--gray-500); margin-top: 2px; overflow-wrap: anywhere; }
+.sheet-close { flex-shrink: 0; font-size: 18px; line-height: 1; padding: 2px 9px; }
+.sheet-close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.sheet-body { padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 14px; }
+.sheet-section h3 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--gray-500);
+    margin: 0 0 6px;
+}
+.sheet-section h3 .sheet-muted { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.sheet-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.sheet-kv { display: grid; grid-template-columns: max-content 1fr; column-gap: 12px; row-gap: 3px; font-size: 12px; margin: 0; }
+.sheet-kv dt { color: var(--gray-500); }
+.sheet-kv dd { margin: 0; color: var(--gray-800); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sheet-kv dd.positive, .ph-kpi-value.positive { color: var(--logo-green); }
+.sheet-kv dd.negative, .ph-kpi-value.negative { color: var(--logo-red); }
+.sheet-muted { font-size: 12px; color: var(--gray-500); }
+.sheet-error { font-size: 12px; font-weight: 600; color: var(--logo-red); }
+.sheet-notice { font-size: 12px; color: var(--gray-700, #444); background: color-mix(in srgb, var(--primary) 12%, var(--gray-100, #f3f3f3)); padding: 6px 10px; border-radius: 6px; margin: 0 0 12px; }   /* lot 2b : titre hors LuxXPrime */
+.sheet-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sheet-links [hidden] { display: none; }        /* .btn impose display: inline-flex, qui l'emporterait sur hidden (« Ajouter à une liste », lot 3) */
+.sheet-link { font-size: 12px; color: var(--indigo); text-decoration: underline; }
+[data-theme="dark"] .sheet-link { color: var(--focus-ring); }
+.sheet-link:focus-visible,
+.sheet .btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }   /* tout bouton du panneau, .btn n'a pas de règle globale */
+.sheet-docs { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; width: 100%; }
+.data-table tbody tr.row-active td { background: var(--info-bg); }   /* la ligne dont la fiche est ouverte */
+/* #toast (bas droite, z-index 1000) recouvrait le coin du panneau : décalé de sa largeur. */
+body.has-sheet #toast { right: calc(min(480px, 100%) + 24px); }   /* le panneau est borné à 100 % (.sheet), le toast doit rester visible */
+
+/* Bloc d'une position (un par fonds, §3.7). */
+.ph-block { border-top: 1px solid var(--gray-100); padding-top: 10px; }
+[data-theme="dark"] .ph-block { border-color: var(--border-dark); }
+.ph-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 8px; }
+.ph-kpi { background: var(--gray-50); border-radius: 8px; padding: 6px 8px; }
+[data-theme="dark"] .ph-kpi { background: var(--bg-elevated); }
+.ph-kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; color: var(--gray-600); }   /* --gray-600 : --gray-500 sur --bg-elevated tombe à 3,1:1 en sombre */
+.ph-kpi-value { font-size: 15px; font-weight: 700; color: var(--gray-900); font-variant-numeric: tabular-nums; }
+
+/* Graphe de la fiche : trois panneaux empilés (prix, YTM, duration), axe des dates partagé,
+   ligne de survol commune, infobulle unique (§3.8). Même grammaire que .yc-* : trait
+   --curve-line, points d'entrée / sortie --curve-held, grille et libellés --gray-*. */
+.ph-chart { position: relative; margin-top: 8px; }
+.ph-chart svg { width: 100%; height: auto; display: block; }
+/* .ph-panel : groupe <g> d'un panneau, posé par bonds_sheet.js, cible des tests manuels (pas de règle) */
+.ph-grid { stroke: var(--gray-200); stroke-width: 1; }
+[data-theme="dark"] .ph-grid { stroke: var(--bg-elevated); }
+.ph-axis { stroke: var(--gray-300); stroke-width: 1; }
+.ph-label { fill: var(--gray-500); font-size: 11px; }   /* même taille que .yc-label */
+.ph-line { stroke: var(--curve-line); stroke-width: 1.5; fill: none; }
+.ph-entry { fill: var(--curve-held); stroke: var(--white); stroke-width: 1.5; }
+[data-theme="dark"] .ph-entry { stroke: var(--bg-card); }
+/* Repères (changement de quantité, détachement de coupon) : --gray-300 les rendait
+   quasi invisibles (1,5:1 sur le blanc en clair, 1,7:1 sur --bg-card en sombre) alors
+   qu'ils portent une information ; --gray-400 / --gray-500 montent à 2,5:1 et 4,0:1. */
+.ph-mark { stroke: var(--gray-400); stroke-width: 1; stroke-dasharray: 2 2; }
+[data-theme="dark"] .ph-mark { stroke: var(--gray-500); }
+.ph-hit { cursor: crosshair; }                                  /* rectangle de capture du survol, transparent */
+.ph-hover { stroke: var(--gray-900); stroke-width: 1; opacity: 0; pointer-events: none; }
+.ph-hover.visible { opacity: 1; }
+.ph-missing { fill: var(--gray-500); font-size: 11px; font-style: italic; }
+/* Sous les panneaux : .yc-tooltip la pose au-dessus du point, ce qui couvrirait ici le
+   panneau prix et, en haut du défilement, le titre collant (.sheet-head). */
+.ph-tooltip { max-width: 200px; transform: translate(-50%, 0); }
+.ph-tooltip .yc-tooltip-meta { white-space: pre-line; }
+
+/* ---------- Lot 3 : recherches sauvegardées, listes, sélection ---------- */
+.facets-saved { display: flex; flex-direction: column; gap: 6px; }
+.saved-group ul { list-style: none; margin: 2px 0 4px; padding: 0; }
+.saved-group li { display: flex; align-items: center; gap: 4px; padding: 2px 0; font-size: 12px; min-width: 0; }
+.saved-link { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; border: 0; background: transparent; padding: 0; font: inherit; font-size: 12px; color: var(--indigo); text-decoration: underline; cursor: pointer; }
+.saved-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.saved-btn { border: 0; background: transparent; color: var(--gray-500); cursor: pointer; font-size: 13px; line-height: 1; padding: 0 3px; border-radius: 4px; flex-shrink: 0; }
+.saved-btn:hover { background: var(--gray-100); color: var(--gray-900); }
+.saved-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.saved-error { color: var(--logo-red); font-weight: 600; }
+.saved-new { align-self: flex-start; margin-top: 4px; }
+.save-bar { display: flex; align-items: center; gap: 6px; }
+/* Règles d'exclusion (2026-09-02) : colonne de gauche et puce d'information. */
+.excl-item { display: flex; align-items: center; gap: 6px; }
+.excl-off .saved-link { color: var(--gray-500); text-decoration: line-through; }
+.excl-toggle input { margin: 0; }
+.chip-info { background: var(--gray-100); color: var(--gray-700); }
+[data-theme="dark"] .chip-info { background: var(--bg-elevated); }
+.chip-link { border: 0; background: none; color: var(--primary); font: inherit; font-size: 11px; cursor: pointer; padding: 0 2px; text-decoration: underline; }
+.save-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.save-form input[type="text"] { flex: 0 1 180px; min-width: 0; font-size: 12px; padding: 6px 8px; border: 1px solid var(--gray-200); border-radius: 8px; background: var(--white); color: var(--gray-900); }
+.save-form input[type="text"]:focus { outline: 2px solid var(--focus-ring); outline-offset: 0; border-color: transparent; }
+[data-theme="dark"] .save-form input[type="text"] { background: var(--bg-card); border-color: var(--border-dark); }
+.list-card { margin-bottom: 16px; }
+.list-card .table-header { gap: 10px; }
+.list-card .table-header .meta-value { flex: 1; }
+.list-card .data-table td { padding: 6px 12px; font-size: 12px; }
+.chip-in { background: var(--success-bg); color: var(--success, #15803d); padding: 1px 8px; font-size: 11px; }
+.chip-out { background: var(--danger-bg, rgba(239, 68, 68, 0.12)); color: var(--logo-red); padding: 1px 8px; font-size: 11px; }
+.col-check { width: 28px; padding-left: 12px !important; padding-right: 4px !important; }
+.col-check input { cursor: pointer; }
+.selection-bar { display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 12px; font-weight: 600; color: var(--gray-800); background: var(--info-bg); border-bottom: 1px solid var(--gray-100); }
+.selection-bar[hidden] { display: none; }
+[data-theme="dark"] .selection-bar { border-color: var(--border-dark); }
+.list-picker { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 60; width: 320px; max-width: calc(100% - 32px); display: flex; flex-direction: column; gap: 8px; padding: 14px; background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; box-shadow: var(--shadow-lg, 0 12px 32px rgba(0, 0, 0, 0.18)); }
+[data-theme="dark"] .list-picker { background: var(--bg-elevated); border-color: var(--border-dark); }
+.list-picker-title { font-size: 13px; font-weight: 600; color: var(--gray-900); margin: 0; }
+.list-picker select, .list-picker input[type="text"] { width: 100%; font-size: 12px; padding: 6px 8px; border: 1px solid var(--gray-200); border-radius: 8px; background: var(--white); color: var(--gray-900); }
+.list-picker input[type="text"][hidden] { display: none; }
+[data-theme="dark"] .list-picker select, [data-theme="dark"] .list-picker input[type="text"] { background: var(--bg-card); border-color: var(--border-dark); }
+.list-picker select:focus, .list-picker input[type="text"]:focus { outline: 2px solid var(--focus-ring); outline-offset: 0; border-color: transparent; }
+.list-picker-actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+/* ══════════════════════════════════════════════════════════════════
+   ÉCRAN /fonds — le livre des fonds à une date (lot 1, 03/09/2026)
+   Cartes de fonds (dont la couverture analytique en chiffre de premier niveau), sélecteurs
+   de date de l'en-tête, tableau des lignes. Les classes de tableau (.table-card,
+   .table-scroll, .data-table, .loading-state, .empty-state, .badge) sont celles du reste de
+   la feuille : rien n'est refait ici. Attention, deux règles de /bonds ne s'appliquent PAS à
+   cette page — .bonds-main .table-scroll (hauteur du défilement) et body.has-sheet
+   .bonds-layout sont scopées à cet écran-là ; d'où .funds-scroll ci-dessous.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Sélecteurs de la barre du haut. Aucun <select> non scopé n'existait dans la feuille : les
+   trois familles de select du dépôt (facettes, contrôles du nuage, formulaire de screen) sont
+   toutes scopées, et hériter de l'une d'elles aurait accroché un style de colonne de 220 px. */
+.picker { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--encre-3); }
+.picker select {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 5px 8px;
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    background: var(--carte);
+    color: var(--encre);
+    max-width: 190px;
+}
+.picker select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; border-color: transparent; }
+
+.funds-page { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+.funds-scope { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.funds-scope .numeric { color: var(--encre-2); font-weight: 600; }
+/* Refus motivé du total inter-fonds : il doit se voir, sans crier — c'est un fait de
+   structure des données, pas une panne. Le texte vient de l'API et NOMME les fonds et leurs
+   dates (« montants indisponibles : FUND_D au 2021-10-29 (actif net absent ou nul) ») : il peut
+   donc être long, d'où le retour à la ligne autorisé dans un bandeau par ailleurs en flex. */
+.scope-blocked { color: var(--or); font-weight: 600; }
+/* L'assiette de l'agrégat quand il EST publié (défaut D-C, 03/09/2026 : il additionnait des
+   pourcentages de dénominateurs différents, 261,05 « % » au 18/11/2025). « en montants » se lit
+   comme une note, pas comme un chiffre — l'infobulle porte le détail de l'assiette. */
+.scope-basis { color: var(--estompe); font-style: italic; cursor: help; }
+.funds-note {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--encre-3);
+    background: var(--creux);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+/* ---------- Cartes de fonds ---------- */
+.funds-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.fund-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    padding: 14px 16px;
+    background: var(--carte);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    box-shadow: var(--anneau);
+    cursor: pointer;
+    transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.fund-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.fund-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+/* Le fonds affiché dans le tableau : le liseré primaire est le seul repère, la carte ne
+   change ni de fond ni de taille (sinon la grille tressaute à chaque sélection). */
+.fund-card.is-selected { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--anneau); }
+.fund-card-missing { cursor: default; opacity: 0.72; }
+.fund-card-missing:hover { box-shadow: var(--anneau); transform: none; }
+.fund-card-empty { font-size: 11.5px; color: var(--encre-3); }
+.fund-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.fund-code { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--encre); letter-spacing: 0.5px; }
+.fund-name { font-size: 11.5px; color: var(--encre-3); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fund-date { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--encre-3); }
+/* La date retenue diffère de la date demandée : les calendriers des quatre fonds divergent
+   (32 dates communes seulement). Afficher la date demandée sur les quatre cartes serait faux ;
+   la marque « ≠ » et l'or disent lequel est en retard. */
+.fund-date.is-stale { color: var(--or); font-weight: 600; }
+.fund-partial { background: var(--warning-bg); color: var(--or); }
+
+.fund-cov { display: flex; flex-direction: column; gap: 4px; }
+.fund-cov-value { font-size: 26px; font-weight: 700; color: var(--encre); line-height: 1; letter-spacing: -0.02em; }
+.fund-cov-label { font-size: 11px; color: var(--encre-3); line-height: 1.35; }
+/* Compteur à deux segments (couvert / le reste), pas un camembert de motifs : les motifs sont
+   écrits juste dessous, en toutes lettres. Deux segments séparés par 2 px de fond de carte,
+   extrémité arrondie côté données — aucune teinte catégorielle nouvelle n'est inventée. */
+.cov-meter { display: flex; gap: 2px; height: 7px; margin-top: 4px; }
+.cov-fill { background: var(--primary); border-radius: 4px; }
+.cov-rest { background: var(--gray-200); border-radius: 4px; }
+[data-theme="dark"] .cov-rest { background: var(--bg-elevated); }
+.cov-meter-void { display: block; height: 7px; margin-top: 4px; background: var(--gray-200); border-radius: 4px; }
+.cov-reasons { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 2px; }
+.cov-reason { font-size: 10.5px; color: var(--encre-3); }
+.cov-reason .numeric { color: var(--encre-2); font-weight: 600; }
+.cov-reason-none { font-style: italic; }
+
+.fund-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fund-kpi { display: flex; flex-direction: column; gap: 1px; padding: 7px 8px; border-radius: 8px; background: var(--gray-50); min-width: 0; }
+[data-theme="dark"] .fund-kpi { background: var(--bg-elevated); }
+.fund-kpi-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--encre-3); }
+.fund-kpi-value { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; color: var(--encre); font-variant-numeric: tabular-nums; }
+.fund-kpi-value .positive { color: var(--logo-green); }
+.fund-kpi-value .negative { color: var(--logo-red); }
+.fund-kpi-extra { font-size: 9.5px; color: var(--encre-3); line-height: 1.25; }
+/* portfolio_duration est NUL chez FUND_H et FUND_G (le dépositaire ne la sert pas) : une case
+   vide se lirait « duration nulle ». La carte le dit, en gris et en italique. */
+.fund-kpi-void { font-family: 'Schibsted Grotesk', sans-serif; font-size: 11px; font-weight: 500; font-style: italic; color: var(--estompe); }
+
+/* ---------- Tableau des lignes ---------- */
+.funds-scroll { max-height: calc(100vh - 300px); overflow: auto; overscroll-behavior: contain; }
+/* Cellules insécables sauf le titre : sans cette règle « 4,70 % » se coupait entre le nombre
+   et son unité, et « Convertible Bond » sur deux lignes doublait la hauteur de chaque rangée.
+   Le tableau s'élargit et défile (.funds-scroll), ce qui est le parti pris de /bonds. */
+.funds-table-card .data-table td { padding: 7px 12px; white-space: nowrap; }
+.funds-table-card .data-table td.col-name { white-space: normal; min-width: 150px; }
+.funds-table-card .data-table th { padding: 8px 12px; cursor: pointer; }
+.funds-table-card .data-table td .positive { color: var(--logo-green); }
+.funds-table-card .data-table td .negative { color: var(--logo-red); }
+/* Valeur non publiée et son MOTIF : jamais une case vide. Gris et italique pour qu'aucun
+   motif ne se lise comme un chiffre, mais bien présent — c'est l'information. */
+.ytm-masked { color: var(--encre-3); font-style: italic; font-family: 'Schibsted Grotesk', sans-serif; }
+.cls { font-size: 11px; }
+.cls-plain { color: var(--encre-3); }
+.cls-convertible, .cls-perpetual, .cls-inflation_linked { color: var(--or); font-weight: 600; }
+.funds-legend { display: block; padding: 8px 14px; line-height: 1.5; border-top: 1px solid var(--filet-doux); }
+.funds-moves { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0 14px; }
+.funds-moves:empty { display: none; }
+.funds-details { font-size: 11.5px; margin: 8px 0; }
+.funds-details summary { cursor: pointer; color: var(--indigo); }
+.funds-details summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.funds-details .data-table { margin-top: 6px; }
+.funds-details .data-table td { padding: 4px 10px; font-size: 11.5px; }
+
+@media (max-width: 700px) {
+    .funds-cards { grid-template-columns: 1fr; }
+    .picker select { max-width: 140px; }
+}
+/* En-têtes des deux tables de mouvements : elles vivent dans un <details> replié, donc hors
+   de tout conteneur défilant — le `position: sticky` de .data-table th les collerait au haut
+   de la FENÊTRE et elles flotteraient au-dessus du tableau des lignes. */
+.funds-details .data-table th { position: static; padding: 4px 10px; }

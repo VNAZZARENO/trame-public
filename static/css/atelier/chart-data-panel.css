@@ -1,0 +1,62 @@
+@charset "UTF-8";
+/* =============================================================================
+   TRAME — Phase 9 (P9-06 / P9-07) : sidebar Données des graphiques (chart-data-panel.js)
+   S'ajoute aux styles de la sidebar des tableaux (table-data-panel.css, classes dm-tdp-*) : seuls les
+   composants propres aux graphiques (aperçu, séries, mini-grille) sont définis ici, avec les jetons communs.
+   ========================================================================== */
+
+.dm-cdp-sub { margin: 2px 0 0 4px !important; }
+.dm-cdp-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dm-cdp-section { font-size: 13px; font-weight: 700; }
+
+/* Aperçu : le graphique occupe tout son cadre (ni titre, ni légende, ni quadrillage, ni axes) */
+.dm-cdp-preview { border: 1px solid var(--dm-color-border); border-radius: 8px; padding: 6px 6px 4px; background: var(--dm-color-surface); }
+.dm-cdp-preview__plot { height: 190px; width: 100%; cursor: pointer; background: #FFFFFF; }   /* PATCH 3 : blanc quel que soit le thème */
+.dm-cdp-preview__plot svg { display: block; width: 100%; height: 100%; }
+.dm-cdp-preview__plot .dm-workspace-chart__axis,
+.dm-cdp-preview__plot .dm-workspace-chart__grid,
+.dm-cdp-preview__plot .dm-workspace-chart__gridminor,
+.dm-cdp-preview__plot .dm-workspace-chart__label,
+.dm-cdp-preview__plot .dm-workspace-chart__title { display: none; }
+.dm-cdp-preview__caption { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 19px; padding-top: 2px; color: var(--dm-color-text-muted); font-size: 10px; }
+
+/* Mini-grille des séries (repliée par défaut) */
+.dm-cdp-fold { border: 1px solid var(--dm-color-border); border-radius: 8px; overflow: hidden; }
+.dm-cdp-fold__toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 38px; padding: 0 11px; border: 0; background: var(--dm-color-surface); color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.dm-cdp-fold__toggle:hover { background: var(--dm-color-surface-hover); }
+.dm-cdp-fold__end { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 400; color: var(--dm-color-text-muted); }
+.dm-cdp-fold__chev { font-size: 14px; transition: transform .15s; }
+.dm-cdp-fold.is-open .dm-cdp-fold__chev { transform: rotate(180deg); }
+.dm-cdp-fold__body { overflow-x: auto; padding: 0 8px 8px; }
+.dm-cdp-values { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 10px; }
+.dm-cdp-values th, .dm-cdp-values td { padding: 5px 7px; border-radius: 3px; background: var(--dm-color-neutral-100); text-align: center; white-space: nowrap; color: var(--dm-color-text-secondary); }
+.dm-cdp-values th:first-child, .dm-cdp-values td:first-child { text-align: left; min-width: 90px; }
+.dm-cdp-values thead th { background: var(--dm-color-brand-50); }
+.dm-cdp-values tr[data-pick] { cursor: pointer; }
+.dm-cdp-values tr.is-current td { background: var(--dm-color-brand-100); color: var(--dm-color-brand-700); font-weight: 700; }
+
+/* Liste des séries */
+.dm-cdp-choices { display: flex; flex-direction: column; gap: 6px; }
+.dm-cdp-choice { display: flex; align-items: center; gap: 9px; min-height: 43px; padding: 7px 9px; border: 1px solid var(--dm-color-border); border-radius: 8px; background: var(--dm-color-surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.dm-cdp-choice:hover { border-color: var(--dm-color-brand-400); }
+.dm-cdp-choice.is-selected { border-color: var(--dm-color-brand-500); background: var(--dm-color-brand-50); }
+.dm-cdp-choice__mark { flex: none; width: 9px; height: 9px; border-radius: 2px; }
+.dm-cdp-choice__mark.is-line { width: 13px; height: 3px; }
+.dm-cdp-choice__text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.dm-cdp-choice__text strong { font-size: 12px; }
+.dm-cdp-choice__text span { font-size: 10px; color: var(--dm-color-text-muted); overflow-wrap: anywhere; }
+.dm-cdp-choice__num { flex: none; font-size: 10px; color: var(--dm-color-brand-300); }
+
+/* Série sélectionnée */
+.dm-cdp-active__title { font-size: 11px; }
+.dm-cdp-active__source { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 10px; color: var(--dm-color-text-secondary); }
+.dm-cdp-pill { padding: 3px 6px; border-radius: 4px; background: var(--dm-color-neutral-100); font-size: 10px; }
+.dm-cdp-active .dm-tdp-actions { gap: 5px; }
+.dm-cdp-active .dm-tdp-actions .dm-ui-btn { min-height: 30px; padding: 5px 9px; font-size: 11px; }
+.dm-cdp-delete { color: var(--dm-color-danger); }
+.dm-cdp-desc textarea { width: 100%; resize: vertical; font-size: 11px; }
+.dm-cdp .dm-panel-data__status { margin: 0; }
+
+/* P9-07 : page Dates — noms de séries plus longs que « L1C2 » */
+.dm-cdp .dm-tdp-date { grid-template-columns: minmax(64px, 110px) 56px minmax(0, 1fr); }
+.dm-cdp .dm-tdp-date__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

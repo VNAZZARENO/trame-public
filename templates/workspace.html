@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{# Le Workspace occupe toute la zone principale (son propre en-tête et ses rubans). TASK 35 : la navigation globale est
+   masquée pendant l'édition (data-atelier, voir trame.css) ; « Retour à l'accueil » reste dans l'en-tête du Workspace. #}
+{% block html_attrs %} data-replier data-atelier{% endblock %}
+{% block head %}
+    {# les images des éléments sont servies sous « api/images/… », relatif à la racine de Trame #}
+    <base href="{{ base_url }}/">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/jetons.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/workspace.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/panels.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/data-catalog.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/catalogue-navigation.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/catalogue-series.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/tableaux-graphiques.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/table-data-panel.css?v={{ v }}-trial-b03">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/table-dates-step.css?v={{ v }}-p1026">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/table-chart-dialog.css?v={{ v }}">{# P12-12 #}
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/chart-data-panel.css?v={{ v }}">{# P9-06 / P9-07 #}
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/excel-automation.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/query-automation.css?v={{ v }}">{# 09/12/2026 : objets Query #}{# P9-12 : automatisation spéciale #}
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/automation-control.css?v={{ v }}">{# P9-09 : contrôle des automatisations #}
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/benchmark.css?v={{ v }}">{# P11-36 : benchmark synthétique #}
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/workspace-theme.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/formula-bar.css?v={{ v }}-source-b05">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/presentation.css?v={{ v }}">{# V310 : mode présentation #}
+    {# Phase 5 : seuils d'ancienneté des observations (TRAME_TOLERANCES_OBSERVATION), lus par table-data.js #}
+    <script>window.TRAME_TOLERANCES_OBSERVATION = {{ tolerances | default({}) | tojson }};</script>
+    <script>window.TRAME_CALCULATION_CAPABILITIES = {{ calculation_capabilities | default({}) | tojson }};</script>
+{# Phase 6 (P6-PDF) : export PDF actif seulement après validation backend (TRAME_EXPORT_PDF) #}
+<script>window.TRAME_EXPORT_PDF = {{ (export_pdf | default(false)) | tojson }};</script>
+{# Phase 6 (P6-24) : export PowerPoint actif seulement après validation backend (TRAME_EXPORT_PPTX) #}
+<script>window.TRAME_EXPORT_PPTX = {{ (export_pptx | default(false)) | tojson }};</script>
+{# 09/12/2026 : objets Query ; null = liaison coupée sur ce serveur (TRAME_QUERY_URL vide) #}
+<script>window.TRAME_QUERY_PAGE = {{ (query_page | default(none)) | tojson }};</script>
+{% endblock %}
+{% block main %}
+<div class="atelier">
+    <div class="atelier-attente" id="attente"><div class="attente"><h2>Ouverture de la présentation</h2><div class="barre indeterminee"><span></span></div></div></div>
+    <div class="atelier-zone" id="workspace"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ base_url }}/static/js/atelier/contrats.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/catalogue-navigation.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/catalogue-series.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/conditional-format.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/table-render.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/axis-x.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/chart-render.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/chart-axes-menu.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/conditional-format-ui.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/chart-series-menu.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/chart-parts.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/element-ops.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/table-structure.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/table-sort.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/table-clipboard.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/arrange-ops.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/group-ops.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/slide-search.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/selection-pane.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/slide-ops.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/slide-structure.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/chart-data-editor.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/image-crop.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/workspace-render.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/presentation.js?v={{ v }}"></script>{# V310 : mode présentation #}
+<script src="{{ base_url }}/static/js/atelier/workspace.js?v={{ v }}-p712-1"></script>
+<script src="{{ base_url }}/static/js/atelier/formula-preview.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/calculation-contract.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/formula-functions.js?v={{ v }}-p714-align2"></script>
+<script src="{{ base_url }}/static/js/atelier/formula-preview-graph.js?v={{ v }}-p71213-final1"></script>
+<script src="{{ base_url }}/static/js/atelier/formula-source.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/calculation-cache.js?v={{ v }}-p712-3-p714-1"></script>
+<script src="{{ base_url }}/static/js/atelier/recalculation.js?v={{ v }}-p71213-final1"></script>
+<script src="{{ base_url }}/static/js/atelier/calculation-model.js?v={{ v }}-p71213-1"></script>
+<script src="{{ base_url }}/static/js/atelier/table-chart-link.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/table-chart-dialog.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/formula-bar.js?v={{ v }}-p714-align1"></script>
+<script src="{{ base_url }}/static/js/atelier/text-model.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/text-editor.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/numeric-field-dialog.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/format-ops.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/ribbon-commands.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/theme-charts.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/theme-apply.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/theme-gallery.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/theme-dialog.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/comments-dialog.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/data-panel.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/table-data.js?v={{ v }}-p71213-1"></script>
+<script src="{{ base_url }}/static/js/atelier/period-return-preview.js?v={{ v }}-trial-b03"></script>
+<script src="{{ base_url }}/static/js/atelier/period-return-trial.js?v={{ v }}-trial-b03"></script>
+<script src="{{ base_url }}/static/js/atelier/period-performance.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/date-selection.js?v={{ v }}-p1026"></script>
+<script src="{{ base_url }}/static/js/atelier/perf-mode.js?v={{ v }}-p1208"></script>
+<script src="{{ base_url }}/static/js/atelier/automation-status.js?v={{ v }}-source-b05"></script>{# P6-21/P6-22 : statuts du mode Repérage #}
+<script src="{{ base_url }}/static/js/atelier/automation-control.js?v={{ v }}"></script>{# P9-09 : contrôle global des automatisations #}
+<script src="{{ base_url }}/static/js/atelier/table-dates-step.js?v={{ v }}-p1026"></script>
+<script src="{{ base_url }}/static/js/atelier/table-data-panel.js?v={{ v }}-source-b05"></script>
+<script src="{{ base_url }}/static/js/atelier/synthetic-benchmarks.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/chart-data-panel.js?v={{ v }}"></script>{# P9-06 / P9-07 : sidebar Données des graphiques #}
+<script src="{{ base_url }}/static/js/atelier/benchmark-engine.js?v={{ v }}"></script>{# P11-36 : benchmark synthétique — moteur financier #}
+<script src="{{ base_url }}/static/js/atelier/benchmark-dialog.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/benchmark-panel.js?v={{ v }}"></script>
+    <script src="{{ base_url }}/static/js/atelier/excel-automation.js?v={{ v }}"></script>
+    {% if query_page and base_url %}<script src="/GetGSMData/static/js/session.js"></script>{% endif %}{# données MANDATES : session commune au portail ; absente en accès direct #}
+    <script src="{{ base_url }}/static/js/atelier/query-automation.js?v={{ v }}"></script>{# 09/12/2026 : objets Query #}{# P9-12 : automatisation spéciale (Excel du serveur) #}
+<script src="{{ base_url }}/static/js/atelier/customize-panel.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/data-catalog.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/binding-values.js?v={{ v }}"></script>{# P10.5-02 : valeurs d'une série choisie (partagé avec le moteur agent) #}
+<script src="{{ base_url }}/static/js/atelier/trame-atelier.js?v={{ v }}-p712-1"></script>
+<script>
+TrameAtelier.workspace({
+    projetId: {{ projet_id | tojson }},
+    racine: $('#workspace'), attente: $('#attente'),
+    nouvelImport: new URLSearchParams(location.search).has('import'),
+}).then(() => {
+}).catch(echec);
+try {
+    const avertissement = sessionStorage.getItem('trame-avertissement');
+    if (avertissement) { sessionStorage.removeItem('trame-avertissement'); setTimeout(() => showToast(avertissement, 'error'), 1500); }
+} catch (e) { /* stockage de session indisponible */ }
+</script>
+{% endblock %}

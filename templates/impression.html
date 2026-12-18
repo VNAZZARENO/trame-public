@@ -1,0 +1,39 @@
+<!doctype html>
+{# Phase 6 (P6-PDF-02) : page d'impression PDF d'une révision ENREGISTRÉE. Chaque slide est dessinée par le moteur PUR du
+   Workspace (workspace-render.js › renderSlideContent, celui des miniatures) : aucune interface d'édition (ruban, sidebar,
+   poignées, repères, pastilles de Repérage). Servie uniquement en mémoire au navigateur d'export (trame/export_pdf.py). #}
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{{ titre }}</title>
+<link rel="stylesheet" href="/static/css/atelier/jetons.css">
+<link rel="stylesheet" href="/static/css/atelier/tableaux-graphiques.css">
+<link rel="stylesheet" href="/static/css/atelier/workspace.css">
+<link rel="stylesheet" href="/static/css/atelier/workspace-theme.css">
+<style>
+  @page { margin: 0; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; color-scheme: light; }
+  /* une page PDF par slide, au format exact de la slide (pt) ; ce qui dépasse est coupé au bord comme dans le canvas */
+  .dm-pdf-page { position: relative; overflow: hidden; break-after: page; break-inside: avoid; --dm-workspace-scale: 1.3333333333; }
+  .dm-pdf-page:last-child { break-after: auto; }
+  .dm-pdf-page > .dm-workspace-slide-content { position: absolute; inset: 0; overflow: hidden; }
+  /* cadre d'image sans fichier : repère d'édition du Workspace, jamais imprimé (signalé au contrôle préalable) */
+  .dm-pdf-page .dm-workspace-image-empty { visibility: hidden; }
+  /* repère d'édition d'un champ numérique manuel (pointillé, TASK 42) : indice d'interface, jamais imprimé */
+  .dm-pdf-page .dm-numeric-field { border-bottom: 0; }
+  /* Même signal d'erreur que le Workspace, sans charger les contrôles de la barre fx. */
+  .dm-pdf-page .dm-workspace-cell--formula-error { color: var(--dm-color-danger-600, #b42318) !important; }
+</style>
+</head>
+<body>
+<script type="application/json" id="trame-impression">{{ donnees | tojson }}</script>
+<script src="/static/js/atelier/contrats.js"></script>
+<script src="/static/js/atelier/conditional-format.js"></script>
+<script src="/static/js/atelier/table-render.js"></script>
+<script src="/static/js/atelier/axis-x.js"></script>
+<script src="/static/js/atelier/chart-render.js"></script>
+<script src="/static/js/atelier/image-crop.js"></script>
+<script src="/static/js/atelier/workspace-render.js"></script>
+<script src="/static/js/atelier/impression.js"></script>
+</body>
+</html>

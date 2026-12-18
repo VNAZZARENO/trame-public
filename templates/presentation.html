@@ -1,0 +1,68 @@
+<!doctype html>
+{# V310 : mode présentation. role = « salle » (version ENREGISTRÉE d'une présentation, lancée depuis l'accueil) ou
+   « presentateur » (fenêtre présentateur, qui reçoit la présentation de la salle par BroadcastChannel). Slides dessinées
+   par le moteur PUR du Workspace (workspace-render.js › renderSlideContent), comme l'export PDF. #}
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='6' height='6' x='2' y='2' fill='%233b2099'/%3E%3Crect width='6' height='6' x='8' y='2' fill='%23028282'/%3E%3Crect width='6' height='6' x='2' y='8' fill='%23cc9017'/%3E%3Crect width='6' height='6' x='8' y='8' fill='%2396174b'/%3E%3C/svg%3E">
+<title>{{ titre }} · Trame</title>
+{# les images des éléments sont servies sous « api/images/… », relatif à la racine de Trame #}
+<base href="{{ base_url }}/">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ base_url }}/static/css/atelier/jetons.css?v={{ v }}">
+<link rel="stylesheet" href="{{ base_url }}/static/css/atelier/tableaux-graphiques.css?v={{ v }}">
+<link rel="stylesheet" href="{{ base_url }}/static/css/atelier/workspace.css?v={{ v }}">
+<link rel="stylesheet" href="{{ base_url }}/static/css/atelier/workspace-theme.css?v={{ v }}">
+<link rel="stylesheet" href="{{ base_url }}/static/css/atelier/presentation.css?v={{ v }}">
+<style>html, body { margin: 0; padding: 0; background: #111114; color-scheme: dark; }</style>
+</head>
+<body>
+<div id="presentation"></div>
+{% if role == "salle" %}<script type="application/json" id="trame-presentation">{{ projet | tojson }}</script>{% endif %}
+<script src="{{ base_url }}/static/js/atelier/contrats.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/conditional-format.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/table-render.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/axis-x.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/chart-render.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/image-crop.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/workspace-render.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/presentation.js?v={{ v }}"></script>
+<script>
+(function () {
+  'use strict';
+  var BASE = {{ base_url | tojson }}, P = window.DeckMaker.presentation, racine = document.getElementById('presentation');
+{% if role == "presentateur" %}
+  var canal = new URLSearchParams(location.search).get('canal');
+  if (!canal || typeof BroadcastChannel !== 'function') {
+    racine.className = 'dm-pres-accueil';
+    racine.textContent = 'Cette fenêtre s’ouvre depuis une présentation en cours : touche S ou bouton « Présentateur ».';
+  } else P.presentateur(racine, { canal: canal });
+{% else %}
+  var projet = JSON.parse(document.getElementById('trame-presentation').textContent);
+  var n = P.etat.ordre(projet).length, masquees = (projet.slides || []).length - n;
+  racine.className = 'dm-pres-accueil';
+  var carte = document.createElement('div');
+  carte.className = 'dm-pres-accueil__carte';
+  var h = document.createElement('h1'); h.className = 'dm-pres-accueil__titre'; h.textContent = projet.name || 'Présentation';
+  var meta = document.createElement('p'); meta.className = 'dm-pres-accueil__meta';
+  meta.textContent = n + ' slide' + (n > 1 ? 's' : '') + (masquees ? ' (' + masquees + ' masquée' + (masquees > 1 ? 's' : '') + ', non présentée' + (masquees > 1 ? 's' : '') + ')' : '') + ' · version enregistrée';
+  var lancer = document.createElement('button'); lancer.type = 'button'; lancer.className = 'dm-pres-accueil__lancer';
+  lancer.textContent = 'Lancer la présentation';
+  var aide = document.createElement('p'); aide.className = 'dm-pres-accueil__aide';
+  aide.textContent = 'Flèches ou Espace pour avancer, S pour la fenêtre présentateur, B pour l’écran noir, Échap pour quitter.';
+  var retour = document.createElement('a'); retour.className = 'dm-pres-accueil__retour'; retour.href = BASE + '/';
+  retour.textContent = 'Retour à l’accueil';
+  [h, meta, lancer, aide, retour].forEach(function (x) { carte.appendChild(x); });
+  racine.appendChild(carte);
+  lancer.disabled = !n;
+  lancer.addEventListener('click', function () {
+    P.ouvrir(projet, { depuisDebut: true, urlPresentateur: BASE + '/presentation/presentateur', onFermer: function () { lancer.focus(); } });
+  });
+  lancer.focus();
+{% endif %}
+})();
+</script>
+</body>
+</html>

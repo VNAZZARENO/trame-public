@@ -1,0 +1,150 @@
+/* P5-25 : surfaces d'interface du Workspace. Les couleurs de document et les pastilles
+   de palette restent celles du projet ; aucun filtre ou changement des objets. */
+html[data-atelier][data-theme="dark"] .dm-workspace-perf.is-on,
+html[data-atelier][data-theme="dark"] .dm-perf-chip.is-on,
+html[data-atelier][data-theme="dark"] .dm-perf-chip[aria-pressed="true"] {
+  background: color-mix(in srgb, #b49aff 28%, #1e252e);
+  border-color: #b49aff;
+  color: #f3eefe;
+}
+html[data-atelier][data-theme="dark"] .dm-workspace-perf.is-mixed { border-color: #b49aff; }
+html[data-atelier][data-theme="dark"] {
+  color-scheme: dark;
+  --papier: #151A21;
+  --carte: #1E252E;
+  --creux: #171D25;
+  --encre: #E7EDF5;
+  --encre-2: #B7C2D0;
+  --encre-3: #9AA8B9;
+  --estompe: #78899B;
+  --filet: rgba(231, 237, 245, .14);
+  --filet-doux: rgba(231, 237, 245, .08);
+  --dm-color-brand-700: #C4B1F7;
+  --dm-color-brand-800: #C4B1F7;
+}
+/* P10-15 : éditeur de thèmes, onglets et onglet Graphiques (jetons TRAME, clair / sombre) */
+.dm-theme-tabs { display: flex; gap: var(--dm-space-2); padding: 0 var(--dm-space-5); border-bottom: 1px solid var(--dm-color-border); }
+.dm-theme-tab { border: 0; background: transparent; padding: 8px 12px; font: inherit; font-weight: 600; color: var(--dm-color-text-secondary); cursor: pointer; border-bottom: 2px solid transparent; }
+.dm-theme-tab.is-selected { color: var(--dm-color-detection-strong); border-bottom-color: var(--dm-color-detection); }
+.dm-theme-dialog--charts { width: min(1040px, calc(100vw - 32px)); }
+.dm-theme-charts { display: grid; gap: var(--dm-space-3); }
+.dm-theme-charts__top { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) auto; gap: var(--dm-space-2); align-items: center; }
+.dm-theme-charts__preview { border: 1px solid var(--dm-color-border); border-radius: var(--dm-radius-lg); padding: var(--dm-space-2); background: var(--dm-color-surface-sunken, var(--dm-color-surface)); }
+.dm-theme-charts__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--dm-space-2); flex-wrap: wrap; margin-bottom: var(--dm-space-2); }
+.dm-theme-charts__types, .dm-theme-charts__chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.dm-theme-charts__type, .dm-theme-charts__chip { border: 1px solid var(--dm-color-border); border-radius: 999px; background: var(--dm-color-surface); padding: 4px 10px; font: inherit; font-size: var(--dm-font-size-sm); color: var(--dm-color-text-secondary); cursor: pointer; }
+.dm-theme-charts__type.is-selected, .dm-theme-charts__chip.is-selected { border-color: var(--dm-color-detection); color: var(--dm-color-detection-strong); background: var(--dm-color-detection-soft); }
+.dm-theme-charts__badge { font-size: var(--dm-font-size-xs); font-weight: 700; color: var(--dm-color-detection-strong); background: var(--dm-color-detection-soft); border-radius: 999px; padding: 2px 10px; }
+.dm-theme-charts__stage { background: #fff; border-radius: var(--dm-radius-md); padding: 6px; margin-bottom: var(--dm-space-2); color-scheme: light;
+  --dm-color-text-primary: #17131F; --dm-color-text-secondary: #45404F; --dm-color-text-muted: #837E8C; --dm-chart-text: #45404F; }   /* l'aperçu est un document : mêmes valeurs en clair et en sombre */
+.dm-theme-charts__stage svg { display: block; width: 100%; height: auto; max-height: 250px; cursor: pointer; }
+.dm-theme-charts__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--dm-space-3); }
+.dm-theme-charts__card { border: 1px solid var(--dm-color-border); border-radius: var(--dm-radius-lg); padding: var(--dm-space-2) var(--dm-space-3); min-width: 0; }
+.dm-theme-charts__cardhead { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; border-bottom: 1px solid var(--dm-color-border); padding-bottom: 6px; margin-bottom: 8px; }
+.dm-theme-charts__cardhead h3 { margin: 0; font-size: var(--dm-font-size-md); }
+.dm-theme-charts__cardhead span { font-size: var(--dm-font-size-xs); color: var(--dm-color-text-muted); }
+.dm-theme-charts__cardbody { display: grid; gap: 8px; }
+.dm-theme-charts__accbody { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+.dm-theme-charts__field { display: grid; gap: 2px; font-size: var(--dm-font-size-sm); color: var(--dm-color-text-primary); }
+.dm-theme-charts__color { display: flex; gap: 6px; align-items: center; }
+.dm-theme-charts__swatch { flex: none; width: 30px; height: 28px; border: 1px solid var(--dm-color-border); border-radius: var(--dm-radius-md); cursor: pointer; }
+.dm-theme-charts__check { display: flex; gap: 6px; align-items: center; font-size: var(--dm-font-size-sm); }
+.dm-theme-charts__note { margin: 0; font-size: var(--dm-font-size-xs); color: var(--dm-color-text-muted); line-height: 1.4; }
+.dm-theme-charts__foot { padding: 8px 0; position: sticky; bottom: 0; background: var(--dm-color-surface); border-top: 1px solid var(--dm-color-border); }   /* Sauvegarder / Fermer toujours accessibles */
+.dm-theme-charts__stage .dm-theme-sel { stroke: #5B3FD0; stroke-width: 2; stroke-dasharray: 4 3; }
+.dm-theme-charts__stage g.dm-theme-sel { filter: drop-shadow(0 0 3px #5B3FD0); stroke: none; }
+.dm-theme-charts__stage svg.dm-theme-sel-area { outline: 2px dashed #5B3FD0; outline-offset: -2px; }
+@media (max-width: 760px) { .dm-theme-charts__cards, .dm-theme-charts__top { grid-template-columns: 1fr; } }
+html[data-atelier][data-theme="dark"] .dm-comment { background: var(--dm-color-surface-sunken); }
+html[data-atelier][data-theme="dark"] .dm-comments .dm-comment { background: transparent; }   /* P9-05 : sidebar */
+html[data-atelier][data-theme="dark"] .dm-comment-thread { border-color: var(--dm-color-border-strong); }
+/* Le schéma des contrôles du document reste clair, y compris dans les miniatures. */
+.dm-workspace-slide { color-scheme: light; }
+/* Valeurs de repli du rendu documentaire, identiques au mode clair. Cela ne vise ni
+   le contour de sélection ni les commandes ; les styles explicites restent prioritaires. */
+.dm-workspace-el__body {
+  --dm-color-text-primary: #17131F;
+  --dm-color-text-secondary: #45404F;
+  --dm-color-text-muted: #837E8C;
+  --dm-chart-text: #45404F;
+}
+html[data-atelier][data-theme="dark"] .dm-workspace-anglebadge { color: #17131F; }
+
+/* P10-16 : bouton Visualiser (commun aux deux onglets), décision « modifications non sauvegardées » / suppression ; jetons du thème (clair / sombre) */
+.dm-themeedit { position: relative; }
+.dm-themeedit__tabrow { display: flex; align-items: flex-end; gap: var(--dm-space-2); }
+.dm-themeedit__tabrow .dm-themeedit__tabs { flex: 1 1 auto; }
+.dm-themeedit__visual { margin-bottom: 4px; white-space: nowrap; }
+.dm-themeedit__visual.is-active { background: var(--dm-color-brand-50); border-color: var(--dm-color-action-primary); color: var(--dm-color-action-primary); }
+.dm-themeedit__veil { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: rgba(16, 24, 40, 0.35); }
+.dm-themeedit__decision { width: min(440px, calc(100% - 32px)); background: var(--dm-color-surface); color: var(--dm-color-text-primary); border: 1px solid var(--dm-color-border);
+  border-radius: var(--dm-radius-lg); box-shadow: 0 12px 32px rgba(16, 24, 40, 0.24); padding: var(--dm-space-4) var(--dm-space-5); }
+.dm-themeedit__decisiontitle { margin: 0 0 var(--dm-space-2); font-size: var(--dm-font-size-md); }
+.dm-themeedit__decisiontext { margin: 0 0 var(--dm-space-4); font-size: var(--dm-font-size-sm); color: var(--dm-color-text-secondary); }
+.dm-themeedit__decisionactions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--dm-space-2); }
+.dm-themeedit__foot.dm-theme-charts__foot { position: static; padding: var(--dm-space-3) var(--dm-space-5); }   /* P10-16 : pied Graphiques hors défilement, aligné sur celui des Tableaux */
+
+/* P10-16 (clôture) : panneau latéral « Mes thèmes » du POC n° 15 (222 px ; 186 px puis 165 px en fenêtre étroite) ; jetons TRAME (clair / sombre) */
+.dm-themeedit, .dm-theme-dialog--charts { width: min(1120px, calc(100vw - 32px)); }
+.dm-themeedit__shell { display: grid; grid-template-columns: 222px minmax(0, 1fr); flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.dm-themeedit__shell > .dm-themeedit__body { min-height: 0; overflow: auto; }
+.dm-themeedit__lib { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; overflow: hidden; padding: var(--dm-space-3); border-right: var(--dm-border-width-thin) solid var(--dm-color-border); background: var(--dm-color-surface-sunken); }
+.dm-themeedit__libhead { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: var(--dm-font-size-sm); color: var(--dm-color-text-primary); }
+.dm-themeedit__libcount { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--dm-color-brand-50); color: var(--dm-color-action-primary); font-size: var(--dm-font-size-xs); font-weight: 600; text-align: center; }
+.dm-themeedit__libhint, .dm-themeedit__libfiltre, .dm-themeedit__libempty { margin: 0; font-size: var(--dm-font-size-xs); color: var(--dm-color-text-muted); }
+.dm-themeedit__libfiltre:empty { display: none; }
+.dm-themeedit__libnew { width: 100%; justify-content: center; color: var(--dm-color-action-primary); border-color: var(--dm-color-action-primary); }
+.dm-themeedit__libsearch { width: 100%; box-sizing: border-box; }
+.dm-themeedit__liblist { flex: 1 1 auto; min-height: 60px; overflow-y: auto; overflow-x: hidden; }
+.dm-themeedit__libitem { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; padding: 7px 8px; margin: 0 0 3px; border: var(--dm-border-width-thin) solid transparent; border-radius: var(--dm-radius-md); background: transparent; color: var(--dm-color-text-primary); text-align: left; font: inherit; cursor: pointer; }
+.dm-themeedit__libitem::before { content: "\25A6"; flex: none; color: var(--dm-color-action-primary); }
+.dm-themeedit__libitem[data-kind="chart"]::before { content: "\25A5"; }
+.dm-themeedit__libitem:hover:not(:disabled) { background: var(--dm-color-brand-50); }
+.dm-themeedit__libitem[aria-pressed="true"] { background: var(--dm-color-brand-50); border-color: var(--dm-color-action-primary); }
+.dm-themeedit__libitem:focus-visible { outline: none; box-shadow: var(--dm-focus-ring); }
+.dm-themeedit__libitem:disabled { cursor: not-allowed; opacity: 0.6; }
+.dm-themeedit__libtext { flex: 1 1 auto; min-width: 0; }
+.dm-themeedit__libname { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--dm-font-size-sm); font-weight: 600; }
+.dm-themeedit__libnote { display: block; font-size: var(--dm-font-size-xs); color: var(--dm-color-text-muted); }
+.dm-themeedit__libswatches { display: flex; gap: 2px; flex: none; }
+.dm-themeedit__libswatch { width: 10px; height: 10px; border-radius: 2px; border: var(--dm-border-width-thin) solid var(--dm-color-border); }
+.dm-themeedit__libactions { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.dm-themeedit__libactions [data-dm-th="lib-remove"] { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .dm-themeedit__shell { grid-template-columns: 186px minmax(0, 1fr); } }
+@media (max-width: 800px) { .dm-themeedit__shell { grid-template-columns: 165px minmax(0, 1fr); } }
+.dm-themeedit__shell .dm-theme-charts__top { grid-template-columns: minmax(0, 1fr) auto; }   /* sélecteur remplacé par « Mes thèmes » : nom + Réinitialiser */
+/* P10-21 : galerie du bouton « Thèmes » (Accueil) — application des thèmes enregistrés, favoris, accès à l'éditeur. Jetons TRAME seulement ;
+   taille fixe avec défilement interne (le catalogue arrive après l'ouverture : le menu ne grandit pas hors de la fenêtre). */
+.dm-workspace-menu--themes { width: min(560px, calc(100vw - 16px)); padding: var(--dm-space-2); }
+.dm-themegallery { display: flex; flex-direction: column; gap: var(--dm-space-2); min-width: 0; }
+.dm-themegallery__head { display: flex; align-items: center; gap: var(--dm-space-2); }
+.dm-themegallery__title { flex: none; font-size: var(--dm-font-size-sm); font-weight: var(--dm-font-weight-semibold); color: var(--dm-color-text-primary); }
+.dm-themegallery__search { flex: 1 1 auto; min-width: 0; }
+.dm-themegallery__body { height: min(380px, calc(100vh - 260px)); min-height: 140px; overflow-x: hidden; overflow-y: auto; }
+.dm-themegallery__section + .dm-themegallery__section { margin-top: var(--dm-space-2); }
+.dm-themegallery__sectiontitle { margin: 0 0 4px; font-size: var(--dm-font-size-xs); font-weight: var(--dm-font-weight-semibold); color: var(--dm-color-text-muted); }
+.dm-themegallery__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.dm-themegallery__card { position: relative; min-width: 0; }
+.dm-themegallery__apply { display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: 100%; box-sizing: border-box; padding: 6px; border: var(--dm-border-width-thin) solid var(--dm-color-border); border-radius: var(--dm-radius-md); background: var(--dm-color-surface); color: var(--dm-color-text-primary); font: inherit; text-align: left; cursor: pointer; }
+.dm-themegallery__apply:hover { border-color: var(--dm-color-action-primary); background: var(--dm-color-brand-50); }
+.dm-themegallery__apply:focus-visible { outline: none; box-shadow: var(--dm-focus-ring); }
+.dm-themegallery__card.is-applied .dm-themegallery__apply { border-color: var(--dm-color-action-primary); box-shadow: 0 0 0 1px var(--dm-color-action-primary); }
+.dm-themegallery__name { min-width: 0; padding-right: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--dm-font-size-xs); }
+.dm-themegallery__fav { position: absolute; right: 6px; bottom: 4px; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--dm-radius-md); background: transparent; color: var(--dm-color-text-muted); cursor: pointer; }
+.dm-themegallery__fav:hover, .dm-themegallery__fav[aria-pressed="true"] { color: var(--dm-color-danger); }
+.dm-themegallery__fav:focus-visible { outline: none; box-shadow: var(--dm-focus-ring); }
+.dm-themegallery__mini { display: block; width: 100%; height: 54px; box-sizing: border-box; }
+.dm-themegallery__mini--table { display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(5, 1fr); overflow: hidden; border: var(--dm-border-width-thin) solid var(--dm-color-border); background: #FFFFFF; }
+.dm-themegallery__cell { display: flex; align-items: center; justify-content: center; min-width: 0; box-sizing: border-box; }
+.dm-themegallery__cell i { display: block; width: 58%; height: 1px; }
+.dm-themegallery__base { display: flex; flex-wrap: wrap; gap: 4px; }
+.dm-themegallery__chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border: var(--dm-border-width-thin) solid var(--dm-color-border); border-radius: var(--dm-radius-md); background: var(--dm-color-surface); color: var(--dm-color-text-primary); font: inherit; font-size: var(--dm-font-size-xs); cursor: pointer; }
+.dm-themegallery__chip i { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border: var(--dm-border-width-thin) solid var(--dm-color-border); border-radius: 3px; font-size: 10px; font-style: normal; font-weight: 700; }
+.dm-themegallery__chip:hover, .dm-themegallery__chip.is-applied { border-color: var(--dm-color-action-primary); background: var(--dm-color-brand-50); }
+.dm-themegallery__chip:focus-visible { outline: none; box-shadow: var(--dm-focus-ring); }
+.dm-themegallery__empty { margin: var(--dm-space-3) 0; text-align: center; font-size: var(--dm-font-size-sm); color: var(--dm-color-text-muted); }
+.dm-themegallery__foot { display: flex; justify-content: flex-end; padding-top: var(--dm-space-2); border-top: var(--dm-border-width-thin) solid var(--dm-color-border); }
+/* P10-21 : cœur de favori dans la liste « Mes thèmes » de l'éditeur (bouton distinct à côté de l'entrée) */
+.dm-themeedit__librow { display: flex; align-items: center; gap: 2px; margin: 0 0 3px; }
+.dm-themeedit__librow > .dm-themeedit__libitem { flex: 1 1 auto; min-width: 0; margin: 0; }
+.dm-themeedit__librow > .dm-themegallery__fav { position: static; flex: none; }

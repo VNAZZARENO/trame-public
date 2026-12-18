@@ -1,0 +1,379 @@
+{
+ "job_id": "8920d4ba4c2f",
+ "name": "Poids des lignes et score ESG",
+ "as_of": "2026-11-30",
+ "status": "partial",
+ "chart": {
+  "format": 1,
+  "type": "scatter",
+  "title": "",
+  "notes": [],
+  "stats": [
+   {
+    "series": "Tendance",
+    "kind": "linear",
+    "x": "linear",
+    "y": "linear",
+    "slope": 0.6044790533431806,
+    "intercept": -0.2854101557379084,
+    "r2": 0.02307765227214109,
+    "n": 50
+   }
+  ],
+  "options": {
+   "size": null,
+   "label": "nom",
+   "log_x": false,
+   "log_y": false,
+   "trend": {
+    "kind": "linear",
+    "window": 3
+   }
+  },
+  "x": {
+   "col": "esg_score",
+   "kind": "number",
+   "bucket": null,
+   "unit": "number"
+  },
+  "series": [
+   {
+    "name": "FUND_A",
+    "role": "measure",
+    "unit": "percent-points",
+    "points": [
+     {
+      "x": 3.74,
+      "y": 7.450041,
+      "label": "Société fictive 06"
+     },
+     {
+      "x": 3.96,
+      "y": 4.17176,
+      "label": "Société fictive 42"
+     },
+     {
+      "x": 3.93,
+      "y": 3.310084,
+      "label": "Société fictive 10"
+     },
+     {
+      "x": 3.93,
+      "y": 3.307524,
+      "label": "Société fictive 41"
+     },
+     {
+      "x": 3.54,
+      "y": 2.683783,
+      "label": "Société fictive 20"
+     },
+     {
+      "x": 3.43,
+      "y": 2.457358,
+      "label": "Société fictive 26"
+     },
+     {
+      "x": 4.04,
+      "y": 2.420845,
+      "label": "Société fictive 25"
+     },
+     {
+      "x": 3.65,
+      "y": 2.295215,
+      "label": "Société fictive 12"
+     },
+     {
+      "x": 3.63,
+      "y": 2.239955,
+      "label": "Société fictive 34"
+     },
+     {
+      "x": 4.07,
+      "y": 2.193758,
+      "label": "Société fictive 40"
+     },
+     {
+      "x": 3.65,
+      "y": 2.179946,
+      "label": "Société fictive 36"
+     },
+     {
+      "x": 3.61,
+      "y": 2.16173,
+      "label": "Société fictive 13"
+     },
+     {
+      "x": 3.63,
+      "y": 2.139632,
+      "label": "Société fictive 15"
+     },
+     {
+      "x": 3.8,
+      "y": 2.114264,
+      "label": "Société fictive 38"
+     },
+     {
+      "x": 3.64,
+      "y": 2.070193,
+      "label": "Société fictive 23"
+     },
+     {
+      "x": 3.91,
+      "y": 2.030038,
+      "label": "Société fictive 32"
+     },
+     {
+      "x": 3.73,
+      "y": 1.972792,
+      "label": "Société fictive 09"
+     },
+     {
+      "x": 3.89,
+      "y": 1.965983,
+      "label": "Société fictive 14"
+     },
+     {
+      "x": 3.94,
+      "y": 1.885803,
+      "label": "Société fictive 21"
+     },
+     {
+      "x": 3.67,
+      "y": 1.85147,
+      "label": "Société fictive 18"
+     },
+     {
+      "x": 3.66,
+      "y": 1.832349,
+      "label": "Société fictive 16"
+     },
+     {
+      "x": 3.89,
+      "y": 1.819807,
+      "label": "Société fictive 19"
+     },
+     {
+      "x": 3.96,
+      "y": 1.812638,
+      "label": "Société fictive 17"
+     },
+     {
+      "x": 3.2,
+      "y": 1.797308,
+      "label": "Société fictive 03"
+     },
+     {
+      "x": 3.48,
+      "y": 1.792011,
+      "label": "Société fictive 37"
+     },
+     {
+      "x": 3.85,
+      "y": 1.78987,
+      "label": "Société fictive 50"
+     },
+     {
+      "x": 3.39,
+      "y": 1.760605,
+      "label": "Société fictive 24"
+     },
+     {
+      "x": 3.33,
+      "y": 1.742856,
+      "label": "Société fictive 29"
+     },
+     {
+      "x": 3.75,
+      "y": 1.735745,
+      "label": "Société fictive 02"
+     },
+     {
+      "x": 3.99,
+      "y": 1.734625,
+      "label": "Société fictive 44"
+     },
+     {
+      "x": 3.79,
+      "y": 1.703387,
+      "label": "Société fictive 45"
+     },
+     {
+      "x": 3.92,
+      "y": 1.652248,
+      "label": "Société fictive 01"
+     },
+     {
+      "x": 3.93,
+      "y": 1.65013,
+      "label": "Société fictive 11"
+     },
+     {
+      "x": 3.28,
+      "y": 1.645412,
+      "label": "Société fictive 22"
+     },
+     {
+      "x": 3.4,
+      "y": 1.636972,
+      "label": "Société fictive 48"
+     },
+     {
+      "x": 3.54,
+      "y": 1.536448,
+      "label": "Société fictive 33"
+     },
+     {
+      "x": 4.2,
+      "y": 1.511257,
+      "label": "Société fictive 07"
+     },
+     {
+      "x": 3.75,
+      "y": 1.511223,
+      "label": "Société fictive 08"
+     },
+     {
+      "x": 3.69,
+      "y": 1.45489,
+      "label": "Société fictive 30"
+     },
+     {
+      "x": 3.84,
+      "y": 1.405349,
+      "label": "Société fictive 27"
+     },
+     {
+      "x": 4.04,
+      "y": 1.400727,
+      "label": "Société fictive 51"
+     },
+     {
+      "x": 3.73,
+      "y": 1.286706,
+      "label": "Société fictive 46"
+     },
+     {
+      "x": 3.97,
+      "y": 1.275343,
+      "label": "Société fictive 05"
+     },
+     {
+      "x": 3.66,
+      "y": 1.21267,
+      "label": "Société fictive 47"
+     },
+     {
+      "x": 3.95,
+      "y": 1.11461,
+      "label": "Société fictive 04"
+     },
+     {
+      "x": 3.12,
+      "y": 1.101157,
+      "label": "Société fictive 35"
+     },
+     {
+      "x": 3.42,
+      "y": 1.089581,
+      "label": "Société fictive 43"
+     },
+     {
+      "x": 3.73,
+      "y": 1.08895,
+      "label": "Société fictive 49"
+     },
+     {
+      "x": 3.16,
+      "y": 1.082508,
+      "label": "Société fictive 39"
+     },
+     {
+      "x": 3.71,
+      "y": 0.913786,
+      "label": "Société fictive 31"
+     }
+    ]
+   },
+   {
+    "name": "Tendance",
+    "role": "trend",
+    "unit": "percent-points",
+    "points": [
+     {
+      "x": 3.12,
+      "y": 1.6005644906928151
+     },
+     {
+      "x": 4.2,
+      "y": 2.2534018683034502
+     }
+    ]
+   }
+  ],
+  "n_points": 50,
+  "unit": "percent-points",
+  "y": {
+   "label": "poids",
+   "unit": "percent-points"
+  }
+ },
+ "n_rows": 50,
+ "warnings": [
+  "Poids, score ESG et capitalisation des lignes : esg_positions : millésime 2025 = défaut EsgScreen pour un arrêté au 2026-11-30"
+ ],
+ "provenance": [
+  {
+   "query": "Poids, score ESG et capitalisation des lignes",
+   "items": [
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-11-30",
+     "requested_date": "2026-11-30",
+     "served_date": "2026-11-30",
+     "fetched_at": "2026-12-10T11:19:26",
+     "rows": 51,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": ""
+    },
+    {
+     "source": "esg_positions",
+     "service": "EsgScreen (:7004)",
+     "url": "http://localhost:7004/api/portfolio/FUND_A/holdings?date=2026-11-30&year=2025",
+     "requested_date": "2026-11-30",
+     "served_date": "2026-11-30",
+     "fetched_at": "2026-12-10T11:19:40",
+     "rows": 51,
+     "from_cache": true,
+     "warnings": [
+      "millésime 2025 = défaut EsgScreen pour un arrêté au 2026-11-30"
+     ],
+     "scope": "",
+     "arrete": ""
+    },
+    {
+     "source": "capitalisations",
+     "service": "EsgService (:7003)",
+     "url": "http://localhost:7003/api/market-data?cap=&em=&limit=10000",
+     "requested_date": "2026-11-30",
+     "served_date": null,
+     "fetched_at": "2026-12-10T11:19:33",
+     "rows": 21152,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": ""
+    }
+   ]
+  }
+ ],
+ "queries": [
+  {
+   "id": "bfe5885cf8",
+   "name": "Poids, score ESG et capitalisation des lignes",
+   "n_rows": 50
+  }
+ ]
+}

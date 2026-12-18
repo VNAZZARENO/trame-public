@@ -1,0 +1,180 @@
+{
+  "from": "poc-1",
+  "to": "poc-2",
+  "changes": [
+    {
+      "slideId": null,
+      "elementId": null,
+      "path": "schemaVersion",
+      "action": "version",
+      "before": "poc-1",
+      "after": "poc-2"
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-titre",
+      "path": "content.paragraphs",
+      "action": "added",
+      "reason": "texte structuré poc-2 (une ligne = un paragraphe)"
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-multi",
+      "path": "content.text",
+      "action": "normalized",
+      "before": "Ligne 1\r\nLigne 2\rLigne 3\n\nLigne 5\n",
+      "after": "Ligne 1\nLigne 2\nLigne 3\n\nLigne 5\n",
+      "reason": "retours chariot remplacés par des sauts de ligne"
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-multi",
+      "path": "content.paragraphs",
+      "action": "added",
+      "reason": "texte structuré poc-2 (une ligne = un paragraphe)"
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-vide",
+      "path": "content.paragraphs",
+      "action": "added",
+      "reason": "texte structuré poc-2 (une ligne = un paragraphe)"
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-tab",
+      "path": "content.rows.@r0",
+      "action": "added",
+      "reason": "tableau sans en-tête (P5) : rendu conservé en styles explicites"
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-tab",
+      "path": "style.showHeader",
+      "action": "converted",
+      "before": true,
+      "after": false,
+      "reason": "tableau sans en-tête (P5) : rendu conservé en styles explicites"
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-tab",
+      "path": "style.zebra",
+      "action": "converted",
+      "before": true,
+      "after": false,
+      "reason": "tableau sans en-tête (P5) : rendu conservé en styles explicites"
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-tab",
+      "path": "style.rowStyles",
+      "action": "added",
+      "reason": "tableau sans en-tête (P5) : rendu conservé en styles explicites",
+      "after": {
+        "r2": {
+          "background": "#F5F7FA"
+        },
+        "r0": {
+          "background": "#1D4274",
+          "color": "#FFFFFF",
+          "bold": true,
+          "heightPt": 17.95
+        }
+      }
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-tab",
+      "path": "style.cellStyles",
+      "action": "added",
+      "reason": "tableau sans en-tête (P5) : rendu conservé en styles explicites",
+      "after": {
+        "r0": {
+          "c1": {
+            "format": {
+              "kind": "text",
+              "decimals": 0,
+              "currency": null
+            }
+          },
+          "c2": {
+            "format": {
+              "kind": "text",
+              "decimals": 0,
+              "currency": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-tab",
+      "path": "style.headerBackground",
+      "action": "removed",
+      "before": "#1D4274",
+      "reason": "tableau sans en-tête (P5) : rendu conservé en styles explicites"
+    },
+    {
+      "slideId": "sld-p1-01",
+      "elementId": "el-p1-tab",
+      "path": "style.headerColor",
+      "action": "removed",
+      "before": "#FFFFFF",
+      "reason": "tableau sans en-tête (P5) : rendu conservé en styles explicites"
+    },
+    {
+      "slideId": "sld-p1-02",
+      "elementId": null,
+      "path": "background",
+      "action": "replaced",
+      "before": "red",
+      "after": null,
+      "reason": "couleur non conforme (#RRGGBB attendu)"
+    },
+    {
+      "slideId": "sld-p1-02",
+      "elementId": "el-p1-forme",
+      "path": "style.stroke",
+      "action": "replaced",
+      "before": "url(https://exemple.invalid/x)",
+      "after": null,
+      "reason": "couleur non conforme (#RRGGBB attendu)"
+    },
+    {
+      "slideId": "sld-p1-02",
+      "elementId": "el-p1-image-ext",
+      "path": "content.src",
+      "action": "replaced",
+      "before": "javascript:alert(1)",
+      "after": null,
+      "reason": "adresse d'image non conforme (fichier Trame ou données intégrées attendus)"
+    },
+    {
+      "slideId": "sld-p1-02",
+      "elementId": "el-p1-couleurs",
+      "path": "content.paragraphs",
+      "action": "added",
+      "reason": "texte structuré poc-2 (une ligne = un paragraphe)"
+    },
+    {
+      "slideId": "sld-p1-02",
+      "elementId": "el-p1-couleurs",
+      "path": "style.color",
+      "action": "replaced",
+      "before": "rgb(0,0,0)",
+      "after": null,
+      "reason": "couleur non conforme (#RRGGBB attendu)"
+    },
+    {
+      "slideId": "sld-p1-02",
+      "elementId": "el-p1-couleurs",
+      "path": "style.background",
+      "action": "replaced",
+      "before": "",
+      "after": null,
+      "reason": "couleur non conforme (#RRGGBB attendu)"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{# data-consultation : le catalogue sert ici à parcourir les séries, pas à remplacer une liaison #}
+{% block html_attrs %} data-consultation{% endblock %}
+{% block head %}
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/jetons.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/data-catalog.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/catalogue-navigation.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/catalogue-series.css?v={{ v }}">
+{% endblock %}
+{% block header_actions %}
+<span class="muet" id="lu-le" style="font-size:12px"></span>
+<button class="btn btn-secondary" id="actualiser" type="button">Actualiser</button>
+<a class="btn btn-secondary" href="/DataLoader/" target="_blank" rel="noopener">Ouvrir le DataLoader</a>
+{% endblock %}
+{% block content %}
+<div class="donnees-catalogue" id="catalogue"><div class="attente"><h2>Chargement du catalogue</h2>
+    <p>Jusqu'à vingt secondes la première fois.</p><div class="barre indeterminee"><span></span></div></div></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ base_url }}/static/js/atelier/contrats.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/catalogue-navigation.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/catalogue-series.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/conditional-format.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/data-catalog.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/trame-atelier.js?v={{ v }}"></script>
+<script>
+let instance = null;
+async function afficher(forcer) {
+    $('#actualiser').disabled = true;
+    try {
+        if (instance) {
+            const c = await instance.refresh();
+            $('#lu-le').textContent = 'Lu le ' + dateFr(c.lu_le);
+            return;
+        }
+        instance = await TrameAtelier.consultation({racine: $('#catalogue'), forcer,
+            lu: c => { $('#lu-le').textContent = 'Lu le ' + dateFr(c.lu_le); }});
+    } finally { $('#actualiser').disabled = false; }
+}
+$('#actualiser').addEventListener('click', () => {
+    if (!instance) $('#catalogue').innerHTML = '<div class="attente"><h2>Chargement du catalogue</h2><div class="barre indeterminee"><span></span></div></div>';
+    afficher(true).catch(echec);
+});
+afficher(false).catch(echec);
+</script>
+{% endblock %}

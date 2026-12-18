@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="intro">Enregistré en quittant le champ.</p>
+<div class="table-card">
+    <div class="table-header"><div class="table-title">Mainteneurs</div></div>
+    <div class="table-scroll">
+        <table class="data-table">
+            <thead><tr><th>Nom de la présentation</th><th>Mainteneur</th><th>Suppléant</th><th>Fichier d'origine</th><th class="numeric">Données reliées</th></tr></thead>
+            <tbody id="liste"><tr><td colspan="5" class="loading-state">Chargement…</td></tr></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+async function charger() {
+    const liste = await api('GET', '/projets');
+    const champ = (p, cle, libelle, valeur) => `<input class="champ" data-id="${esc(p.projectId)}" data-cle="${cle}" data-revision="${Number(p.revision) || 0}" value="${esc(valeur)}" data-initial="${esc(valeur)}" aria-label="${libelle} de ${esc(p.name)}" maxlength="120">`;
+    $('#liste').innerHTML = liste.map(p => `<tr><td>${champ(p, 'nom', 'Nom', p.name)}</td><td>${champ(p, 'mainteneur', 'Mainteneur', p.mainteneur)}</td>
+        <td>${champ(p, 'suppleant', 'Suppléant', p.suppleant)}</td><td class="muet">${esc(p.importedFileName || '—')}</td>
+        <td class="numeric">${p.n_liaisons ? `${p.n_reliees} / ${p.n_liaisons}` : '—'}</td></tr>`).join('')
+        || '<tr><td colspan="5" class="empty-state">Aucune présentation à attribuer pour l\'instant.</td></tr>';
+}
+$('#liste').addEventListener('change', async e => {
+    const c = e.target.closest('input.champ'); if (!c) return;
+    if (c.dataset.cle === 'nom' && !c.value.trim()) { c.value = c.dataset.initial; showToast('Le nom ne peut pas être vide.', 'error'); return; }
+    // P9-11 D1 : la révision lue est envoyée ; la nouvelle révision est reportée sur les champs de la même présentation
+    try { const r = await api('PUT', `/projets/${encodeURIComponent(c.dataset.id)}/registre`, {[c.dataset.cle]: c.value, base: Number(c.dataset.revision)});
+          $('#liste').querySelectorAll('input.champ').forEach(x => { if (x.dataset.id === c.dataset.id) x.dataset.revision = r.revision; });
+          c.dataset.initial = c.value.trim(); showToast('Enregistré.'); }
+    catch (err) { c.value = c.dataset.initial; echec(err); }
+});
+$('#liste').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input.champ')) e.target.blur(); });
+charger().catch(echec);
+</script>
+{% endblock %}

@@ -1,0 +1,102 @@
+{
+ "job_id": "0d5f8ac05150",
+ "name": "Répartition par pays (test)",
+ "as_of": "2026-11-30",
+ "status": "done",
+ "chart": {
+  "format": 1,
+  "type": "pie",
+  "title": "",
+  "notes": [
+   "8 catégories regroupées dans « Autres »"
+  ],
+  "stats": [],
+  "options": {
+   "donut": true,
+   "top": 8,
+   "others": true
+  },
+  "x": {
+   "col": "pays",
+   "kind": "category",
+   "bucket": null,
+   "unit": null
+  },
+  "categories": [
+   "DE",
+   "NL",
+   "FR",
+   "SE",
+   "DK",
+   "AT",
+   "FI",
+   "GB",
+   "Autres"
+  ],
+  "series": [
+   {
+    "name": "poids (%)",
+    "role": "measure",
+    "unit": "percent-points",
+    "values": [
+     22.978403999999998,
+     12.551238999999999,
+     10.672166,
+     8.509896000000001,
+     8.102355,
+     7.5213,
+     6.648971,
+     5.333306,
+     16.198295
+    ],
+    "shares": [
+     23.32455627583161,
+     12.740313922016187,
+     10.83293410856632,
+     8.638091146516283,
+     8.224410849607553,
+     7.634602695531521,
+     6.74913271895961,
+     5.41364822087863,
+     16.442310062092293
+    ],
+    "shares_unit": "percent"
+   }
+  ],
+  "total": 98.51593199999999,
+  "unit": "percent-points",
+  "y": {
+   "label": "poids (%)",
+   "unit": "percent-points"
+  }
+ },
+ "n_rows": 16,
+ "warnings": [],
+ "provenance": [
+  {
+   "query": "Répartition par pays (test)",
+   "items": [
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-11-30",
+     "requested_date": "2026-11-30",
+     "served_date": "2026-11-30",
+     "fetched_at": "2026-12-10T11:19:26",
+     "rows": 51,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": ""
+    }
+   ]
+  }
+ ],
+ "queries": [
+  {
+   "id": "339331f00d",
+   "name": "Répartition par pays (test)",
+   "n_rows": 16
+  }
+ ]
+}

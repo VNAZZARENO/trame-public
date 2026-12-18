@@ -1,0 +1,6 @@
+# Tests : en plus de requirements.txt. Les tests de navigateur utilisent Playwright et Edge (ignorés sans Edge).
+-r requirements.txt
+playwright==1.62.0
+psutil==7.2.2
+openpyxl==3.1.5
+pypdf>=5.0

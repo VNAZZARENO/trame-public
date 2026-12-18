@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Banc du contrat poc-2</title>
+</head>
+<body>
+  <script src="/static/js/atelier/contrats.js"></script>
+  <script>
+    // Applique un cas de poc2_invalides.json à une copie du projet de base (mode d'emploi de la fixture).
+    window.appliquerCas = function (base, cas) {
+      var p = DeckMaker.utils.clone(base);
+      if (cas.remplace === 'racine') Object.keys(cas.valeur).forEach(function (k) { p[k] = cas.valeur[k]; });
+      else if (cas.remplace === 'slide') p.slides = p.slides.map(function (s) { return s.slideId === cas.slideId ? cas.valeur : s; });
+      else {
+        var s = p.slides.filter(function (x) { return x.slideId === cas.slideId; })[0];
+        s.elements = s.elements.map(function (e) { return e.elementId === cas.valeur.elementId ? cas.valeur : e; });
+      }
+      return p;
+    };
+  </script>
+</body>
+</html>

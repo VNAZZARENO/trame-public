@@ -1,0 +1,128 @@
+/* Trame : mode présentation (V310). Salle : la slide sur fond noir, bandeau au mouvement de la souris.
+   Présentateur : slide en cours, suivante, notes de l'orateur, chrono. Toujours sombre, quel que soit le thème. */
+
+.dm-pres {
+  position: fixed; inset: 0; z-index: 2147483000;
+  background: #000; color: #E8E8EA;
+  font-family: var(--dm-font-family-ui, system-ui, sans-serif);
+  outline: none; overflow: hidden;
+}
+.dm-pres [hidden], .dm-pres[hidden] { display: none !important; }
+.dm-pres--salle { cursor: none; }
+.dm-pres--salle.dm-pres--active { cursor: default; }
+
+/* --- slide ----------------------------------------------------------------- */
+.dm-pres-scene { position: absolute; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; }
+.dm-pres-cadre { position: relative; overflow: hidden; flex: none; background: #fff; isolation: isolate; }   /* z-index des objets contenus */
+.dm-pres-cadre > .dm-workspace-slide-content { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* repères d'édition du Workspace, jamais montrés en présentation (comme à l'impression) */
+.dm-pres-cadre .dm-workspace-image-empty { visibility: hidden; }
+.dm-pres-cadre .dm-numeric-field { border-bottom: 0; }
+.dm-pres-cadre .dm-workspace-cell--formula-error { color: #b42318 !important; }
+
+.dm-pres-voile {
+  position: absolute; inset: 0; z-index: 1; background: #000; display: flex; align-items: center; justify-content: center;
+  color: #8A8A93; font-size: 15px; text-align: center; padding: 24px;
+}
+
+/* --- bandeau de la salle ---------------------------------------------------- */
+.dm-pres-barre {
+  position: absolute; z-index: 2; left: 50%; bottom: 20px; transform: translate(-50%, 8px);
+  display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+  background: rgba(24, 24, 28, 0.88); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+.dm-pres--active .dm-pres-barre, .dm-pres-barre:hover, .dm-pres-barre:focus-within {
+  opacity: 1; pointer-events: auto; transform: translate(-50%, 0);
+}
+.dm-pres-rang { min-width: 64px; text-align: center; color: #fff; }
+.dm-pres-sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.14); margin: 0 4px; }
+.dm-pres-espace { flex: 1 1 auto; min-width: 8px; }
+.dm-pres-temps { color: #fff; }
+
+.dm-pres-btn {
+  min-width: 32px; height: 32px; padding: 0 8px; border-radius: 6px;
+  border: 1px solid transparent; background: transparent; color: #E8E8EA;
+  font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
+  transition: background-color 120ms ease-out;
+}
+.dm-pres-btn--texte { font-size: 13px; }
+.dm-pres-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+.dm-pres-btn:focus-visible { outline: 2px solid #7C9CFF; outline-offset: 1px; }
+.dm-pres-btn:disabled { opacity: 0.35; cursor: default; }
+.dm-pres-btn[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); }
+
+.dm-pres-reste { color: #B8B8C0; }
+.dm-pres-reste--proche { color: #F5A524; }
+.dm-pres-reste--depasse { color: #F97066; font-weight: 600; }
+
+.dm-pres-avis {
+  position: absolute; z-index: 3; top: 20px; left: 50%; transform: translateX(-50%); max-width: min(640px, 90vw);
+  padding: 10px 14px; border-radius: 8px; background: rgba(24, 24, 28, 0.94); border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px; color: #fff; text-align: center;
+}
+
+/* --- fenêtre présentateur --------------------------------------------------- */
+.dm-pres--presentateur { position: fixed; display: grid; grid-template-rows: auto 1fr; background: #111114; }
+.dm-prez-haut {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-variant-numeric: tabular-nums;
+}
+.dm-prez-temps { font-size: 30px; font-weight: 600; color: #fff; letter-spacing: 0.01em; }
+.dm-prez-temps--pause { color: #8A8A93; }
+.dm-prez-haut .dm-pres-reste { font-size: 18px; }
+.dm-prez-heure { font-size: 18px; color: #B8B8C0; min-width: 52px; text-align: right; }
+.dm-prez-cible { font-size: 13px; color: #B8B8C0; display: inline-flex; align-items: center; gap: 6px; }
+.dm-prez-cible input {
+  width: 64px; height: 30px; padding: 0 8px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #1C1C21; color: #fff; font: inherit; font-variant-numeric: tabular-nums;
+}
+.dm-prez-cible input:focus-visible { outline: 2px solid #7C9CFF; outline-offset: 1px; }
+
+.dm-prez-corps { display: grid; grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr); gap: 16px; padding: 16px; min-height: 0; }
+.dm-prez-slides { display: grid; grid-template-rows: minmax(0, 3fr) auto auto minmax(0, 1.4fr); gap: 10px; min-height: 0; }
+.dm-prez-courante, .dm-prez-suivante {
+  position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; background: #000; border-radius: 6px;
+}
+.dm-prez-courante--noir .dm-pres-cadre { opacity: 0.25; }
+.dm-prez-nav { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.dm-prez-rang { min-width: 72px; text-align: center; color: #fff; font-size: 15px; }
+.dm-prez-etiquette { font-size: 12px; color: #8A8A93; }
+.dm-prez-vide { color: #8A8A93; font-size: 14px; }
+
+.dm-prez-notes {
+  display: grid; grid-template-rows: auto 1fr; min-height: 0;
+  background: #18181C; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;
+}
+.dm-prez-notes-tete { display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.dm-prez-notes-texte { overflow: auto; padding: 14px 16px; line-height: 1.5; white-space: pre-wrap; color: #F2F2F4; }
+.dm-prez-notes-texte--vide { color: #6E6E78; }
+
+.dm-prez-attente {
+  position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+  background: #111114; color: #B8B8C0; font-size: 15px; padding: 24px; text-align: center;
+}
+
+/* --- page autonome (lancement depuis l'accueil) ----------------------------- */
+.dm-pres-accueil {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #111114; color: #E8E8EA;
+  font-family: var(--dm-font-family-ui, system-ui, sans-serif); padding: 24px;
+}
+.dm-pres-accueil__carte { width: min(460px, 100%); text-align: center; }
+.dm-pres-accueil__titre { font-size: 22px; font-weight: 600; margin: 0 0 6px; color: #fff; text-wrap: balance; }
+.dm-pres-accueil__meta { font-size: 14px; color: #8A8A93; margin: 0 0 24px; }
+.dm-pres-accueil__lancer {
+  height: 44px; padding: 0 22px; border-radius: 8px; border: 0; background: #3B2099; color: #fff;
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 120ms ease-out;
+}
+.dm-pres-accueil__lancer:hover { background: #4C2DBF; }
+.dm-pres-accueil__lancer:focus-visible { outline: 2px solid #7C9CFF; outline-offset: 2px; }
+.dm-pres-accueil__aide { font-size: 13px; color: #8A8A93; margin: 18px 0 0; line-height: 1.6; }
+.dm-pres-accueil__retour { display: inline-block; margin-top: 16px; color: #B8B8C0; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-pres-barre, .dm-pres-btn { transition: none; }
+}

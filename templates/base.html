@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr"{% block html_attrs %}{% endblock %}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ titre }} · Trame{% endblock %}</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='6' height='6' x='2' y='2' fill='%233b2099'/%3E%3Crect width='6' height='6' x='8' y='2' fill='%23028282'/%3E%3Crect width='6' height='6' x='2' y='8' fill='%23cc9017'/%3E%3Crect width='6' height='6' x='8' y='8' fill='%2396174b'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/main.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/trame.css?v={{ v }}">
+    {% block head %}{% endblock %}
+    <script>
+        window.TRAME_BASE_URL = '{{ base_url }}';
+        (function() {
+            try { if (localStorage.getItem('trame-theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } } catch (e) { /* Stockage bloqué : thème clair, puis bascule en mémoire. */ }
+            // Barre latérale repliée : posée sur <html> avant le premier rendu, pas de saut.
+            // Le Workspace la replie d'office (data-replier), sans toucher à la préférence mémorisée.
+            var collapsed = false;
+            try { collapsed = localStorage.getItem('trame-sidebar') === 'collapsed'; } catch (e) { /* préférence facultative */ }
+            if (collapsed || document.documentElement.hasAttribute('data-replier')) {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        })();
+    </script>
+</head>
+<body>
+    {% set active = page_active or page %}
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Menu" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a class="side-logo" href="/" title="Portail">
+                <span class="logo-squares">
+                    <span class="logo-square blue"></span><span class="logo-square teal"></span>
+                    <span class="logo-square gold"></span><span class="logo-square red"></span>
+                </span>
+                <span>
+                    <div class="logo-text">TRAME</div>
+                    <div class="logo-back">&larr; Portail</div>
+                </span>
+            </a>
+            <div class="sidebar-actions">
+                <button class="theme-toggle" id="theme-toggle" type="button" title="Basculer le thème" aria-label="Basculer le thème">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <button class="sidebar-collapse" id="sidebar-collapse" type="button" title="Replier la barre" aria-label="Replier la barre latérale">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">Présentations</div>
+                <a href="{{ base_url }}/" class="nav-item {{ 'active' if active == 'accueil' }}" title="Accueil">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1H4a1 1 0 01-1-1zM9 21v-8h6v8"/></svg>
+                    <span class="nav-label">Accueil</span>
+                </a>
+                <a href="{{ base_url }}/?vue=historique" class="nav-item" title="Historique des présentations">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 7v5l3 2M21 12a9 9 0 11-9-9"/></svg>
+                    <span class="nav-label">Historique</span>
+                </a>
+                <a href="{{ base_url }}/?vue=corbeille" class="nav-item" title="Corbeille : présentations supprimées, restaurables">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6"/></svg>
+                    <span class="nav-label">Corbeille</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title nav-section-title-action">Mes favoris
+                    <button type="button" class="favoris-gerer" id="favoris-gerer" title="Gérer mes favoris" aria-label="Gérer mes favoris">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+                    </button>
+                </div>
+                <div id="favoris-rapides"></div>
+                <a href="#" class="nav-item" id="favoris-plus" hidden title="Tous les favoris">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>
+                    <span class="nav-label"></span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Données</div>
+                <a href="{{ base_url }}/donnees" class="nav-item {{ 'active' if active == 'donnees' }}" title="Données">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+                    <span class="nav-label">Données</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">Réglages</div>
+                <a href="{{ base_url }}/configuration" class="nav-item {{ 'active' if active == 'configuration' }}" title="Configuration">
+                    <svg class="nav-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                    <span class="nav-label">Configuration</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" id="qui" title="Votre nom">
+                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+                <span class="nav-label">Indiquer votre nom</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main">
+        {% block main %}
+        <div class="top-bar">
+            <h1 class="page-title">{% block page_title %}{{ titre }}{% endblock %}</h1>
+            <div class="top-bar-right">
+                {% block header_actions %}{% endblock %}
+            </div>
+        </div>
+
+        <div class="main-content">
+            {% block content %}{% endblock %}
+        </div>
+        {% endblock %}
+    </main>
+
+    <div id="toast"></div>
+
+    <script>
+        // Barre latérale repliable (même barre que les autres outils Acme AM) : état mémorisé.
+        (function() {
+            const html = document.documentElement;
+            const btn = document.getElementById('sidebar-collapse');
+            function syncLabel() {
+                const collapsed = html.classList.contains('sidebar-collapsed');
+                btn.title = collapsed ? 'Déplier la barre' : 'Replier la barre';
+                btn.setAttribute('aria-label', btn.title + ' latérale');
+                btn.setAttribute('aria-expanded', String(!collapsed));
+            }
+            btn.addEventListener('click', function() {
+                html.classList.toggle('sidebar-collapsed');
+                if (!html.hasAttribute('data-replier')) {
+                    localStorage.setItem('trame-sidebar', html.classList.contains('sidebar-collapsed') ? 'collapsed' : 'open');
+                }
+                syncLabel();
+                window.dispatchEvent(new Event('resize'));   // le Workspace recalcule son zoom
+            });
+            syncLabel();
+            const menu = document.getElementById('mobile-menu-toggle'), sidebar = document.getElementById('sidebar');
+            menu.addEventListener('click', function() {
+                const open = sidebar.classList.toggle('open');
+                menu.setAttribute('aria-expanded', String(open));
+            });
+            document.addEventListener('click', function(evt) {
+                if (sidebar.classList.contains('open') && !sidebar.contains(evt.target) && !menu.contains(evt.target)) {
+                    sidebar.classList.remove('open');
+                    menu.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
+
+        document.getElementById('theme-toggle').addEventListener('click', function() {
+            const html = document.documentElement;
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                try { localStorage.setItem('trame-theme', 'light'); } catch (e) { /* session courante */ }
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                try { localStorage.setItem('trame-theme', 'dark'); } catch (e) { /* session courante */ }
+            }
+            document.dispatchEvent(new CustomEvent('trame-theme-change'));
+        });
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'show toast-' + (type || 'success');
+            setTimeout(function() { toast.className = ''; }, 3500);
+        }
+
+        const $ = (sel, racine) => (racine || document).querySelector(sel);
+        const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+        // « 2026-10-15 » → 15/10/2026 ; horodatage → 15/10/2026 10:30, heure de Paris.
+        const dateFr = iso => {
+            if (!iso) return '—';
+            if (iso.length <= 10) return iso.split('-').reverse().join('/');
+            const d = new Date(iso);
+            return isNaN(d) ? iso : d.toLocaleString('fr-FR', {timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'}).replace(',', '');
+        };
+
+        // Appel de l'API de Trame ; lève une erreur portant le message du serveur.
+        async function api(methode, chemin, corps) {
+            const options = {method: methode, headers: {}};
+            if (corps instanceof FormData) options.body = corps;
+            else if (corps !== undefined) { options.body = JSON.stringify(corps); options.headers['Content-Type'] = 'application/json'; }
+            // Données MANDATES : seules les lectures de Query portent le jeton de la session partagée.
+            const jeton = chemin.startsWith('/query/') && window.GsmSession && GsmSession.jeton();
+            if (jeton) options.headers['X-MANDATES-Token'] = jeton;
+            const reponse = await fetch(window.TRAME_BASE_URL + '/api' + chemin, options);
+            if (!reponse.ok) {
+                let detail = reponse.status === 405 ? 'Requête refusée par le proxy (405).' : 'Erreur ' + reponse.status;
+                let code;
+                try { const corps = await reponse.json(); detail = corps.detail || detail; code = corps.code; } catch (e) { /* corps non JSON */ }
+                const erreur = new Error(detail);
+                erreur.status = reponse.status;   // pour distinguer un refus (4xx) d'une panne, sans changer le message
+                if (code) erreur.code = code;
+                throw erreur;
+            }
+            return reponse.json();
+        }
+        const echec = e => showToast(e.message || String(e), 'error');
+
+        // Fermeture animée d'une modale ou d'un menu : classe « sortie » (trame.css), puis masqué ou retiré.
+        function fermerEnDouceur(el, retirer) {
+            if (!el || el.hidden || el.classList.contains('sortie')) return;
+            const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            el.classList.add('sortie');
+            // TASK 22 : rouverte pendant l'animation (« sortie » retirée par l'ouverture), elle reste affichée
+            setTimeout(() => { if (!el.classList.contains('sortie')) return; el.classList.remove('sortie'); if (retirer) el.remove(); else el.hidden = true; }, reduit ? 0 : 180);
+        }
+    </script>
+    <script src="{{ base_url }}/static/js/trame.js?v={{ v }}-p712-1"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

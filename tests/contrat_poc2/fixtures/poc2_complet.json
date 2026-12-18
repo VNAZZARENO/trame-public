@@ -1,0 +1,1319 @@
+{
+  "schemaVersion": "poc-2",
+  "projectId": "prj-fixture-poc2",
+  "name": "Fixture poc-2 complète",
+  "isMock": false,
+  "sourceKind": "import",
+  "importedFileName": "fixture_synthetique.pptx",
+  "createdBy": {
+    "userId": null,
+    "displayName": "Fixture"
+  },
+  "createdAt": "2026-10-16T09:00:00Z",
+  "updatedAt": "2026-10-16T09:00:00Z",
+  "generatedAt": null,
+  "slideSize": {
+    "aspectRatio": "16:9",
+    "widthPt": 960,
+    "heightPt": 540
+  },
+  "trame": {
+    "mainteneur": "Fixture",
+    "suppleant": null,
+    "noteFixture": "champ Trame conservé tel quel"
+  },
+  "slides": [
+    {
+      "slideId": "sld-p2-01",
+      "name": "Textes et tableau",
+      "background": "#FFFFFF",
+      "elements": [
+        {
+          "elementId": "el-p2-riche",
+          "kind": "text",
+          "name": "Texte riche",
+          "description": null,
+          "layout": {
+            "x": 0.05,
+            "y": 0.05,
+            "width": 0.5,
+            "height": 0.6,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": true,
+            "origin": "user-inserted"
+          },
+          "bindings": [],
+          "content": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Chiffre d'affaires ",
+                    "style": {
+                      "bold": true,
+                      "color": "#0F2340"
+                    }
+                  },
+                  {
+                    "text": "en hausse",
+                    "style": {
+                      "italic": true,
+                      "underline": true,
+                      "highlightColor": "#FFF4CC"
+                    }
+                  },
+                  {
+                    "text": " de 4,2 %",
+                    "style": {
+                      "fontFamily": "Arial",
+                      "fontSizePt": 20
+                    }
+                  },
+                  {
+                    "text": "1",
+                    "style": {
+                      "baseline": "super"
+                    }
+                  },
+                  {
+                    "text": " (ancien objectif barré)",
+                    "style": {
+                      "strike": true
+                    }
+                  },
+                  {
+                    "text": "2",
+                    "style": {
+                      "baseline": "sub"
+                    }
+                  }
+                ],
+                "level": 0,
+                "list": null,
+                "align": "center",
+                "spaceBeforePt": 0,
+                "spaceAfterPt": 6,
+                "lineSpacing": {
+                  "mode": "multiple",
+                  "value": 1.15
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Points clés",
+                    "style": {}
+                  }
+                ],
+                "level": 0,
+                "list": null,
+                "align": "justify",
+                "indent": {
+                  "leftPt": 0,
+                  "firstLinePt": 18
+                },
+                "lineSpacing": {
+                  "mode": "exact",
+                  "value": 24
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Europe",
+                    "style": {}
+                  }
+                ],
+                "level": 0,
+                "list": {
+                  "type": "bullet",
+                  "char": null,
+                  "font": null,
+                  "color": null,
+                  "sizeRatio": null
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Allemagne",
+                    "style": {}
+                  }
+                ],
+                "level": 1,
+                "list": {
+                  "type": "bullet",
+                  "char": "–",
+                  "font": "Arial",
+                  "color": "#2A78D6",
+                  "sizeRatio": 1.2
+                },
+                "indent": {
+                  "leftPt": 54,
+                  "firstLinePt": -27
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Ligne 1\nsuite après saut de ligne\tet tabulation",
+                    "style": {}
+                  }
+                ],
+                "level": 2,
+                "list": {
+                  "type": "bullet"
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Premier",
+                    "style": {}
+                  }
+                ],
+                "level": 0,
+                "list": {
+                  "type": "number",
+                  "format": "arabicPeriod",
+                  "start": 1
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Deuxième",
+                    "style": {}
+                  }
+                ],
+                "level": 0,
+                "list": {
+                  "type": "number",
+                  "format": "arabicPeriod",
+                  "start": 1
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Sous-point",
+                    "style": {}
+                  }
+                ],
+                "level": 1,
+                "list": {
+                  "type": "number",
+                  "format": "alphaLcParenR",
+                  "start": 3
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "",
+                    "style": {}
+                  }
+                ],
+                "level": 0,
+                "list": null
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Format arabicParenR",
+                    "style": {}
+                  }
+                ],
+                "level": 3,
+                "list": {
+                  "type": "number",
+                  "format": "arabicParenR"
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Format alphaLcPeriod",
+                    "style": {}
+                  }
+                ],
+                "level": 4,
+                "list": {
+                  "type": "number",
+                  "format": "alphaLcPeriod"
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Format alphaUcPeriod",
+                    "style": {}
+                  }
+                ],
+                "level": 5,
+                "list": {
+                  "type": "number",
+                  "format": "alphaUcPeriod"
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Format romanLcPeriod",
+                    "style": {}
+                  }
+                ],
+                "level": 6,
+                "list": {
+                  "type": "number",
+                  "format": "romanLcPeriod"
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Format romanUcPeriod",
+                    "style": {}
+                  }
+                ],
+                "level": 7,
+                "list": {
+                  "type": "number",
+                  "format": "romanUcPeriod"
+                }
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Niveau maximal",
+                    "style": {}
+                  }
+                ],
+                "level": 8,
+                "list": null,
+                "align": null,
+                "indent": null,
+                "spaceBeforePt": null,
+                "spaceAfterPt": null,
+                "lineSpacing": null
+              }
+            ],
+            "text": "Chiffre d'affaires en hausse de 4,2 %1 (ancien objectif barré)2\nPoints clés\nEurope\nAllemagne\nLigne 1\nsuite après saut de ligne\tet tabulation\nPremier\nDeuxième\nSous-point\n\nFormat arabicParenR\nFormat alphaLcPeriod\nFormat alphaUcPeriod\nFormat romanLcPeriod\nFormat romanUcPeriod\nNiveau maximal"
+          },
+          "style": {
+            "fontFamily": "Calibri",
+            "fontSizePt": 16,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#101828",
+            "align": "left",
+            "verticalAlign": "top",
+            "background": null
+          }
+        },
+        {
+          "elementId": "el-p2-simple",
+          "kind": "text",
+          "name": "Titre",
+          "description": null,
+          "layout": {
+            "x": 0.05,
+            "y": 0.7,
+            "width": 0.5,
+            "height": 0.1,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": true,
+            "origin": "pptx-import"
+          },
+          "bindings": [],
+          "content": {
+            "text": "Titre simple\ndeuxième ligne",
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Titre simple",
+                    "style": {}
+                  }
+                ],
+                "level": 0,
+                "list": null
+              },
+              {
+                "runs": [
+                  {
+                    "text": "deuxième ligne",
+                    "style": {}
+                  }
+                ],
+                "level": 0,
+                "list": null
+              }
+            ]
+          },
+          "style": {
+            "fontFamily": "Calibri",
+            "fontSizePt": 24,
+            "bold": true,
+            "italic": false,
+            "underline": false,
+            "color": "#101828",
+            "align": "left",
+            "verticalAlign": "top",
+            "background": null
+          }
+        },
+        {
+          "elementId": "el-p2-tab",
+          "kind": "table",
+          "name": "Tableau stylé",
+          "description": null,
+          "layout": {
+            "x": 0.57,
+            "y": 0.05,
+            "width": 0.4,
+            "height": 0.3,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": true,
+            "origin": "pptx-import"
+          },
+          "bindings": [
+            {
+              "bindingId": "bnd-p2-cell",
+              "role": "cell",
+              "label": "ZZAP XX — perf. 1 an",
+              "seriesId": "fixture_actions|ZZAP XX|PX_LAST",
+              "universeId": "fixture_actions"
+            }
+          ],
+          "content": {
+            "columns": [
+              {
+                "columnKey": "c1",
+                "header": "Fonds"
+              },
+              {
+                "columnKey": "c2",
+                "header": "Perf. 1 an"
+              },
+              {
+                "columnKey": "c3",
+                "header": "Volatilité"
+              }
+            ],
+            "rows": [
+              {
+                "rowKey": "r1",
+                "cells": {
+                  "c1": {
+                    "value": "ZZ Actions Monde",
+                    "bindingId": null
+                  },
+                  "c2": {
+                    "value": 4.2,
+                    "bindingId": "bnd-p2-cell"
+                  },
+                  "c3": {
+                    "value": 12.4,
+                    "bindingId": null
+                  }
+                }
+              },
+              {
+                "rowKey": "r2",
+                "cells": {
+                  "c1": {
+                    "value": "ZZ Crédit (2 lignes)",
+                    "bindingId": null
+                  },
+                  "c2": {
+                    "value": 1.1,
+                    "bindingId": null
+                  },
+                  "c3": {
+                    "value": 3.2,
+                    "bindingId": null
+                  }
+                }
+              },
+              {
+                "rowKey": "r3",
+                "cells": {
+                  "c1": {
+                    "value": "",
+                    "bindingId": null
+                  },
+                  "c2": {
+                    "value": null,
+                    "bindingId": null
+                  },
+                  "c3": {
+                    "value": 2.9,
+                    "bindingId": null
+                  }
+                }
+              }
+            ],
+            "merges": [
+              {
+                "rowKey": "r2",
+                "columnKey": "c1",
+                "rowSpan": 2,
+                "colSpan": 1
+              }
+            ]
+          },
+          "style": {
+            "fontFamily": "Calibri",
+            "fontSizePt": 11,
+            "bodyColor": "#101828",
+            "borderColor": "#DFE4EA",
+            "zebra": false,
+            "showHeader": false,
+            "columnStyles": {
+              "c1": {
+                "align": "left",
+                "widthRatio": 0.4,
+                "format": {
+                  "kind": "text",
+                  "decimals": 0,
+                  "currency": null
+                }
+              },
+              "c2": {
+                "align": "right",
+                "widthRatio": null,
+                "format": {
+                  "kind": "percent",
+                  "decimals": 1,
+                  "currency": null
+                }
+              },
+              "c3": {
+                "align": "right",
+                "widthRatio": null,
+                "format": {
+                  "kind": "percent",
+                  "decimals": 1,
+                  "currency": null
+                }
+              }
+            },
+            "border": {
+              "widthPt": 0.75,
+              "dash": "dashed",
+              "inner": "all",
+              "outer": true
+            },
+            "rowStyles": {
+              "r1": {
+                "background": "#F2F4F7",
+                "color": null,
+                "bold": true,
+                "heightPt": 24
+              },
+              "r3": {
+                "heightPt": null
+              }
+            },
+            "cellStyles": {
+              "r1": {
+                "c2": {
+                  "background": "#FFF4CC",
+                  "bold": true,
+                  "italic": false,
+                  "underline": true,
+                  "fontSizePt": 12,
+                  "align": "center",
+                  "verticalAlign": "middle",
+                  "color": "#B42318",
+                  "borders": {
+                    "top": null,
+                    "right": {
+                      "widthPt": 0,
+                      "dash": "solid",
+                      "color": null
+                    },
+                    "bottom": {
+                      "widthPt": 1.5,
+                      "dash": "dotted",
+                      "color": "#B42318"
+                    }
+                  }
+                }
+              },
+              "r2": {
+                "c3": {
+                  "format": {
+                    "kind": "bps",
+                    "decimals": 0,
+                    "currency": null
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slideId": "sld-p2-02",
+      "name": "Graphiques",
+      "background": "#F9FAFB",
+      "elements": [
+        {
+          "elementId": "el-p2-pie",
+          "kind": "chart",
+          "name": "Camembert",
+          "description": null,
+          "layout": {
+            "x": 0.05,
+            "y": 0.05,
+            "width": 0.3,
+            "height": 0.4,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": true,
+            "origin": "pptx-import"
+          },
+          "bindings": [
+            {
+              "bindingId": "bnd-el-p2-pie-p1",
+              "role": "cell",
+              "label": "Poids actions",
+              "seriesId": "fixture_actions|ZZAP XX|PX_LAST",
+              "universeId": "fixture_actions"
+            }
+          ],
+          "content": {
+            "chartType": "pie",
+            "xKind": "category",
+            "series": [],
+            "slices": [
+              {
+                "sliceKey": "p1",
+                "label": "Actions",
+                "value": 42.5,
+                "bindingId": "bnd-el-p2-pie-p1"
+              },
+              {
+                "sliceKey": "p2",
+                "label": "Obligations",
+                "value": 37.0,
+                "bindingId": null
+              },
+              {
+                "sliceKey": "p3",
+                "label": "Monétaire",
+                "value": 20.5,
+                "bindingId": null
+              }
+            ]
+          },
+          "style": {
+            "title": "Allocation pie",
+            "showTitle": true,
+            "showLegend": true,
+            "legendPosition": "bottom",
+            "fontFamily": "Calibri",
+            "fontSizePt": 11,
+            "background": null,
+            "showGridlines": false,
+            "axisX": {
+              "show": true,
+              "title": null,
+              "format": {
+                "kind": "date",
+                "decimals": 0,
+                "currency": null
+              }
+            },
+            "axisY": {
+              "show": true,
+              "title": null,
+              "min": null,
+              "max": null,
+              "format": {
+                "kind": "number",
+                "decimals": 1,
+                "currency": null
+              }
+            },
+            "seriesStyles": {},
+            "sliceStyles": {
+              "p1": {
+                "color": "#2A78D6"
+              },
+              "p2": {
+                "color": "#1BAF7A"
+              },
+              "p3": {
+                "color": "#F79009"
+              }
+            },
+            "pie": {
+              "startAngleDeg": 90,
+              "holeRatio": 0,
+              "sort": "desc"
+            },
+            "dataLabels": {
+              "show": true,
+              "position": "outsideEnd",
+              "content": "categoryPercent",
+              "format": {
+                "kind": "percent",
+                "decimals": 0,
+                "currency": null
+              },
+              "fontSizePt": 9,
+              "color": "#344054",
+              "lastPointOnly": false
+            }
+          }
+        },
+        {
+          "elementId": "el-p2-anneau",
+          "kind": "chart",
+          "name": "Camembert",
+          "description": null,
+          "layout": {
+            "x": 0.7,
+            "y": 0.05,
+            "width": 0.25,
+            "height": 0.4,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": true,
+            "origin": "pptx-import"
+          },
+          "bindings": [],
+          "content": {
+            "chartType": "doughnut",
+            "xKind": "category",
+            "series": [],
+            "slices": [
+              {
+                "sliceKey": "p1",
+                "label": "Actions",
+                "value": null,
+                "bindingId": null
+              },
+              {
+                "sliceKey": "p2",
+                "label": "Obligations",
+                "value": 0,
+                "bindingId": null
+              },
+              {
+                "sliceKey": "p3",
+                "label": "Monétaire",
+                "value": null,
+                "bindingId": null
+              }
+            ]
+          },
+          "style": {
+            "title": "Allocation doughnut",
+            "showTitle": true,
+            "showLegend": true,
+            "legendPosition": "bottom",
+            "fontFamily": "Calibri",
+            "fontSizePt": 11,
+            "background": null,
+            "showGridlines": false,
+            "axisX": {
+              "show": true,
+              "title": null,
+              "format": {
+                "kind": "date",
+                "decimals": 0,
+                "currency": null
+              }
+            },
+            "axisY": {
+              "show": true,
+              "title": null,
+              "min": null,
+              "max": null,
+              "format": {
+                "kind": "number",
+                "decimals": 1,
+                "currency": null
+              }
+            },
+            "seriesStyles": {},
+            "sliceStyles": {
+              "p1": {
+                "color": "#2A78D6"
+              },
+              "p2": {
+                "color": "#1BAF7A"
+              },
+              "p3": {
+                "color": "#F79009"
+              }
+            },
+            "pie": {
+              "startAngleDeg": 90,
+              "holeRatio": 0.5,
+              "sort": "desc"
+            },
+            "dataLabels": {
+              "show": true,
+              "position": "outsideEnd",
+              "content": "categoryPercent",
+              "format": {
+                "kind": "percent",
+                "decimals": 0,
+                "currency": null
+              },
+              "fontSizePt": 9,
+              "color": "#344054",
+              "lastPointOnly": false
+            }
+          }
+        },
+        {
+          "elementId": "el-p2-nuage",
+          "kind": "chart",
+          "name": "Nuage XY",
+          "description": null,
+          "layout": {
+            "x": 0.37,
+            "y": 0.05,
+            "width": 0.3,
+            "height": 0.4,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": true,
+            "origin": "pptx-import"
+          },
+          "bindings": [
+            {
+              "bindingId": "bnd-p2-y",
+              "role": "series",
+              "label": "ZZAP XX — rendement",
+              "seriesId": "fixture_actions|ZZAP XX|PX_LAST",
+              "universeId": "fixture_actions"
+            },
+            {
+              "bindingId": "bnd-p2-x",
+              "role": "series",
+              "label": "ZZAP XX — volatilité",
+              "seriesId": "fixture_actions|ZZAP XX|VOL_1Y",
+              "universeId": "fixture_actions"
+            }
+          ],
+          "content": {
+            "chartType": "scatter",
+            "xKind": "number",
+            "series": [
+              {
+                "seriesKey": "s1",
+                "label": "ZZAP XX",
+                "bindingId": "bnd-p2-y",
+                "xSource": {
+                  "bindingId": "bnd-p2-x",
+                  "label": "Volatilité 1 an"
+                },
+                "cachedPoints": [
+                  {
+                    "x": 12.4,
+                    "y": 3.1,
+                    "date": "2026-08-31"
+                  },
+                  {
+                    "x": 9.8,
+                    "y": 2.2,
+                    "date": "2026-09-30"
+                  },
+                  {
+                    "x": 15,
+                    "y": -1.5
+                  }
+                ]
+              }
+            ]
+          },
+          "style": {
+            "title": "Rendement / volatilité",
+            "showTitle": true,
+            "showLegend": true,
+            "legendPosition": "bottom",
+            "fontFamily": "Calibri",
+            "fontSizePt": 11,
+            "background": null,
+            "showGridlines": true,
+            "axisX": {
+              "show": true,
+              "title": "Volatilité 1 an",
+              "min": 0,
+              "max": 20,
+              "format": {
+                "kind": "number",
+                "decimals": 1,
+                "currency": null
+              }
+            },
+            "axisY": {
+              "show": true,
+              "title": null,
+              "min": null,
+              "max": null,
+              "format": {
+                "kind": "number",
+                "decimals": 1,
+                "currency": null
+              }
+            },
+            "seriesStyles": {
+              "s1": {
+                "color": "#2A78D6",
+                "lineWidthPt": 2,
+                "showMarkers": true,
+                "markerSizePt": 6,
+                "showLine": false
+              }
+            }
+          }
+        },
+        {
+          "elementId": "el-p2-combine",
+          "kind": "chart",
+          "name": "Combiné",
+          "description": null,
+          "layout": {
+            "x": 0.05,
+            "y": 0.5,
+            "width": 0.6,
+            "height": 0.45,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": true,
+            "origin": "pptx-import"
+          },
+          "bindings": [
+            {
+              "bindingId": "bnd-p2-c1",
+              "role": "series",
+              "label": "Encours",
+              "seriesId": null,
+              "universeId": null
+            },
+            {
+              "bindingId": "bnd-p2-c2",
+              "role": "series",
+              "label": "ZZTX10 XX",
+              "seriesId": "fixture_taux|ZZTX10 XX|YIELD",
+              "universeId": "fixture_taux"
+            },
+            {
+              "bindingId": "bnd-p2-c3",
+              "role": "series",
+              "label": "Objectif",
+              "seriesId": null,
+              "universeId": null
+            }
+          ],
+          "content": {
+            "chartType": "column",
+            "xKind": "date",
+            "series": [
+              {
+                "seriesKey": "s1",
+                "label": "Encours",
+                "bindingId": "bnd-p2-c1",
+                "cachedPoints": [
+                  {
+                    "x": "2026-04-30",
+                    "y": 10
+                  },
+                  {
+                    "x": "2026-05-31",
+                    "y": 11
+                  },
+                  {
+                    "x": "2026-06-30",
+                    "y": 12
+                  },
+                  {
+                    "x": "2026-07-31",
+                    "y": 12.5
+                  },
+                  {
+                    "x": "2026-08-31",
+                    "y": 13
+                  },
+                  {
+                    "x": "2026-09-30",
+                    "y": 14
+                  }
+                ]
+              },
+              {
+                "seriesKey": "s2",
+                "label": "ZZTX10 XX",
+                "bindingId": "bnd-p2-c2",
+                "cachedPoints": [
+                  {
+                    "x": "2026-04-30",
+                    "y": 3.1
+                  },
+                  {
+                    "x": "2026-05-31",
+                    "y": 3.0
+                  },
+                  {
+                    "x": "2026-06-30",
+                    "y": 2.9
+                  },
+                  {
+                    "x": "2026-07-31",
+                    "y": 3.2
+                  },
+                  {
+                    "x": "2026-08-31",
+                    "y": 3.3
+                  },
+                  {
+                    "x": "2026-09-30",
+                    "y": 3.25
+                  }
+                ]
+              },
+              {
+                "seriesKey": "s3",
+                "label": "Objectif",
+                "bindingId": "bnd-p2-c3",
+                "cachedPoints": [
+                  {
+                    "x": "2026-04-30",
+                    "y": 9
+                  },
+                  {
+                    "x": "2026-05-31",
+                    "y": 10
+                  },
+                  {
+                    "x": "2026-06-30",
+                    "y": 11
+                  },
+                  {
+                    "x": "2026-07-31",
+                    "y": 12
+                  },
+                  {
+                    "x": "2026-08-31",
+                    "y": 13
+                  },
+                  {
+                    "x": "2026-09-30",
+                    "y": 14
+                  }
+                ]
+              }
+            ]
+          },
+          "style": {
+            "title": "Encours et taux",
+            "showTitle": true,
+            "showLegend": true,
+            "legendPosition": "bottom",
+            "fontFamily": "Calibri",
+            "fontSizePt": 11,
+            "background": null,
+            "showGridlines": true,
+            "axisX": {
+              "show": true,
+              "title": null,
+              "format": {
+                "kind": "date",
+                "decimals": 0,
+                "currency": null
+              }
+            },
+            "axisY": {
+              "show": true,
+              "title": null,
+              "min": null,
+              "max": null,
+              "format": {
+                "kind": "number",
+                "decimals": 1,
+                "currency": null
+              }
+            },
+            "seriesStyles": {
+              "s1": {
+                "color": "#2A78D6",
+                "lineWidthPt": 2,
+                "showMarkers": false,
+                "chartType": null,
+                "axis": "primary",
+                "dataLabels": {
+                  "show": true,
+                  "lastPointOnly": true,
+                  "position": "above"
+                }
+              },
+              "s2": {
+                "color": "#1BAF7A",
+                "lineWidthPt": 2,
+                "showMarkers": true,
+                "chartType": "line",
+                "axis": "secondary",
+                "dataLabels": {
+                  "content": "value",
+                  "format": {
+                    "kind": "percent",
+                    "decimals": 2,
+                    "currency": null
+                  },
+                  "color": null
+                }
+              },
+              "s3": {
+                "color": "#D0D5DD",
+                "lineWidthPt": 1,
+                "showMarkers": false,
+                "chartType": "area"
+              }
+            },
+            "axisY2": {
+              "show": true,
+              "title": "Taux 10 ans",
+              "min": 0,
+              "max": 5,
+              "format": {
+                "kind": "percent",
+                "decimals": 1,
+                "currency": null
+              }
+            },
+            "dataLabels": {
+              "show": false,
+              "position": "auto",
+              "content": "value",
+              "format": null,
+              "fontSizePt": null,
+              "color": null,
+              "lastPointOnly": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slideId": "sld-p2-03",
+      "name": null,
+      "background": null,
+      "elements": [
+        {
+          "elementId": "el-p2-img-fichier",
+          "kind": "image",
+          "name": "Logo",
+          "description": null,
+          "layout": {
+            "x": 0.05,
+            "y": 0.05,
+            "width": 0.2,
+            "height": 0.2,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": false,
+            "origin": "pptx-import"
+          },
+          "bindings": [],
+          "content": {
+            "src": "api/images/0123456789abcdef01234567.png",
+            "alt": "Logo fictif",
+            "fileName": "logo.png"
+          },
+          "style": {
+            "objectFit": "contain"
+          }
+        },
+        {
+          "elementId": "el-p2-img-donnees",
+          "kind": "image",
+          "name": "Pixel",
+          "description": null,
+          "layout": {
+            "x": 0.3,
+            "y": 0.05,
+            "width": 0.1,
+            "height": 0.1,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": false,
+            "origin": "user-inserted"
+          },
+          "bindings": [],
+          "content": {
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+            "alt": "Pixel",
+            "fileName": "pixel.png"
+          },
+          "style": {
+            "objectFit": "cover"
+          }
+        },
+        {
+          "elementId": "el-p2-img-vide",
+          "kind": "image",
+          "name": "Image absente",
+          "description": null,
+          "layout": {
+            "x": 0.45,
+            "y": 0.05,
+            "width": 0.1,
+            "height": 0.1,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": false,
+            "origin": "pptx-import"
+          },
+          "bindings": [],
+          "content": {
+            "src": null,
+            "alt": "",
+            "fileName": null
+          },
+          "style": {
+            "objectFit": "contain"
+          }
+        },
+        {
+          "elementId": "el-p2-forme",
+          "kind": "shape",
+          "name": "Forme",
+          "description": null,
+          "layout": {
+            "x": 0.6,
+            "y": 0.05,
+            "width": 0.2,
+            "height": 0.2,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": false,
+            "origin": "pptx-import"
+          },
+          "bindings": [],
+          "content": {
+            "shapeType": "ellipse"
+          },
+          "style": {
+            "fill": "#dce6f5",
+            "stroke": null,
+            "strokeWidthPt": 1,
+            "fillOpacity": 0.8
+          }
+        },
+        {
+          "elementId": "el-p2-vertical",
+          "kind": "text",
+          "name": "Texte vertical",
+          "description": null,
+          "layout": {
+            "x": 0.05,
+            "y": 0.35,
+            "width": 0.15,
+            "height": 0.6,
+            "rotation": 0
+          },
+          "locked": false,
+          "detection": {
+            "detected": true,
+            "origin": "user-inserted"
+          },
+          "bindings": [],
+          "content": {
+            "paragraphs": [
+              {
+                "runs": [
+                  {
+                    "text": "Titre ",
+                    "style": {
+                      "bold": true,
+                      "shadow": true
+                    }
+                  },
+                  {
+                    "text": "espacé",
+                    "style": {
+                      "letterSpacingPt": 2.5,
+                      "color": "#2A78D6"
+                    }
+                  },
+                  {
+                    "text": " serré",
+                    "style": {
+                      "letterSpacingPt": -1.5,
+                      "shadow": false
+                    }
+                  }
+                ],
+                "level": 0,
+                "list": null,
+                "align": "center"
+              },
+              {
+                "runs": [
+                  {
+                    "text": "Point",
+                    "style": {
+                      "letterSpacingPt": null
+                    }
+                  }
+                ],
+                "level": 0,
+                "list": {
+                  "type": "bullet"
+                }
+              }
+            ],
+            "text": "Titre espacé serré\nPoint"
+          },
+          "style": {
+            "fontFamily": "Calibri",
+            "fontSizePt": 14,
+            "bold": false,
+            "italic": false,
+            "underline": false,
+            "color": "#101828",
+            "align": "left",
+            "verticalAlign": "top",
+            "background": null,
+            "textDirection": "rotate90"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "job_id": "e3d981f410cb",
+ "name": "Top 5 des positions (test)",
+ "as_of": "2026-11-30",
+ "status": "done",
+ "chart": {
+  "format": 1,
+  "type": "bar",
+  "title": "",
+  "notes": [],
+  "stats": [],
+  "options": {
+   "stack": "none",
+   "horizontal": false,
+   "sort": "value_desc",
+   "top": 20,
+   "others": true
+  },
+  "x": {
+   "col": "nom",
+   "kind": "category",
+   "bucket": null,
+   "unit": null
+  },
+  "categories": [
+   "Société fictive 06",
+   "Société fictive 42",
+   "Société fictive 10",
+   "Société fictive 41",
+   "Société fictive 20"
+  ],
+  "series": [
+   {
+    "name": "poids (%)",
+    "role": "measure",
+    "unit": "percent-points",
+    "values": [
+     7.450041,
+     4.17176,
+     3.310084,
+     3.307524,
+     2.683783
+    ]
+   }
+  ],
+  "unit": "percent-points",
+  "y": {
+   "label": "poids (%)",
+   "unit": "percent-points"
+  }
+ },
+ "n_rows": 5,
+ "warnings": [],
+ "provenance": [
+  {
+   "query": "Top 5 des positions (test)",
+   "items": [
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-11-30",
+     "requested_date": "2026-11-30",
+     "served_date": "2026-11-30",
+     "fetched_at": "2026-12-10T11:19:26",
+     "rows": 51,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": ""
+    }
+   ]
+  }
+ ],
+ "queries": [
+  {
+   "id": "7d9984f572",
+   "name": "Top 5 des positions (test)",
+   "n_rows": 5
+  }
+ ]
+}

@@ -1,0 +1,1627 @@
+{
+ "9bee3778a0": {
+  "saved": {
+   "id": "9bee3778a0",
+   "name": "Top 5 des positions (test)",
+   "groupe": "Test",
+   "description": "Barres : poids des cinq plus grosses lignes de FUND_A.",
+   "created_at": "2026-12-10T08:25:45",
+   "updated_at": "2026-12-10T08:25:45",
+   "reference": false,
+   "type": "bar",
+   "queries": [
+    {
+     "id": "7d9984f572",
+     "name": "Top 5 des positions (test)"
+    }
+   ],
+   "revision": "63b522efc3b4344e3a35add8e0a0afb30cb6c1f3e4c3b38bf04ae03326a8e974",
+   "viz": {
+    "name": "Top 5 des positions (test)",
+    "data": {
+     "query": {
+      "id": "7d9984f572",
+      "name": "Top 5 des positions (test)"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "x": "nom",
+     "y": [
+      {
+       "col": "poids",
+       "fn": "sum",
+       "label": "poids (%)"
+      }
+     ],
+     "series": null,
+     "bucket": null,
+     "type": "bar",
+     "stack": "none",
+     "horizontal": false,
+     "sort": "value_desc",
+     "top": 20,
+     "others": true
+    }
+   }
+  },
+  "definition": {
+   "viz": {
+    "name": "Top 5 des positions (test)",
+    "data": {
+     "query": {
+      "id": "7d9984f572",
+      "name": "Top 5 des positions (test)"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "x": "nom",
+     "y": [
+      {
+       "col": "poids",
+       "fn": "sum",
+       "label": "poids (%)"
+      }
+     ],
+     "series": null,
+     "bucket": null,
+     "type": "bar",
+     "stack": "none",
+     "horizontal": false,
+     "sort": "value_desc",
+     "top": 20,
+     "others": true
+    }
+   },
+   "requetes": {
+    "7d9984f572": {
+     "steps": [
+      {
+       "type": "source",
+       "source": "positions",
+       "params": {},
+       "as_of": null
+      },
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "isin",
+         "op": "not_null",
+         "value": null
+        }
+       ]
+      },
+      {
+       "type": "window",
+       "fn": "rang",
+       "col": "poids",
+       "by": [
+        "fonds",
+        "date"
+       ],
+       "desc": true,
+       "as": "rang"
+      },
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "rang",
+         "op": "<=",
+         "value": 5
+        }
+       ]
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "rang",
+         "desc": false
+        }
+       ]
+      },
+      {
+       "type": "select",
+       "cols": [
+        "fonds",
+        "date",
+        "rang",
+        "isin",
+        "ticker",
+        "nom",
+        "asset_type",
+        "devise",
+        "pays",
+        "valeur_eur",
+        "poids"
+       ],
+       "rename": {}
+      }
+     ],
+     "name": "Top 5 des positions (test)",
+     "as_of": "latest",
+     "fonds": [
+      "FUND_A"
+     ],
+     "arretes": null
+    }
+   }
+  }
+ },
+ "48fb546984": {
+  "saved": {
+   "id": "48fb546984",
+   "name": "Répartition par pays (test)",
+   "groupe": "Test",
+   "description": "Anneau : poids par pays de FUND_A, huit premiers pays et « autres ».",
+   "created_at": "2026-12-10T08:25:45",
+   "updated_at": "2026-12-10T08:25:45",
+   "reference": false,
+   "type": "pie",
+   "queries": [
+    {
+     "id": "339331f00d",
+     "name": "Répartition par pays (test)"
+    }
+   ],
+   "revision": "d80eee3e4749f933e4da08e66191f8ba91b2ddf0726728adead30736316d84af",
+   "viz": {
+    "name": "Répartition par pays (test)",
+    "data": {
+     "query": {
+      "id": "339331f00d",
+      "name": "Répartition par pays (test)"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "type": "pie",
+     "x": "pays",
+     "y": {
+      "col": "poids",
+      "fn": "sum",
+      "label": "poids (%)"
+     },
+     "donut": true,
+     "top": 8,
+     "others": true
+    }
+   }
+  },
+  "definition": {
+   "viz": {
+    "name": "Répartition par pays (test)",
+    "data": {
+     "query": {
+      "id": "339331f00d",
+      "name": "Répartition par pays (test)"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "type": "pie",
+     "x": "pays",
+     "y": {
+      "col": "poids",
+      "fn": "sum",
+      "label": "poids (%)"
+     },
+     "donut": true,
+     "top": 8,
+     "others": true
+    }
+   },
+   "requetes": {
+    "339331f00d": {
+     "steps": [
+      {
+       "type": "source",
+       "source": "positions",
+       "params": {},
+       "as_of": null
+      },
+      {
+       "type": "group",
+       "by": [
+        "fonds",
+        "date",
+        "pays"
+       ],
+       "aggs": [
+        {
+         "col": "poids",
+         "fn": "sum",
+         "as": "poids"
+        },
+        {
+         "col": "isin",
+         "fn": "count",
+         "as": "nb_lignes"
+        }
+       ]
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "poids",
+         "desc": true
+        }
+       ]
+      }
+     ],
+     "name": "Répartition par pays (test)",
+     "as_of": "latest",
+     "fonds": [
+      "FUND_A"
+     ],
+     "arretes": null
+    }
+   }
+  }
+ },
+ "2fba2de632": {
+  "saved": {
+   "id": "2fba2de632",
+   "name": "Exposition par devise (test)",
+   "groupe": "Test",
+   "description": "Barres : poids par devise de FUND_A.",
+   "created_at": "2026-12-10T08:25:46",
+   "updated_at": "2026-12-10T08:25:46",
+   "reference": false,
+   "type": "bar",
+   "queries": [
+    {
+     "id": "9358050fc6",
+     "name": "Exposition par devise (test)"
+    }
+   ],
+   "revision": "5adb29ca7b103b4bd6a3f98d9a7459c07799fc5e4b8f8fb61376dfd6f496e820",
+   "viz": {
+    "name": "Exposition par devise (test)",
+    "data": {
+     "query": {
+      "id": "9358050fc6",
+      "name": "Exposition par devise (test)"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "x": "devise",
+     "y": [
+      {
+       "col": "poids",
+       "fn": "sum",
+       "label": "poids (%)"
+      }
+     ],
+     "series": null,
+     "bucket": null,
+     "type": "bar",
+     "stack": "none",
+     "horizontal": false,
+     "sort": "value_desc",
+     "top": 20,
+     "others": true
+    }
+   }
+  },
+  "definition": {
+   "viz": {
+    "name": "Exposition par devise (test)",
+    "data": {
+     "query": {
+      "id": "9358050fc6",
+      "name": "Exposition par devise (test)"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "x": "devise",
+     "y": [
+      {
+       "col": "poids",
+       "fn": "sum",
+       "label": "poids (%)"
+      }
+     ],
+     "series": null,
+     "bucket": null,
+     "type": "bar",
+     "stack": "none",
+     "horizontal": false,
+     "sort": "value_desc",
+     "top": 20,
+     "others": true
+    }
+   },
+   "requetes": {
+    "9358050fc6": {
+     "steps": [
+      {
+       "type": "source",
+       "source": "positions",
+       "params": {},
+       "as_of": null
+      },
+      {
+       "type": "group",
+       "by": [
+        "fonds",
+        "date",
+        "devise"
+       ],
+       "aggs": [
+        {
+         "col": "poids",
+         "fn": "sum",
+         "as": "poids"
+        },
+        {
+         "col": "valeur_eur",
+         "fn": "sum",
+         "as": "valeur_eur"
+        },
+        {
+         "col": "isin",
+         "fn": "count",
+         "as": "nb_lignes"
+        }
+       ]
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "poids",
+         "desc": true
+        }
+       ]
+      }
+     ],
+     "name": "Exposition par devise (test)",
+     "as_of": "latest",
+     "fonds": [
+      "FUND_A"
+     ],
+     "arretes": null
+    }
+   }
+  }
+ },
+ "12c811b19d": {
+  "saved": {
+   "id": "12c811b19d",
+   "name": "Fonds en base 100 depuis le début de l'année",
+   "groupe": "Gestion",
+   "description": "Évolution de chaque fonds depuis la fin de l'année précédente, ramenée à 100 au départ.",
+   "created_at": "2026-11-12T08:26:08",
+   "updated_at": "2026-12-10T11:19:05",
+   "reference": true,
+   "type": "line",
+   "queries": [
+    {
+     "id": "284d6ca373",
+     "name": "Fonds en base 100 depuis le début de l'année"
+    }
+   ],
+   "revision": "a28bb0a999f7016e2c6bc12028bb8bca3f26f7a331e2c75130ba823da74faaa5",
+   "viz": {
+    "name": "Fonds en base 100 depuis le début de l'année",
+    "data": {
+     "query": {
+      "id": "284d6ca373",
+      "name": "Fonds en base 100 depuis le début de l'année"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "x": "date",
+     "y": [
+      {
+       "col": "base_100",
+       "fn": "mean",
+       "label": "base 100"
+      }
+     ],
+     "series": "fonds",
+     "bucket": null,
+     "type": "line",
+     "area": false,
+     "base100": false,
+     "trend": null
+    }
+   }
+  },
+  "definition": {
+   "viz": {
+    "name": "Fonds en base 100 depuis le début de l'année",
+    "data": {
+     "query": {
+      "id": "284d6ca373",
+      "name": "Fonds en base 100 depuis le début de l'année"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "x": "date",
+     "y": [
+      {
+       "col": "base_100",
+       "fn": "mean",
+       "label": "base 100"
+      }
+     ],
+     "series": "fonds",
+     "bucket": null,
+     "type": "line",
+     "area": false,
+     "base100": false,
+     "trend": null
+    }
+   },
+   "requetes": {
+    "284d6ca373": {
+     "steps": [
+      {
+       "type": "source",
+       "source": "vl",
+       "params": {
+        "start": "fin_annee_precedente"
+       },
+       "as_of": null
+      },
+      {
+       "type": "join",
+       "right": {
+        "steps": [
+         {
+          "type": "source",
+          "source": "vl",
+          "params": {
+           "start": "fin_annee_precedente"
+          },
+          "as_of": null
+         },
+         {
+          "type": "sort",
+          "by": [
+           {
+            "col": "fonds",
+            "desc": false
+           },
+           {
+            "col": "date",
+            "desc": false
+           }
+          ]
+         },
+         {
+          "type": "group",
+          "by": [
+           "fonds"
+          ],
+          "aggs": [
+           {
+            "col": "date",
+            "fn": "first",
+            "as": "date_debut"
+           },
+           {
+            "col": "vl",
+            "fn": "first",
+            "as": "vl_debut"
+           }
+          ]
+         }
+        ]
+       },
+       "on": [
+        {
+         "left": "fonds",
+         "right": "fonds"
+        }
+       ],
+       "how": "inner"
+      },
+      {
+       "type": "compute",
+       "as": "base_100",
+       "expr": "round(vl / vl_debut * 100, 2)"
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "date",
+         "desc": false
+        }
+       ]
+      },
+      {
+       "type": "select",
+       "cols": [
+        "fonds",
+        "date",
+        "vl",
+        "encours",
+        "date_debut",
+        "base_100"
+       ],
+       "rename": {}
+      }
+     ],
+     "name": "Fonds en base 100 depuis le début de l'année",
+     "as_of": "latest",
+     "fonds": null,
+     "arretes": null
+    }
+   }
+  }
+ },
+ "526bd35c61": {
+  "saved": {
+   "id": "526bd35c61",
+   "name": "Taille de capitalisation par fonds",
+   "groupe": "Gestion",
+   "description": "Part des grandes, moyennes et petites valeurs dans la poche actions de chaque fonds.",
+   "created_at": "2026-11-12T08:26:08",
+   "updated_at": "2026-12-10T11:19:05",
+   "reference": true,
+   "type": "bar",
+   "queries": [
+    {
+     "id": "5d1e092a50",
+     "name": "Répartition par taille de capitalisation"
+    }
+   ],
+   "revision": "deee1999f8015fc9ed7af1f19870262273b79b323709de6a06b14046b5d2893c",
+   "viz": {
+    "name": "Taille de capitalisation par fonds",
+    "data": {
+     "query": {
+      "id": "5d1e092a50",
+      "name": "Répartition par taille de capitalisation"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "x": "fonds",
+     "y": [
+      {
+       "col": "part_actions_pct",
+       "fn": "sum",
+       "label": "part de la poche actions (%)"
+      }
+     ],
+     "series": "classification",
+     "bucket": null,
+     "type": "bar",
+     "stack": "stacked",
+     "horizontal": false,
+     "sort": "x",
+     "top": 20,
+     "others": true
+    }
+   }
+  },
+  "definition": {
+   "viz": {
+    "name": "Taille de capitalisation par fonds",
+    "data": {
+     "query": {
+      "id": "5d1e092a50",
+      "name": "Répartition par taille de capitalisation"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "x": "fonds",
+     "y": [
+      {
+       "col": "part_actions_pct",
+       "fn": "sum",
+       "label": "part de la poche actions (%)"
+      }
+     ],
+     "series": "classification",
+     "bucket": null,
+     "type": "bar",
+     "stack": "stacked",
+     "horizontal": false,
+     "sort": "x",
+     "top": 20,
+     "others": true
+    }
+   },
+   "requetes": {
+    "5d1e092a50": {
+     "steps": [
+      {
+       "type": "source",
+       "source": "positions",
+       "params": {},
+       "as_of": null
+      },
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "asset_type",
+         "op": "==",
+         "value": "Equity"
+        }
+       ]
+      },
+      {
+       "type": "join",
+       "right": {
+        "steps": [
+         {
+          "type": "source",
+          "source": "capitalisations",
+          "params": {},
+          "as_of": null
+         },
+         {
+          "type": "select",
+          "cols": [
+           "isin",
+           "classification"
+          ],
+          "rename": {}
+         }
+        ]
+       },
+       "on": [
+        {
+         "left": "isin",
+         "right": "isin"
+        }
+       ],
+       "how": "left"
+      },
+      {
+       "type": "group",
+       "by": [
+        "fonds",
+        "date",
+        "classification"
+       ],
+       "aggs": [
+        {
+         "col": "poids",
+         "fn": "sum",
+         "as": "poids"
+        },
+        {
+         "col": "valeur_eur",
+         "fn": "sum",
+         "as": "valeur_eur"
+        },
+        {
+         "col": "isin",
+         "fn": "count",
+         "as": "nb_lignes"
+        }
+       ]
+      },
+      {
+       "type": "window",
+       "fn": "part",
+       "col": "poids",
+       "by": [
+        "fonds"
+       ],
+       "desc": true,
+       "as": "part_actions_pct"
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "poids",
+         "desc": true
+        }
+       ]
+      }
+     ],
+     "name": "Répartition par taille de capitalisation",
+     "as_of": "latest",
+     "fonds": "tous",
+     "arretes": null
+    }
+   }
+  }
+ },
+ "4ff6194a97": {
+  "saved": {
+   "id": "4ff6194a97",
+   "name": "Poids des lignes et score ESG",
+   "groupe": "Réglementaire & ESG",
+   "description": "Chaque ligne action de FUND_A, FUND_C et FUND_B : son score ESG et son poids, avec la droite de tendance.",
+   "created_at": "2026-11-12T08:26:08",
+   "updated_at": "2026-12-10T11:19:05",
+   "reference": true,
+   "type": "scatter",
+   "queries": [
+    {
+     "id": "bfe5885cf8",
+     "name": "Poids, score ESG et capitalisation des lignes"
+    }
+   ],
+   "revision": "ccadf6ca4927cadb9e93c97530bd3c46599f550296e12c22a8a065c987abbfc6",
+   "viz": {
+    "name": "Poids des lignes et score ESG",
+    "data": {
+     "query": {
+      "id": "bfe5885cf8",
+      "name": "Poids, score ESG et capitalisation des lignes"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "type": "scatter",
+     "x": "esg_score",
+     "y": "poids",
+     "series": "fonds",
+     "size": null,
+     "label": "nom",
+     "log_x": false,
+     "log_y": false,
+     "trend": {
+      "kind": "linear",
+      "window": 3
+     }
+    }
+   }
+  },
+  "definition": {
+   "viz": {
+    "name": "Poids des lignes et score ESG",
+    "data": {
+     "query": {
+      "id": "bfe5885cf8",
+      "name": "Poids, score ESG et capitalisation des lignes"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "type": "scatter",
+     "x": "esg_score",
+     "y": "poids",
+     "series": "fonds",
+     "size": null,
+     "label": "nom",
+     "log_x": false,
+     "log_y": false,
+     "trend": {
+      "kind": "linear",
+      "window": 3
+     }
+    }
+   },
+   "requetes": {
+    "bfe5885cf8": {
+     "steps": [
+      {
+       "type": "source",
+       "source": "positions",
+       "params": {},
+       "as_of": null
+      },
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "asset_type",
+         "op": "==",
+         "value": "Equity"
+        }
+       ]
+      },
+      {
+       "type": "join",
+       "right": {
+        "steps": [
+         {
+          "type": "source",
+          "source": "esg_positions",
+          "params": {},
+          "as_of": null
+         },
+         {
+          "type": "select",
+          "cols": [
+           "fonds",
+           "isin",
+           "esg_score",
+           "e_score",
+           "s_score",
+           "g_score"
+          ],
+          "rename": {}
+         }
+        ]
+       },
+       "on": [
+        {
+         "left": "fonds",
+         "right": "fonds"
+        },
+        {
+         "left": "isin",
+         "right": "isin"
+        }
+       ],
+       "how": "left"
+      },
+      {
+       "type": "join",
+       "right": {
+        "steps": [
+         {
+          "type": "source",
+          "source": "capitalisations",
+          "params": {},
+          "as_of": null
+         },
+         {
+          "type": "select",
+          "cols": [
+           "isin",
+           "capi",
+           "classification"
+          ],
+          "rename": {}
+         }
+        ]
+       },
+       "on": [
+        {
+         "left": "isin",
+         "right": "isin"
+        }
+       ],
+       "how": "left"
+      },
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "esg_score",
+         "op": ">",
+         "value": 0
+        }
+       ]
+      },
+      {
+       "type": "compute",
+       "as": "capi_mds",
+       "expr": "round(capi / 1000000000, 2)"
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "poids",
+         "desc": true
+        }
+       ]
+      },
+      {
+       "type": "select",
+       "cols": [
+        "fonds",
+        "date",
+        "isin",
+        "nom",
+        "pays",
+        "poids",
+        "esg_score",
+        "e_score",
+        "s_score",
+        "g_score",
+        "capi_mds",
+        "classification"
+       ],
+       "rename": {}
+      }
+     ],
+     "name": "Poids, score ESG et capitalisation des lignes",
+     "as_of": "latest",
+     "fonds": [
+      "FUND_A",
+      "FUND_C",
+      "FUND_B"
+     ],
+     "arretes": null
+    }
+   }
+  }
+ },
+ "207b10f8f3": {
+  "saved": {
+   "id": "207b10f8f3",
+   "name": "Distribution des variations quotidiennes des VL",
+   "groupe": "Gestion",
+   "description": "Répartition des variations d'une séance à l'autre sur un an, par fonds, en % des séances.",
+   "created_at": "2026-11-12T08:26:08",
+   "updated_at": "2026-12-10T11:19:05",
+   "reference": true,
+   "type": "histogram",
+   "queries": [
+    {
+     "id": "2e63042bba",
+     "name": "Variations quotidiennes des VL"
+    }
+   ],
+   "revision": "33fb74a36a21c917e15d7c27cf0b4d5c989e9de54fedb08d5fcaea73571962b3",
+   "viz": {
+    "name": "Distribution des variations quotidiennes des VL",
+    "data": {
+     "query": {
+      "id": "2e63042bba",
+      "name": "Variations quotidiennes des VL"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "type": "histogram",
+     "x": "variation_pct",
+     "bins": 30,
+     "series": "fonds",
+     "percent": true
+    }
+   }
+  },
+  "definition": {
+   "viz": {
+    "name": "Distribution des variations quotidiennes des VL",
+    "data": {
+     "query": {
+      "id": "2e63042bba",
+      "name": "Variations quotidiennes des VL"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "type": "histogram",
+     "x": "variation_pct",
+     "bins": 30,
+     "series": "fonds",
+     "percent": true
+    }
+   },
+   "requetes": {
+    "2e63042bba": {
+     "steps": [
+      {
+       "type": "source",
+       "source": "vl",
+       "params": {
+        "start": "-1a"
+       },
+       "as_of": null
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "date",
+         "desc": false
+        }
+       ]
+      },
+      {
+       "type": "compute",
+       "as": "un",
+       "expr": "1"
+      },
+      {
+       "type": "window",
+       "fn": "rang",
+       "col": "un",
+       "by": [
+        "fonds"
+       ],
+       "desc": false,
+       "as": "rang"
+      },
+      {
+       "type": "join",
+       "right": {
+        "steps": [
+         {
+          "type": "source",
+          "source": "vl",
+          "params": {
+           "start": "-1a"
+          },
+          "as_of": null
+         },
+         {
+          "type": "sort",
+          "by": [
+           {
+            "col": "fonds",
+            "desc": false
+           },
+           {
+            "col": "date",
+            "desc": false
+           }
+          ]
+         },
+         {
+          "type": "compute",
+          "as": "un",
+          "expr": "1"
+         },
+         {
+          "type": "window",
+          "fn": "rang",
+          "col": "un",
+          "by": [
+           "fonds"
+          ],
+          "desc": false,
+          "as": "rang_precedent"
+         },
+         {
+          "type": "compute",
+          "as": "rang",
+          "expr": "rang_precedent + 1"
+         },
+         {
+          "type": "select",
+          "cols": [
+           "fonds",
+           "rang",
+           "date",
+           "vl"
+          ],
+          "rename": {
+           "date": "date_precedente",
+           "vl": "vl_precedente"
+          }
+         }
+        ]
+       },
+       "on": [
+        {
+         "left": "fonds",
+         "right": "fonds"
+        },
+        {
+         "left": "rang",
+         "right": "rang"
+        }
+       ],
+       "how": "inner"
+      },
+      {
+       "type": "compute",
+       "as": "variation_pct",
+       "expr": "round((vl / vl_precedente - 1) * 100, 3)"
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "date",
+         "desc": false
+        }
+       ]
+      },
+      {
+       "type": "select",
+       "cols": [
+        "fonds",
+        "date",
+        "vl",
+        "date_precedente",
+        "vl_precedente",
+        "variation_pct"
+       ],
+       "rename": {}
+      }
+     ],
+     "name": "Variations quotidiennes des VL",
+     "as_of": "latest",
+     "fonds": [
+      "FUND_A",
+      "FUND_B",
+      "FUND_C",
+      "FUND_D"
+     ],
+     "arretes": null
+    }
+   }
+  }
+ },
+ "67884f4d99": {
+  "saved": {
+   "id": "67884f4d99",
+   "name": "Poids du top 10 par mois",
+   "groupe": "Gestion",
+   "description": "Poids des dix premières lignes de chaque fonds à chaque fin de mois, avec sa tendance.",
+   "created_at": "2026-11-12T08:26:08",
+   "updated_at": "2026-12-10T11:19:05",
+   "reference": true,
+   "type": "line",
+   "queries": [
+    {
+     "id": "646aea41f1",
+     "name": "Concentration mensuelle des fonds"
+    }
+   ],
+   "revision": "d91722142dec0bdeff24e98fd12b5a13e2764dee6aa9da88796676a7d7d4b2ee",
+   "viz": {
+    "name": "Poids du top 10 par mois",
+    "data": {
+     "query": {
+      "id": "646aea41f1",
+      "name": "Concentration mensuelle des fonds"
+     },
+     "joins": [],
+     "steps": [
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "fonds",
+         "op": "in",
+         "value": [
+          "FUND_A",
+          "FUND_B",
+          "FUND_C"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "chart": {
+     "title": "",
+     "x": "arrete",
+     "y": [
+      {
+       "col": "poids_top10",
+       "fn": "mean",
+       "label": "poids du top 10 (%)"
+      }
+     ],
+     "series": "fonds",
+     "bucket": null,
+     "type": "line",
+     "area": false,
+     "base100": false,
+     "trend": {
+      "kind": "linear",
+      "window": 3
+     }
+    }
+   }
+  },
+  "definition": {
+   "viz": {
+    "name": "Poids du top 10 par mois",
+    "data": {
+     "query": {
+      "id": "646aea41f1",
+      "name": "Concentration mensuelle des fonds"
+     },
+     "joins": [],
+     "steps": [
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "fonds",
+         "op": "in",
+         "value": [
+          "FUND_A",
+          "FUND_B",
+          "FUND_C"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "chart": {
+     "title": "",
+     "x": "arrete",
+     "y": [
+      {
+       "col": "poids_top10",
+       "fn": "mean",
+       "label": "poids du top 10 (%)"
+      }
+     ],
+     "series": "fonds",
+     "bucket": null,
+     "type": "line",
+     "area": false,
+     "base100": false,
+     "trend": {
+      "kind": "linear",
+      "window": 3
+     }
+    }
+   },
+   "requetes": {
+    "646aea41f1": {
+     "steps": [
+      {
+       "type": "source",
+       "source": "positions",
+       "params": {},
+       "as_of": null
+      },
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "isin",
+         "op": "not_null",
+         "value": null
+        }
+       ]
+      },
+      {
+       "type": "window",
+       "fn": "rang",
+       "col": "poids",
+       "by": [
+        "fonds",
+        "arrete"
+       ],
+       "desc": true,
+       "as": "rang"
+      },
+      {
+       "type": "compute",
+       "as": "poids_top10",
+       "expr": "poids * min(max(11 - rang, 0), 1)"
+      },
+      {
+       "type": "group",
+       "by": [
+        "fonds",
+        "arrete"
+       ],
+       "aggs": [
+        {
+         "col": "date",
+         "fn": "max",
+         "as": "date"
+        },
+        {
+         "col": "isin",
+         "fn": "count",
+         "as": "nb_lignes"
+        },
+        {
+         "col": "poids",
+         "fn": "sum",
+         "as": "poids_titres"
+        },
+        {
+         "col": "poids_top10",
+         "fn": "sum",
+         "as": "poids_top10"
+        },
+        {
+         "col": "poids",
+         "fn": "max",
+         "as": "poids_premiere_ligne"
+        }
+       ]
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "arrete",
+         "desc": false
+        }
+       ]
+      }
+     ],
+     "name": "Concentration mensuelle des fonds",
+     "as_of": "latest",
+     "fonds": "tous",
+     "arretes": {
+      "dates": [],
+      "debut": "-1a",
+      "fin": null,
+      "pas": "mois"
+     }
+    }
+   }
+  }
+ },
+ "1204015d5c": {
+  "saved": {
+   "id": "1204015d5c",
+   "name": "Capitalisation et score ESG",
+   "groupe": "Réglementaire & ESG",
+   "description": "Score ESG des lignes selon la capitalisation de l'émetteur (échelle logarithmique), par classe de taille.",
+   "created_at": "2026-11-12T08:26:08",
+   "updated_at": "2026-12-10T11:19:05",
+   "reference": true,
+   "type": "scatter",
+   "queries": [
+    {
+     "id": "bfe5885cf8",
+     "name": "Poids, score ESG et capitalisation des lignes"
+    }
+   ],
+   "revision": "50afca50db66046d8a3532bab5c649db2af25001bcfb3245ed2b17125598d1b2",
+   "viz": {
+    "name": "Capitalisation et score ESG",
+    "data": {
+     "query": {
+      "id": "bfe5885cf8",
+      "name": "Poids, score ESG et capitalisation des lignes"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "type": "scatter",
+     "x": "capi_mds",
+     "y": "esg_score",
+     "series": "classification",
+     "size": null,
+     "label": "nom",
+     "log_x": true,
+     "log_y": false,
+     "trend": {
+      "kind": "linear",
+      "window": 3
+     }
+    }
+   }
+  },
+  "definition": {
+   "viz": {
+    "name": "Capitalisation et score ESG",
+    "data": {
+     "query": {
+      "id": "bfe5885cf8",
+      "name": "Poids, score ESG et capitalisation des lignes"
+     },
+     "joins": [],
+     "steps": []
+    },
+    "chart": {
+     "title": "",
+     "type": "scatter",
+     "x": "capi_mds",
+     "y": "esg_score",
+     "series": "classification",
+     "size": null,
+     "label": "nom",
+     "log_x": true,
+     "log_y": false,
+     "trend": {
+      "kind": "linear",
+      "window": 3
+     }
+    }
+   },
+   "requetes": {
+    "bfe5885cf8": {
+     "steps": [
+      {
+       "type": "source",
+       "source": "positions",
+       "params": {},
+       "as_of": null
+      },
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "asset_type",
+         "op": "==",
+         "value": "Equity"
+        }
+       ]
+      },
+      {
+       "type": "join",
+       "right": {
+        "steps": [
+         {
+          "type": "source",
+          "source": "esg_positions",
+          "params": {},
+          "as_of": null
+         },
+         {
+          "type": "select",
+          "cols": [
+           "fonds",
+           "isin",
+           "esg_score",
+           "e_score",
+           "s_score",
+           "g_score"
+          ],
+          "rename": {}
+         }
+        ]
+       },
+       "on": [
+        {
+         "left": "fonds",
+         "right": "fonds"
+        },
+        {
+         "left": "isin",
+         "right": "isin"
+        }
+       ],
+       "how": "left"
+      },
+      {
+       "type": "join",
+       "right": {
+        "steps": [
+         {
+          "type": "source",
+          "source": "capitalisations",
+          "params": {},
+          "as_of": null
+         },
+         {
+          "type": "select",
+          "cols": [
+           "isin",
+           "capi",
+           "classification"
+          ],
+          "rename": {}
+         }
+        ]
+       },
+       "on": [
+        {
+         "left": "isin",
+         "right": "isin"
+        }
+       ],
+       "how": "left"
+      },
+      {
+       "type": "filter",
+       "where": [
+        {
+         "col": "esg_score",
+         "op": ">",
+         "value": 0
+        }
+       ]
+      },
+      {
+       "type": "compute",
+       "as": "capi_mds",
+       "expr": "round(capi / 1000000000, 2)"
+      },
+      {
+       "type": "sort",
+       "by": [
+        {
+         "col": "fonds",
+         "desc": false
+        },
+        {
+         "col": "poids",
+         "desc": true
+        }
+       ]
+      },
+      {
+       "type": "select",
+       "cols": [
+        "fonds",
+        "date",
+        "isin",
+        "nom",
+        "pays",
+        "poids",
+        "esg_score",
+        "e_score",
+        "s_score",
+        "g_score",
+        "capi_mds",
+        "classification"
+       ],
+       "rename": {}
+      }
+     ],
+     "name": "Poids, score ESG et capitalisation des lignes",
+     "as_of": "latest",
+     "fonds": [
+      "FUND_A",
+      "FUND_C",
+      "FUND_B"
+     ],
+     "arretes": null
+    }
+   }
+  }
+ }
+}

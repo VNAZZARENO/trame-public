@@ -1,0 +1,38 @@
+/* P11-27 : tuiles et fil d’Ariane du POC, couleurs issues des jetons clair/sombre. */
+.dm-cnav { container-type: inline-size; color: var(--dm-color-text-primary); font-size: 12px; }
+.dm-catalog-search-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dm-catalog-search-row > .dm-tdp-search { flex: 1; min-width: 0; }
+.dm-cnav-switch { display: flex; align-items: center; flex: none; gap: 2px; }
+.dm-cnav-switch button { border: 0; border-radius: 4px; background: transparent; padding: 7px 8px; color: var(--dm-color-text-muted); font: inherit; font-size: 12px; cursor: pointer; }
+.dm-cnav-switch button[aria-pressed="true"] { color: var(--dm-color-text-primary); background: var(--dm-color-surface-hover); font-weight: 600; }
+.dm-cnav-switch button:focus-visible { outline: 2px solid var(--dm-color-brand-500); outline-offset: 1px; }
+.dm-cnav-categories .dm-tdp-universes { display: none; }
+.dm-cnav-searching .dm-tdp-universes { display: none; }
+.dm-tdp-universe { min-width: 0; overflow-wrap: anywhere; }
+/* La date interne TRAME reste accessible dans les deux vues des textes. */
+.dm-cnav-categories .dm-tdp-universes:has(.dm-tdp-universe--date),
+.dm-cnav-searching .dm-tdp-universes:has(.dm-tdp-universe--date) { display: flex; }
+.dm-cnav-categories .dm-tdp-universe:not(.dm-tdp-universe--date),
+.dm-cnav-searching .dm-tdp-universe:not(.dm-tdp-universe--date) { display: none; }
+/* P12-35 : après la règle de masquage (même spécificité) pour que l'univers interne reste accessible pendant une recherche. */
+.dm-cnav-categories .dm-tdp-universes:has(.dm-tdp-universe--synthetic),
+.dm-cnav-searching .dm-tdp-universes:has(.dm-tdp-universe--synthetic) { display: flex; }
+.dm-cnav-categories .dm-tdp-universe.dm-tdp-universe--synthetic,
+.dm-cnav-searching .dm-tdp-universe.dm-tdp-universe--synthetic { display: flex; }
+.dm-cnav-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--dm-color-text-muted); font-size: 10px; margin: 4px 0 10px; }
+.dm-cnav-status span { overflow-wrap: anywhere; }
+.dm-cnav-status.is-warning, .dm-cnav-warning { color: var(--dm-color-warning-600, #a96b0b); }
+.dm-cnav-refresh { flex: none; width: 34px; min-height: 34px; border: 1px solid var(--dm-color-border); background: var(--dm-color-surface); color: inherit; border-radius: 5px; font-size: 20px; cursor: pointer; }
+.dm-cnav-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 12px; color: var(--dm-color-text-muted); font-size: 11px; }
+.dm-cnav-crumbs button { border: 0; padding: 3px 1px; background: transparent; color: var(--dm-color-brand-600); font: inherit; cursor: pointer; }
+.dm-cnav h3 { font-size: 13px; font-weight: 600; margin: 0 0 11px; }
+.dm-cnav-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+.dm-cnav-tile { min-width: 0; min-height: 126px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; padding: 15px 9px 12px; border: 1px solid var(--dm-color-border); border-radius: 6px; background: var(--dm-color-surface); color: inherit; font: inherit; line-height: 1.4; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+.dm-cnav-tile svg { width: 24px; height: 24px; flex: none; color: var(--dm-color-brand-600); }
+.dm-cnav-tile strong { font-size: 12px; font-weight: 600; }
+.dm-cnav-tile span { font-size: 10px; color: var(--dm-color-text-muted); }
+.dm-cnav-tile:hover { border-color: var(--dm-color-brand-500); background: var(--dm-color-surface-hover); }
+.dm-cnav button:focus-visible { outline: 2px solid var(--dm-color-brand-500); outline-offset: 2px; }
+.dm-cnav-warning { border: 1px solid var(--dm-color-border); border-radius: 5px; padding: 8px; }
+@container (max-width: 390px) { .dm-cnav-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 230px) { .dm-cnav-tiles { grid-template-columns: 1fr; } }

@@ -1,0 +1,79 @@
+{
+ "id": "a5eca1dfd7",
+ "updated_at": "2026-12-09T18:02:10",
+ "query": {
+  "steps": [
+   {
+    "type": "source",
+    "source": "positions",
+    "params": {},
+    "as_of": null
+   },
+   {
+    "type": "filter",
+    "where": [
+     {
+      "col": "isin",
+      "op": "not_null",
+      "value": null
+     }
+    ]
+   },
+   {
+    "type": "window",
+    "fn": "rang",
+    "col": "poids",
+    "by": [
+     "fonds",
+     "date"
+    ],
+    "desc": true,
+    "as": "rang"
+   },
+   {
+    "type": "filter",
+    "where": [
+     {
+      "col": "rang",
+      "op": "<=",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "type": "sort",
+    "by": [
+     {
+      "col": "fonds",
+      "desc": false
+     },
+     {
+      "col": "rang",
+      "desc": false
+     }
+    ]
+   },
+   {
+    "type": "select",
+    "cols": [
+     "fonds",
+     "date",
+     "rang",
+     "isin",
+     "ticker",
+     "nom",
+     "asset_type",
+     "devise",
+     "pays",
+     "valeur_eur",
+     "poids"
+    ],
+    "rename": {}
+   }
+  ],
+  "name": "Top 5 des positions par fonds",
+  "as_of": "latest",
+  "fonds": "tous",
+  "arretes": null
+ }
+}

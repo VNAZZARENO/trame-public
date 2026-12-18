@@ -1,0 +1,789 @@
+{% extends "base.html" %}
+{% block head %}
+    {# aperçus de la première slide : dessinés avec le rendu du Workspace ; images servies sous « api/images/… » #}
+    <base href="{{ base_url }}/">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/jetons.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/tableaux-graphiques.css?v={{ v }}">
+    <link rel="stylesheet" href="{{ base_url }}/static/css/atelier/workspace.css?v={{ v }}">
+{% endblock %}
+{% block content %}
+<input type="file" id="choix-fichier" accept=".pptx" hidden>
+
+<section class="accueil-vue" id="vue-accueil">
+    <div class="carte accueil-entree">
+        <div>
+            <h2>Automatiser une présentation</h2>
+            <p class="intro">Importez un PowerPoint pour relier ses graphes et tableaux aux données.</p>
+            <div class="rangee">
+                <button class="btn btn-primary" id="importer" type="button">Importer un PowerPoint</button>
+                <div class="menu-nouvelle">
+                    <button class="btn btn-secondary" id="nouvelle" type="button" aria-haspopup="menu" aria-expanded="false">Nouvelle présentation ▾</button>
+                    <div class="menu-liste carte" id="menu-nouvelle" role="menu" hidden></div>
+                </div>
+            </div>
+        </div>
+        <div class="depot-zone depot-mini" id="zone-page" role="button" tabindex="0" aria-label="Importer une présentation PowerPoint">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+            <strong>Glissez un .pptx ici</strong><small>ou cliquez pour le choisir · 200 Mo au plus</small>
+        </div>
+    </div>
+
+
+    <div class="table-card">
+        <div class="table-header"><div class="table-title">Présentations récentes</div><span class="pousse"></span>
+            <div class="vue-bascule" role="group" aria-label="Nombre de présentations récentes affichées">
+                <button type="button" data-nombre="10" title="Afficher les 10 dernières présentations">10</button>
+                <button type="button" data-nombre="25" title="Afficher les 25 dernières présentations">25</button>
+                <button type="button" data-nombre="50" title="Afficher les 50 dernières présentations">50</button></div>
+            <div class="vue-bascule" role="group" aria-label="Mode d'affichage">
+                <button type="button" data-vue="catalogue" title="Vue catalogue, avec l'aperçu de la première slide">Catalogue</button>
+                <button type="button" data-vue="lignes" title="Vue en lignes">Lignes</button></div>
+            <button class="btn btn-ghost btn-sm" data-voir-historique type="button">Afficher tout →</button></div>
+        <div class="liste-projets" id="recentes"><div class="loading-state">Chargement…</div></div>
+    </div>
+</section>
+
+<section class="accueil-vue" id="vue-historique" hidden>
+    <div class="table-card">
+        <div class="table-header"><div class="table-title">Historique des présentations</div><span class="pousse"></span>
+            <input class="input-search" id="recherche" type="search" placeholder="Filtrer : nom, fichier, personne" aria-label="Filtrer l'historique">
+            <select class="champ-select" id="filtre-source" aria-label="Filtrer par origine">
+                <option value="">Toutes origines</option><option value="import">Importées</option><option value="blank">Vierges</option><option value="template">Depuis un modèle de présentation</option>
+            </select>
+            <select class="champ-select" id="tri" aria-label="Trier">
+                <option value="recent">Plus récentes</option><option value="ancien">Plus anciennes</option><option value="nom">Nom (A → Z)</option>
+            </select>
+            <div class="vue-bascule" role="group" aria-label="Mode d'affichage">
+                <button type="button" data-vue="catalogue" title="Vue catalogue, avec l'aperçu de la première slide">Catalogue</button>
+                <button type="button" data-vue="lignes" title="Vue en lignes">Lignes</button></div></div>
+        <div class="liste-projets" id="historique"><div class="loading-state">Chargement…</div></div>
+    </div>
+</section>
+
+<section class="accueil-vue" id="vue-corbeille" hidden>
+    <div class="table-card">
+        <div class="table-header"><div class="table-title">Corbeille</div><span class="pousse"></span>
+            <div class="vue-bascule" role="group" aria-label="Mode d'affichage">
+                <button type="button" data-vue="catalogue" title="Vue catalogue, avec l'aperçu de la première slide">Catalogue</button>
+                <button type="button" data-vue="lignes" title="Vue en lignes">Lignes</button></div>
+            <button class="btn btn-secondary btn-sm" data-voir-accueil type="button">Retour à l'accueil</button></div>
+        <div class="liste-projets" id="corbeille"><div class="loading-state">Chargement…</div></div>
+    </div>
+</section>
+
+<div class="modal-overlay" id="modale-depot" hidden>
+    <div class="modal modal-depot" role="dialog" aria-modal="true" aria-labelledby="modale-titre">
+        <div class="modal-header">
+            <h2 id="modale-titre">Importer une présentation</h2>
+            <button class="modal-close" id="fermer-depot" type="button" aria-label="Fermer">&times;</button>
+        </div>
+        <div id="modale-corps"></div>
+        <div class="modal-footer">
+            <span class="muet" style="font-size:12px">Format .pptx, 200 Mo au plus.</span>
+            <span class="modal-footer-spacer"></span>
+            <button class="btn btn-secondary" id="annuler-depot" type="button">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modale-modeles" hidden>
+    <div class="modal modeles-modale" role="dialog" aria-modal="true" aria-labelledby="modeles-titre">
+        <div class="modal-header">
+            <h2 id="modeles-titre">Nouvelle présentation depuis un modèle de présentation</h2>
+            <button class="modal-close" data-fermer-modeles type="button" aria-label="Fermer">&times;</button>
+        </div>
+        <div class="modeles-galerie" id="modeles-galerie" role="listbox" aria-label="Modèles de présentation disponibles"></div>
+        <div class="modal-footer">
+            <span class="modeles-etat" id="modeles-etat" role="status"></span>
+            <span class="modal-footer-spacer"></span>
+            <button class="btn btn-secondary" data-fermer-modeles type="button">Annuler</button>
+            <button class="btn btn-primary" id="creer-depuis-modele" type="button" disabled>Créer la présentation</button>
+        </div>
+    </div>
+</div>
+
+{# TASK 22 (P04c) : configuration d'une présentation depuis une carte ou une ligne #}
+<div class="modal-overlay" id="modale-config" hidden>
+    <form class="modal config-modale" role="dialog" aria-modal="true" aria-labelledby="config-titre" novalidate>
+        <div class="modal-header">
+            <h2 id="config-titre">Configurer la présentation</h2>
+            <button class="modal-close" data-fermer-config type="button" aria-label="Fermer">&times;</button>
+        </div>
+        <div class="config-corps">
+            <label class="config-champ">Nom<input class="champ" name="nom" maxlength="120" required></label>
+            <label class="config-champ">Mainteneur<input class="champ" name="mainteneur" maxlength="120" placeholder="—"></label>
+            <label class="config-champ">Suppléant<input class="champ" name="suppleant" maxlength="120" placeholder="—"></label>
+            <fieldset class="config-favori"><legend>Mes favoris (ce navigateur seulement)</legend>
+                <label class="config-case"><input type="checkbox" name="favori"> Dans mes favoris</label>
+                <label class="config-champ">Catégorie<select class="champ" name="categorie"></select></label>
+                <label class="config-champ">Nom dans les favoris<input class="champ" name="alias" maxlength="80"></label>
+            </fieldset>
+            <dl class="config-infos" id="config-infos"></dl>
+            <p class="config-erreur" id="config-erreur" role="alert"></p>
+        </div>
+        <div class="modal-footer">
+            <span class="modal-footer-spacer"></span>
+            <button class="btn btn-secondary" data-fermer-config type="button">Annuler</button>
+            <button class="btn btn-primary" id="config-enregistrer" type="submit">Enregistrer</button>
+        </div>
+    </form>
+</div>
+{# Exporter : PDF de la version enregistrée (route existante, active si TRAME_EXPORT_PDF) ; PowerPoint par l'export du Workspace (TRAME_EXPORT_PPTX) ; bouton masqué quand l'export est coupé #}
+<div class="modal-overlay" id="modale-export" hidden>
+    <div class="modal export-modale" role="dialog" aria-modal="true" aria-labelledby="export-titre">
+        <div class="modal-header">
+            <h2 id="export-titre">Exporter la présentation</h2>
+            <button class="modal-close" data-fermer-export type="button" aria-label="Fermer">&times;</button>
+        </div>
+        <div class="export-corps" style="padding:16px 20px">
+            <p class="muet" id="export-nom" style="margin:0 0 12px"></p>
+            <div id="export-choix">
+                <button class="btn btn-primary" type="button" data-export-pdf hidden>PDF (.pdf)</button>
+                <button class="btn btn-secondary" type="button" data-export-pptx hidden>PowerPoint (.pptx)</button>
+            </div>
+            <div id="export-masquees" hidden>
+                <p id="export-masquees-texte" style="margin:0 0 8px"></p>
+                <button class="btn btn-primary" type="button" data-export-masquees="exclure">Sans les slides masquées</button>
+                <button class="btn btn-secondary" type="button" data-export-masquees="inclure">Inclure les slides masquées</button>
+            </div>
+            <p class="muet" id="export-etat" role="status" style="margin:12px 0 0"></p>
+            <div id="export-suivi" hidden style="margin-top:8px">
+                <progress id="export-progression" aria-label="Avancement de l'export PDF" style="width:100%;height:6px"></progress>
+                <button class="btn btn-secondary" type="button" data-annuler-export style="margin-top:8px">Annuler l'export</button>
+            </div>
+            <div id="export-origine" style="margin-top:12px"></div>
+        </div>
+        <div class="modal-footer">
+            <span class="modal-footer-spacer"></span>
+            <button class="btn btn-secondary" data-fermer-export type="button">Fermer</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.TRAME_EXPORT_PDF = {{ (export_pdf | default(false)) | tojson }};</script>
+<script>window.TRAME_EXPORT_PPTX = {{ (export_pptx | default(false)) | tojson }};</script>
+<script src="{{ base_url }}/static/js/atelier/contrats.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/conditional-format.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/table-render.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/axis-x.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/chart-render.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/image-crop.js?v={{ v }}"></script>
+<script src="{{ base_url }}/static/js/atelier/workspace-render.js?v={{ v }}"></script>
+<script>
+const SOURCES = {import: 'Importée', blank: 'Vierge', template: 'Depuis un modèle de présentation'};
+const ETOILE = '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+const lienProjet = id => `${window.TRAME_BASE_URL}/projets/${encodeURIComponent(id)}`;
+let projets = [], modeles = [], corbeille = [];
+
+// -- listes : vue catalogue (cartes avec aperçu) ou vue en lignes ---------------------------
+
+let vueListe = 'catalogue';
+try { vueListe = localStorage.getItem('trame-vue-liste') === 'lignes' ? 'lignes' : 'catalogue'; } catch (e) { /* stockage indisponible */ }
+
+// nombre de présentations récentes affichées sur l'accueil : 10, 25 ou 50, gardé d'une visite à l'autre
+const NOMBRES_RECENTES = [10, 25, 50];
+let nombreRecentes = 10;
+try { const n = Number(localStorage.getItem('trame-recentes-nombre')); if (NOMBRES_RECENTES.includes(n)) nombreRecentes = n; } catch (e) { /* stockage indisponible */ }
+
+function origine(p) {
+    if (p.reportingMensuel) return 'Reporting mensuel';   // généré depuis la page Reporting mensuel
+    if (p.reunionGestion) return 'Réunion de gestion';
+    if (p.presentationFonds) return 'Présentation des fonds';
+    if (p.slideModele) return 'Slide modèle';   // présentation de travail ouverte par « Modifier la slide »
+    if (p.reference) return 'Référence';   // deck source des slides modèles, masqué des récentes
+    return p.sourceKind === 'import' && p.importedFileName ? esc(p.importedFileName) : SOURCES[p.sourceKind] || esc(p.sourceKind);
+}
+function actionsProjet(p) {
+    const favori = Trame.favoris.est(p.projectId);
+    return `<button class="etoile ${favori ? 'active' : ''}" type="button" data-favori aria-pressed="${favori}" title="${favori ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-label="Favori">${ETOILE}</button>
+        <a class="btn btn-ghost btn-sm" href="${window.TRAME_BASE_URL}/presentation/${encodeURIComponent(p.projectId)}" target="_blank" rel="noopener" data-presenter title="Présenter « ${esc(p.name)} » en plein écran (version enregistrée)">Présenter</a>
+        <button class="btn btn-ghost btn-sm" type="button" data-dupliquer>Dupliquer</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-configurer title="Nom, mainteneur, suppléant, favori et catégorie de « ${esc(p.name)} »">Configurer</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-exporter title="Exporter « ${esc(p.name)} » (version enregistrée)">Exporter</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-supprimer>Supprimer</button>`;
+}
+// « Exporter » ouvre la fenêtre d'export ; le PPTX d'origine d'une présentation importée y reste téléchargeable, tel qu'importé.
+function telechargerPptx(p) {
+    if (!p.depot_id) return '';
+    const nom = esc(p.importedFileName || 'présentation.pptx');
+    return `<a class="btn btn-ghost btn-sm" data-telecharger-pptx href="${window.TRAME_BASE_URL}/api/depots/${encodeURIComponent(p.depot_id)}/fichier" download
+        title="Télécharger le fichier PowerPoint importé « ${nom} », sans les modifications faites dans Trame.">Télécharger le PPTX d'origine</a>`;
+}
+const cadreApercu = (p, classe) => p.supprimeLe !== undefined   // P9-11 : présentation de la corbeille, aperçu sans lien
+    ? `<span class="apercu ${classe}" data-apercu="${esc(p.projectId)}" data-source="corbeille" data-maj="${esc(p.updatedAt)}"><span class="apercu-diapo"></span></span>`
+    : `<a class="apercu ${classe}" href="${lienProjet(p.projectId)}" data-apercu="${esc(p.projectId)}"
+    data-maj="${esc(p.updatedAt)}" aria-label="Ouvrir ${esc(p.name)}" tabindex="-1"><span class="apercu-diapo"></span></a>`;
+// P9-11 : une carte de la corbeille garde aperçu, nom et métadonnées ; une seule action, Restaurer.
+const actionsCorbeille = p => `<button class="btn btn-primary btn-sm" type="button" data-restaurer title="Remettre « ${esc(p.name)} » dans les présentations, à l'identique">Restaurer</button>`;
+const supprimee = p => p.supprimeLe !== undefined ? `<span title="${p.supprimePar ? 'Supprimée par ' + esc(p.supprimePar) : ''}">Supprimée le ${dateFr(p.supprimeLe)}</span>` : '';
+const nomProjet = (p, classe) => p.supprimeLe !== undefined ? `<span class="${classe}" title="${esc(p.name)}">${esc(p.name)}</span>`
+    : `<a href="${lienProjet(p.projectId)}" class="${classe}" title="${esc(p.name)}">${esc(p.name)}</a>`;
+const liees = p => p.n_liaisons ? `${p.n_reliees} / ${p.n_liaisons}` : '<span class="muet">—</span>';
+
+function carte(p) {
+    return `<article class="carte carte-projet" data-id="${esc(p.projectId)}">${cadreApercu(p, 'apercu-carte')}
+        <div class="carte-projet-corps">${nomProjet(p, 'carte-projet-nom')}
+            <div class="muet sous-ligne" title="${origine(p)}">${origine(p)}</div>
+            <div class="carte-projet-meta"><span>${esc(p.createdBy && p.createdBy.displayName) || 'Auteur inconnu'}</span>
+                <span>Modifiée le ${dateFr(p.updatedAt)}</span><span>${p.slideCount} slide${p.slideCount > 1 ? 's' : ''}</span>
+                <span title="Données reliées / à relier">Données ${liees(p)}</span>${supprimee(p)}</div></div>
+        <div class="carte-projet-actions actions">${p.supprimeLe !== undefined ? actionsCorbeille(p) : actionsProjet(p)}</div></article>`;
+}
+function ligne(p, complet) {
+    return `<tr data-id="${esc(p.projectId)}">
+        <td class="cellule-apercu">${cadreApercu(p, 'apercu-ligne')}</td>
+        <td>${p.supprimeLe !== undefined ? `<b>${esc(p.name)}</b>` : `<a href="${lienProjet(p.projectId)}"><b>${esc(p.name)}</b></a>`}<div class="muet sous-ligne">${origine(p)}</div></td>
+        <td>${esc(p.createdBy && p.createdBy.displayName) || '<span class="muet">—</span>'}</td>
+        ${complet ? `<td>${dateFr(p.createdAt)}</td>` : ''}
+        <td>${dateFr(p.updatedAt)}${p.modifie_par ? `<div class="muet sous-ligne">par ${esc(p.modifie_par)}</div>` : ''}</td>
+        <td class="numeric">${p.slideCount}</td><td class="numeric">${liees(p)}</td>
+        <td class="actions">${p.supprimeLe !== undefined ? actionsCorbeille(p) : `<a class="btn btn-secondary btn-sm" href="${lienProjet(p.projectId)}">Ouvrir</a>${actionsProjet(p)}`}</td></tr>`;
+}
+function liste(vus, complet, vide) {
+    if (!vus.length) return `<div class="empty-state">${vide}</div>`;
+    if (vueListe === 'catalogue') return `<div class="cartes-projets">${vus.map(carte).join('')}</div>`;
+    return `<div class="table-scroll"><table class="data-table"><thead><tr><th><span class="sr-only">Aperçu</span></th><th>Présentation</th><th>Créée par</th>
+        ${complet ? '<th>Créée le</th>' : ''}<th>Dernière modification</th><th class="numeric">Slides</th><th class="numeric">Données reliées</th><th></th></tr></thead>
+        <tbody>${vus.map(p => ligne(p, complet)).join('')}</tbody></table></div>`;
+}
+
+function dessiner() {
+    // présentations des outils (reporting mensuel, réunion de gestion) et slides modèles en cours de modification : rangées
+    // dans leur page, pas dans les récentes (07/12 et 08/12/2026) ; elles restent dans l'historique
+    $('#recentes').innerHTML = liste(projets.filter(p => !p.reportingMensuel && !p.reunionGestion && !p.presentationFonds && !p.slideModele && !p.reference).slice(0, nombreRecentes), false, 'Aucune présentation pour l\'instant : importez un PowerPoint ou partez d\'une page blanche.');
+    const q = ($('#recherche').value || '').trim().toLowerCase(), source = $('#filtre-source').value, tri = $('#tri').value;
+    const vus = projets.filter(p => (!source || p.sourceKind === source)
+        && (!q || [p.name, p.importedFileName, p.createdBy && p.createdBy.displayName, p.modifie_par].some(v => (v || '').toLowerCase().includes(q))));
+    vus.sort((a, b) => tri === 'nom' ? a.name.localeCompare(b.name, 'fr') : tri === 'ancien'
+        ? (a.updatedAt || '').localeCompare(b.updatedAt || '') : (b.updatedAt || '').localeCompare(a.updatedAt || ''));
+    $('#historique').innerHTML = liste(vus, true, projets.length ? 'Aucune présentation ne correspond.' : 'Aucune présentation pour l\'instant.');
+    $('#corbeille').innerHTML = liste(corbeille, true, 'La corbeille est vide.');   // P9-11
+    document.querySelectorAll('[data-vue]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vue === vueListe)));
+    document.querySelectorAll('[data-nombre]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.nombre) === nombreRecentes)));
+    document.querySelectorAll('[data-apercu]').forEach(c => visibles.observe(c));
+}
+
+// -- aperçus : première slide, dessinée par le rendu du Workspace quand la carte devient visible ------
+
+const R = DeckMaker.workspace.render, U = DeckMaker.utils;
+const apercus = new Map();   // « id@date de modification » → promesse de { slideSize, slide }
+function ajusterApercu(cadre) {
+    const diapo = cadre.firstElementChild, taille = cadre._taille;
+    if (!diapo || !taille || !cadre.clientWidth) return;
+    // la slide tient dans le cadre en gardant son format (16:9, 4:3, A4…)
+    const largeur = Math.min(cadre.clientWidth, cadre.clientHeight * taille.widthPt / taille.heightPt);
+    diapo.style.width = largeur + 'px';
+    diapo.style.height = (largeur * taille.heightPt / taille.widthPt) + 'px';
+    diapo.style.setProperty('--dm-workspace-scale', String(largeur / taille.widthPt));
+}
+const tailles = new ResizeObserver(entrees => entrees.forEach(e => ajusterApercu(e.target)));
+async function dessinerApercu(cadre) {
+    const cle = cadre.dataset.apercu + '@' + cadre.dataset.maj;
+    if (!apercus.has(cle)) apercus.set(cle, api('GET', `/${cadre.dataset.source === 'corbeille' ? 'corbeille' : 'projets'}/${encodeURIComponent(cadre.dataset.apercu)}/apercu`));
+    let a;
+    try { a = await apercus.get(cle); } catch (e) { apercus.delete(cle); cadre.classList.add('apercu-vide'); return; }
+    if (!a.slide) { cadre.classList.add('apercu-vide'); return; }
+    cadre._taille = U.slideSize({slideSize: a.slideSize});
+    R.setSlideSize(cadre._taille);   // le rendu des graphes dépend du format de la slide
+    const diapo = cadre.firstElementChild;
+    diapo.replaceChildren(R.renderSlideContent(a.slide, {interactive: false}));
+    ajusterApercu(cadre);
+    tailles.observe(cadre);
+    requestAnimationFrame(() => cadre.classList.add('apercu-pret'));   // fondu à l'apparition
+}
+const visibles = new IntersectionObserver(entrees => entrees.forEach(e => {
+    if (!e.isIntersecting) return;
+    visibles.unobserve(e.target);
+    dessinerApercu(e.target);
+}), {rootMargin: '200px'});
+
+document.addEventListener('click', e => {
+    const b = e.target.closest('[data-nombre]');
+    if (!b) return;
+    nombreRecentes = Number(b.dataset.nombre);
+    try { localStorage.setItem('trame-recentes-nombre', String(nombreRecentes)); } catch (err) { /* préférence non gardée */ }
+    dessiner();
+});
+
+document.addEventListener('click', e => {
+    const b = e.target.closest('[data-vue]');
+    if (!b) return;
+    vueListe = b.dataset.vue;
+    try { localStorage.setItem('trame-vue-liste', vueListe); } catch (err) { /* préférence non gardée */ }
+    dessiner();
+});
+
+async function charger() {
+    [projets, modeles, corbeille] = await Promise.all([api('GET', '/projets'), api('GET', '/modeles'), api('GET', '/corbeille')]);
+    Trame.favoris.synchroniser(projets, corbeille);   // P9-11 : favoris d'une présentation à la corbeille gardés
+    dessiner();
+    dessinerMenu();
+}
+
+function vue(nom) {
+    const historique = nom === 'historique', jetees = nom === 'corbeille';   // P9-11 : vue Corbeille
+    $('#vue-accueil').hidden = historique || jetees;
+    $('#vue-historique').hidden = !historique;
+    $('#vue-corbeille').hidden = !jetees;
+    const url = new URL(location.href);
+    if (historique || jetees) url.searchParams.set('vue', nom); else url.searchParams.delete('vue');
+    history.replaceState(null, '', url);
+    if (historique) $('#recherche').focus();
+}
+
+async function actions(e) {
+    const ligneProjet = e.target.closest('[data-id]');
+    if (!ligneProjet) return;
+    if (e.target.closest('[data-restaurer]')) {   // P9-11 : la présentation d'origine revient, même identifiant
+        const jetee = corbeille.find(p => p.projectId === ligneProjet.dataset.id);
+        e.target.closest('[data-restaurer]').disabled = true;
+        await api('POST', '/corbeille/' + encodeURIComponent(ligneProjet.dataset.id) + '/restaurer');
+        showToast(`« ${jetee ? jetee.name : 'Présentation'} » restaurée.`);
+        await charger();
+        return;
+    }
+    const id = ligneProjet.dataset.id, projet = projets.find(p => p.projectId === id);
+    if (e.target.closest('[data-exporter]')) {
+        ouvrirExport(projet);
+    } else if (e.target.closest('[data-favori]')) {
+        const ajoute = Trame.favoris.basculer(projet);
+        showToast(ajoute ? 'Ajoutée aux favoris.' : 'Retirée des favoris.');
+        dessiner();
+    } else if (e.target.closest('[data-configurer]')) {
+        ouvrirConfig(projet, e.target.closest('[data-configurer]'));
+    } else if (e.target.closest('[data-dupliquer]')) {
+        const copie = await api('POST', `/projets/${encodeURIComponent(id)}/dupliquer`, {auteur: Trame.auteur()});
+        showToast(`Copie créée : « ${copie.name} ».`);
+        await charger();
+    } else if (e.target.closest('[data-supprimer]')) {
+        // Suppression en deux clics : le premier arme le bouton, le second supprime.
+        const b = e.target.closest('[data-supprimer]');
+        if (!b.dataset.arme) {
+            b.dataset.arme = '1'; b.textContent = 'Confirmer ?'; b.classList.replace('btn-ghost', 'btn-danger');
+            setTimeout(() => { if (b.isConnected) { delete b.dataset.arme; b.textContent = 'Supprimer'; b.classList.replace('btn-danger', 'btn-ghost'); } }, 4000);
+            return;
+        }
+        // P9-11 : suppression réversible — la présentation va à la corbeille (rien n'est effacé)
+        const r = await api('DELETE', '/projets/' + encodeURIComponent(id) + '?auteur=' + encodeURIComponent(Trame.auteur() || ''));
+        showToast(r.avertissement || `« ${projet.name} » placée dans la corbeille (Corbeille › Restaurer).`, r.avertissement ? 'info' : undefined);
+        await charger();
+    }
+}
+
+// -- nouvelle présentation : vierge ou depuis un modèle --------------------------------
+
+function dessinerMenu() {
+    $('#menu-nouvelle').innerHTML = `<button type="button" role="menuitem" data-vierge><b>Présentation vierge</b><span>Une slide blanche</span></button>
+        <button type="button" role="menuitem" data-galerie-modeles><b>Depuis un modèle de présentation…</b>
+            <span>${modeles.length ? `${modeles.length} modèle${modeles.length > 1 ? 's' : ''} : copie indépendante` : 'Aucun modèle enregistré'}</span></button>`;
+    if (!$('#modale-modeles').hidden) dessinerGalerie();
+}
+function menu(ouvert) {
+    if (ouvert) $('#menu-nouvelle').hidden = false; else fermerEnDouceur($('#menu-nouvelle'));
+    $('#nouvelle').setAttribute('aria-expanded', String(ouvert));
+}
+$('#nouvelle').addEventListener('click', e => { e.stopPropagation(); menu($('#menu-nouvelle').hidden); });
+document.addEventListener('click', e => { if (!e.target.closest('.menu-nouvelle')) menu(false); });
+$('#menu-nouvelle').addEventListener('click', async e => {
+    if (e.target.closest('[data-galerie-modeles]')) { menu(false); ouvrirGalerie(); return; }
+    if (!e.target.closest('[data-vierge]')) return;
+    menu(false);
+    const auteur = Trame.auteur() || await Trame.demanderAuteur();
+    const projet = await api('POST', '/projets', {auteur});
+    location.href = lienProjet(projet.projectId);
+});
+
+// -- nouvelle présentation depuis un modèle : galerie, choix, création -----------------------
+// Le serveur (POST /api/projets {modele_id}) crée une COPIE à nouvelles identités (slides, éléments, liaisons) ;
+// le modèle n'est jamais réécrit. Pas d'aperçu : l'API des modèles n'expose pas leur contenu.
+
+const galerie = $('#modale-modeles');
+let modeleChoisi = null, creationEnCours = false;
+function etatGalerie(texte, classe) { const s = $('#modeles-etat'); s.textContent = texte || ''; s.className = 'modeles-etat ' + (classe || ''); }
+function dessinerGalerie() {
+    if (!modeles.some(m => m.templateId === modeleChoisi)) modeleChoisi = null;
+    $('#modeles-galerie').innerHTML = modeles.length ? modeles.map(m => `<div class="modele-carte" role="option" tabindex="0"
+            aria-selected="${m.templateId === modeleChoisi}" data-choisir-modele="${esc(m.templateId)}">
+            <div class="modele-vignette" aria-hidden="true" title="Aperçu non disponible pour les modèles de présentation">${esc((m.name || '?').trim().charAt(0).toUpperCase())}</div>
+            <div class="modele-corps"><b title="${esc(m.name)}">${esc(m.name)}</b>
+                <span class="muet">${dateFr(m.savedAt)}${m.auteur ? ' · ' + esc(m.auteur) : ''}</span></div>
+            <button type="button" class="menu-retirer" data-retirer-modele="${esc(m.templateId)}" title="Supprimer le modèle de présentation" aria-label="Supprimer le modèle de présentation ${esc(m.name)}">&times;</button></div>`).join('')
+        : `<div class="empty-state">Aucun modèle de présentation. Pour en créer un : ouvrez une présentation, puis « Modèle de présentation » dans sa barre d'en-tête.</div>`;
+    $('#creer-depuis-modele').disabled = !modeleChoisi || creationEnCours;
+}
+function ouvrirGalerie() {
+    creationEnCours = false; etatGalerie('');
+    dessinerGalerie();
+    galerie.hidden = false;
+    (galerie.querySelector('[data-choisir-modele]') || $('#creer-depuis-modele')).focus();
+}
+function fermerGalerie() { if (!creationEnCours) fermerEnDouceur(galerie); }
+function choisirModele(id) {
+    if (creationEnCours) return;
+    modeleChoisi = id; etatGalerie('');
+    galerie.querySelectorAll('[data-choisir-modele]').forEach(c => c.setAttribute('aria-selected', String(c.dataset.choisirModele === id)));
+    $('#creer-depuis-modele').disabled = false;
+}
+async function creerDepuisModele() {
+    if (creationEnCours || !modeleChoisi) return;   // double clic : une seule création
+    creationEnCours = true; $('#creer-depuis-modele').disabled = true;
+    const modele = modeles.find(m => m.templateId === modeleChoisi);
+    etatGalerie(`Création d'une copie de « ${modele ? modele.name : ''} »…`);
+    try {
+        const auteur = Trame.auteur() || await Trame.demanderAuteur();
+        const projet = await api('POST', '/projets', {modele_id: modeleChoisi, auteur});
+        location.href = lienProjet(projet.projectId);   // creationEnCours reste vrai jusqu'au départ de la page
+    } catch (e) {
+        creationEnCours = false;
+        const inconnu = e.message === 'Modèle inconnu.';
+        // 422 : le contenu enregistré du modèle est refusé par le serveur (endommagé ou incompatible) ; détail du serveur gardé
+        etatGalerie(inconnu ? 'Ce modèle n\'existe plus (supprimé entre-temps). Aucune présentation n\'a été créée.'
+            : e.status === 422 ? `Le modèle « ${modele ? modele.name : ''} » est endommagé ou incompatible avec cette version de Trame : `
+                + `aucune présentation n'a été créée. Supprimez-le, puis enregistrez-le de nouveau depuis sa présentation d'origine. `
+                + `(Détail du serveur : ${e.message})`
+            : `Création impossible depuis ce modèle (${e.message}). Aucune présentation n'a été créée.`, 'erreur');
+        try { modeles = await api('GET', '/modeles'); } catch (err) { /* liste gardée */ }
+        dessinerMenu(); dessinerGalerie();
+    }
+}
+$('#modeles-galerie').addEventListener('click', async e => {
+    const retirer = e.target.closest('[data-retirer-modele]');
+    if (retirer) {
+        if (creationEnCours) return;
+        if (!retirer.dataset.arme) {   // deux clics, comme « Supprimer » une présentation
+            retirer.dataset.arme = '1'; retirer.textContent = 'Supprimer ?';
+            setTimeout(() => { if (retirer.isConnected) { delete retirer.dataset.arme; retirer.innerHTML = '&times;'; } }, 4000);
+            return;
+        }
+        await api('DELETE', '/modeles/' + encodeURIComponent(retirer.dataset.retirerModele)).catch(echec);
+        modeles = modeles.filter(m => m.templateId !== retirer.dataset.retirerModele);
+        dessinerMenu(); dessinerGalerie(); showToast('Modèle supprimé.');
+        return;
+    }
+    const carteModele = e.target.closest('[data-choisir-modele]');
+    if (carteModele) choisirModele(carteModele.dataset.choisirModele);
+});
+$('#modeles-galerie').addEventListener('dblclick', e => {
+    if (e.target.closest('[data-choisir-modele]') && !e.target.closest('[data-retirer-modele]')) creerDepuisModele();
+});
+$('#modeles-galerie').addEventListener('keydown', e => {
+    const carteModele = e.target.closest('[data-choisir-modele]');
+    if (!carteModele || e.target.closest('[data-retirer-modele]') || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    choisirModele(carteModele.dataset.choisirModele);
+    if (e.key === 'Enter') creerDepuisModele();
+});
+$('#creer-depuis-modele').addEventListener('click', creerDepuisModele);
+galerie.querySelectorAll('[data-fermer-modeles]').forEach(b => b.addEventListener('click', fermerGalerie));
+galerie.addEventListener('click', e => { if (e.target === galerie) fermerGalerie(); });
+
+// -- import d'un .pptx (modale de glisser-déposer) -------------------------------------
+
+const modale = $('#modale-depot'), corps = $('#modale-corps'), choixFichier = $('#choix-fichier');
+let suivi = null, envoi = null;
+const ZONE = `<div class="depot-zone" id="zone-modale" role="button" tabindex="0" aria-label="Choisir un fichier .pptx">
+    <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+    <strong>Glissez votre présentation ici</strong><small>ou cliquez pour la choisir</small></div>`;
+
+function ouvrir() {
+    modale.hidden = false;
+    if (!envoi && !suivi) { corps.innerHTML = ZONE; brancher($('#zone-modale')); $('#zone-modale').focus(); }
+}
+function fermer() { fermerEnDouceur(modale); }
+function etat(titre, texte, classe, progression) {
+    corps.innerHTML = `<div class="depot-etat ${classe || ''}"><h3>${esc(titre)}</h3><p>${esc(texte)}</p>
+        ${progression === undefined ? '' : `<div class="barre ${progression === null ? 'indeterminee' : ''}"><span style="width:${progression || 0}%"></span></div>`}</div>`;
+}
+function brancher(zone) {
+    zone.addEventListener('click', () => choixFichier.click());
+    zone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choixFichier.click(); } });
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('survol'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('survol'));
+    zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('survol'); deposer(e.dataTransfer.files[0]); });
+}
+
+async function deposer(fichier) {
+    if (!fichier) return;
+    modale.hidden = false;
+    if (!/\.pptx$/i.test(fichier.name)) {
+        // PDF et Word : import prévu (voir README, « À planifier »), pas encore disponible
+        const prevu = /\.(pdf|docx?)$/i.test(fichier.name);
+        etat(prevu ? 'Import PDF et Word : bientôt' : 'Format non pris en charge', prevu
+            ? `« ${fichier.name} » : l'import d'un PDF ou d'un document Word est prévu mais pas encore disponible. En attendant, enregistrez-le au format PowerPoint (.pptx).`
+            : `« ${fichier.name} » n'est pas un fichier .pptx. Enregistrez la présentation au format PowerPoint (.pptx) puis recommencez.`, 'erreur');
+        corps.insertAdjacentHTML('beforeend', ZONE); brancher($('#zone-modale')); return;
+    }
+    const auteur = Trame.auteur() || await Trame.demanderAuteur();
+    // XMLHttpRequest plutôt que fetch : seul moyen d'afficher la progression de l'envoi.
+    const donnees = new FormData(); donnees.append('fichier', fichier); donnees.append('auteur', auteur);
+    envoi = new XMLHttpRequest();
+    envoi.open('POST', window.TRAME_BASE_URL + '/api/depots');
+    envoi.upload.onprogress = e => { if (e.lengthComputable) etat(fichier.name, `Envoi : ${Math.round(e.loaded / e.total * 100)} %`, '', e.loaded / e.total * 100); };
+    envoi.onerror = () => { envoi = null; etat('Envoi interrompu', 'Le serveur n\'a pas répondu. Vérifiez la connexion puis recommencez.', 'erreur'); };
+    envoi.onload = () => {
+        const statut = envoi.status, texte = envoi.responseText; envoi = null;
+        let reponse = {}; try { reponse = JSON.parse(texte); } catch (e) { /* corps non JSON */ }
+        if (statut !== 200) { etat('Import refusé', reponse.detail || (statut === 405 ? 'Requête refusée par le proxy (405).' : 'Erreur ' + statut), 'erreur'); return; }
+        suivre(reponse.id, fichier.name);
+    };
+    etat(fichier.name, 'Envoi : 0 %', '', 0);
+    envoi.send(donnees);
+}
+
+function suivre(id, nom) {
+    etat(nom, 'Lecture du fichier. Comptez de quelques secondes à une minute selon sa taille.', '', null);
+    suivi = setInterval(async () => {
+        try {
+            const d = await api('GET', '/depots/' + id);
+            if (d.etat === 'en_cours') { etat(nom, `${d.etape || 'Lecture'}… Comptez de quelques secondes à une minute selon la taille du fichier.`, '', null); return; }
+            clearInterval(suivi); suivi = null;
+            if (d.etat === 'pret') {
+                if (d.avertissement) sessionStorage.setItem('trame-avertissement', d.avertissement);
+                location.href = lienProjet(d.projet_id) + '?import=1';
+            } else etat('Lecture impossible', d.erreur || 'Erreur inconnue.', 'erreur');
+        } catch (e) { clearInterval(suivi); suivi = null; etat('Suivi interrompu', e.message, 'erreur'); }
+    }, 1500);
+}
+
+$('#importer').addEventListener('click', ouvrir);
+$('#fermer-depot').addEventListener('click', fermer);
+$('#annuler-depot').addEventListener('click', fermer);
+modale.addEventListener('click', e => { if (e.target === modale) fermer(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!modale.hidden) fermer(); if (!galerie.hidden) fermerGalerie(); if (!config.hidden) fermerConfig(); menu(false); } });
+
+// -- TASK 22 (P04c) : « Configurer » depuis une carte ou une ligne. Nom, mainteneur et suppléant : le registre partagé
+//    (PUT /projets/{id}/registre, comme la page Configuration ; nom vide refusé) ; favori, catégorie et nom affiché : les
+//    favoris de ce navigateur (Trame.favoris). Rien n'est écrit avant « Enregistrer » ; Annuler ou Échap n'écrit rien.
+const config = $('#modale-config'), configForm = config.querySelector('form');
+let configId = null, configOuvreur = null, configEnCours = false;
+const propre = v => String(v || '').trim().replace(/\s+/g, ' ');
+function ouvrirConfig(p, ouvreur) {
+    configId = p.projectId; configOuvreur = ouvreur; configEnCours = false;
+    const f = configForm, fav = Trame.favoris.lister().find(x => x.projectId === p.projectId);
+    f.nom.value = p.name; f.mainteneur.value = p.mainteneur || ''; f.suppleant.value = p.suppleant || '';
+    f.favori.checked = !!fav;
+    f.categorie.innerHTML = '<option value="">Sans catégorie</option>' + Trame.favoris.categories().map(c => `<option value="${esc(c.id)}">${esc(c.libelle)}</option>`).join('');
+    f.categorie.value = fav ? fav.categorie || '' : '';
+    f.alias.value = fav ? fav.alias || '' : ''; f.alias.placeholder = p.name;
+    basculerFavoriConfig();
+    const info = (t, v) => `<dt>${t}</dt><dd>${v}</dd>`;
+    $('#config-infos').innerHTML = info('Origine', origine(p)) + info('Fichier d\'origine', esc(p.importedFileName) || '—')
+        + info('Créée', `${dateFr(p.createdAt)}${p.createdBy && p.createdBy.displayName ? ' par ' + esc(p.createdBy.displayName) : ''}`)
+        + info('Modifiée', `${dateFr(p.updatedAt)}${p.modifie_par ? ' par ' + esc(p.modifie_par) : ''}`)
+        + info('Slides', p.slideCount) + info('Données reliées', liees(p));
+    $('#config-erreur').textContent = ''; $('#config-enregistrer').disabled = false;
+    config.classList.remove('sortie');   // rouverte juste après une fermeture : la fermeture en cours est annulée (base.html)
+    config.hidden = false;
+    f.nom.focus(); f.nom.select();
+}
+function basculerFavoriConfig() {
+    configForm.categorie.disabled = configForm.alias.disabled = !configForm.favori.checked;
+}
+function fermerConfig() {
+    if (configEnCours) return;
+    fermerEnDouceur(config);
+    if (configOuvreur && configOuvreur.isConnected) configOuvreur.focus();
+}
+configForm.favori.addEventListener('change', basculerFavoriConfig);
+config.querySelectorAll('[data-fermer-config]').forEach(b => b.addEventListener('click', fermerConfig));
+config.addEventListener('click', e => { if (e.target === config) fermerConfig(); });
+configForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (configEnCours) return;   // double clic : un seul enregistrement
+    const f = configForm, p = projets.find(x => x.projectId === configId);
+    if (!p) { fermerConfig(); return; }
+    const nom = propre(f.nom.value);
+    if (!nom) { $('#config-erreur').textContent = 'Le nom ne peut pas être vide.'; f.nom.focus(); return; }
+    const champs = {};
+    if (nom !== p.name) champs.nom = nom;
+    ['mainteneur', 'suppleant'].forEach(cle => { const v = propre(f[cle].value); if (v !== (p[cle] || '')) champs[cle] = v; });
+    configEnCours = true; $('#config-enregistrer').disabled = true;
+    try {
+        // P9-11 D1 : révision lue avec la liste ; une page ouverte avant une corbeille / restauration reçoit 409, rien écrit
+        if (Object.keys(champs).length) await api('PUT', `/projets/${encodeURIComponent(configId)}/registre`, {...champs, base: p.revision});
+        if (f.favori.checked !== Trame.favoris.est(configId)) Trame.favoris.basculer({projectId: configId, name: champs.nom || p.name});
+        if (f.favori.checked) Trame.favoris.modifier(configId, {categorie: f.categorie.value, alias: propre(f.alias.value)});
+        configEnCours = false;
+        fermerConfig();
+        showToast(Object.keys(champs).length ? `« ${champs.nom || p.name} » : configuration enregistrée.` : 'Favoris mis à jour.');
+        await charger();
+    } catch (err) {
+        configEnCours = false; $('#config-enregistrer').disabled = false;
+        $('#config-erreur').textContent = err.message || 'Enregistrement impossible.';
+    }
+});
+choixFichier.addEventListener('change', () => { deposer(choixFichier.files[0]); choixFichier.value = ''; });
+brancher($('#zone-page'));
+// Un fichier glissé n'importe où sur la page ouvre la modale au lieu de s'ouvrir dans le navigateur.
+window.addEventListener('dragenter', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files') && modale.hidden) ouvrir(); });
+window.addEventListener('dragover', e => e.preventDefault());
+window.addEventListener('drop', e => e.preventDefault());
+
+// -- branchements ------------------------------------------------------------------------
+
+['#recentes', '#historique', '#corbeille'].forEach(s => $(s).addEventListener('click', e => actions(e).catch(err => { echec(err); charger().catch(echec); })));
+['#recherche', '#filtre-source', '#tri'].forEach(s => $(s).addEventListener('input', dessiner));
+document.querySelectorAll('[data-voir-historique]').forEach(b => b.addEventListener('click', () => vue('historique')));
+document.querySelectorAll('[data-voir-accueil]').forEach(b => b.addEventListener('click', () => vue('accueil')));
+document.addEventListener('trame:favoris', dessiner);
+const parametres = new URLSearchParams(location.search);
+if (parametres.get('vue') === 'historique') vue('historique');
+if (parametres.get('vue') === 'corbeille') vue('corbeille');   // P9-11
+if (parametres.has('importer')) ouvrir();   // lien direct vers la modale : /?importer=1
+
+// -- Exporter : PDF de la version enregistrée (routes existantes export-pdf), PowerPoint par l'export du Workspace ------
+const exportModale = $('#modale-export');
+let exportProjet = null, exportEnCours = false;
+function ouvrirExport(p) {
+    if (!p) return;
+    exportProjet = p;
+    $('#export-nom').textContent = `« ${p.name} » : version enregistrée.`;
+    const pdf = exportModale.querySelector('[data-export-pdf]');
+    pdf.disabled = window.TRAME_EXPORT_PDF !== true;   // route PDF désactivée côté serveur : bouton masqué, jamais d'appel
+    pdf.hidden = pdf.disabled;
+    // P10.5-07 : export PowerPoint natif actif sur ce serveur -> il se fait dans le Workspace (contrôle préalable et
+    // confirmations existants), ouvert sur son export (?exporter=1) ; inactif -> bouton masqué.
+    const pptx = exportModale.querySelector('[data-export-pptx]');
+    const pptxActif = window.TRAME_EXPORT_PPTX === true;
+    pptx.hidden = !pptxActif;
+    pptx.onclick = pptxActif ? () => { location.href = lienProjet(p.projectId) + '?exporter=1'; } : null;
+    $('#export-choix').hidden = false;
+    $('#export-masquees').hidden = true;
+    $('#export-etat').textContent = '';
+    $('#export-origine').innerHTML = telechargerPptx(p);
+    exportModale.hidden = false;
+    if (!pdf.hidden) pdf.focus(); else if (!pptx.hidden) pptx.focus();
+}
+function fermerExport() {
+    if (exportSuivi) { annulerExport(); return; }   // P10-02 : fermer pendant un export = l'annuler réellement
+    exportModale.hidden = true; exportProjet = null;
+}
+/* P10-02 : export PDF suivi et annulable (mêmes routes que le Workspace). L'étape affichée est celle publiée par le
+   serveur (aucun pourcentage : le moteur PDF n'en fournit pas). Annuler = arrêt demandé au serveur + requête
+   interrompue ; « annulé » n'est annoncé qu'une fois que le serveur ne connaît plus l'export (fin réelle). */
+let exportSuivi = null;
+const ETAPES_PDF = {preparation: 'Préparation du PDF…', attente: 'En attente d\'un autre export PDF…',
+    generation: 'Génération du PDF (rendu des slides)…', finalisation: 'Finalisation du PDF…'};
+function idExport() {
+    const a = new Uint8Array(16);
+    crypto.getRandomValues(a);
+    return Array.from(a, b => b.toString(16).padStart(2, '0')).join('');
+}
+// Requête de suivi bornée dans le temps : une requête sans réponse est interrompue après `ms`.
+function requeteBornee(url, options, ms) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), Math.max(1, ms));
+    return fetch(url, {...options, signal: ctrl.signal}).finally(() => clearTimeout(t));
+}
+// État de l'export : objet (en cours), null UNIQUEMENT sur 404 (arrêt réel constaté), undefined sinon (réseau, délai,
+// erreur serveur) : une erreur n'est jamais prise pour une annulation.
+const etatExport = (chemin, id, ms = 5000) => requeteBornee(`${window.TRAME_BASE_URL}/api${chemin}/exports/${id}`, {cache: 'no-store'}, ms)
+    .then(r => r.ok ? r.json() : r.status === 404 ? null : undefined).catch(() => undefined);
+async function annulerExport() {
+    const s = exportSuivi;
+    if (!s || s.annule) return;
+    s.annule = true;
+    clearInterval(s.sonde);
+    exportModale.querySelector('[data-annuler-export]').disabled = true;
+    $('#export-etat').textContent = 'Annulation…';
+    const debut = Date.now(), reste = () => 30000 - (Date.now() - debut);   // échéance unique, réseau compris
+    try { await requeteBornee(`${window.TRAME_BASE_URL}/api${s.chemin}/exports/${s.id}/annuler`, {method: 'POST'}, Math.min(5000, reste())); }
+    catch (e) { /* réseau ou délai : la requête d'export est interrompue ci-dessous */ }
+    s.ctrl.abort();
+    let derniere = null;
+    for (;;) {
+        if (reste() <= 0) {
+            finirSuivi();
+            $('#export-choix').hidden = false;   // fenêtre utilisable : fermer ou relancer
+            $('#export-etat').textContent = '';
+            echec(new Error("Annulation demandée, mais le serveur n'a pas confirmé l'arrêt (" + (derniere ? `étape « ${ETAPES_PDF[derniere] || derniere} »`
+                : 'serveur injoignable ou sans réponse') + '). Aucun fichier ne sera téléchargé.'));
+            return;
+        }
+        const etat = await etatExport(s.chemin, s.id, Math.min(5000, reste()));
+        if (etat === null) { finirSuivi(); exportModale.hidden = true; exportProjet = null; showToast('Export PDF annulé : aucun fichier téléchargé.'); return; }
+        if (etat) { derniere = etat.etape; $('#export-etat').textContent = `Annulation : fin de l'étape « ${ETAPES_PDF[etat.etape] || etat.etape} »…`; }
+        else $('#export-etat').textContent = 'Annulation…';
+        await new Promise(r => setTimeout(r, Math.max(0, Math.min(etat ? 250 : 500, reste()))));
+    }
+}
+function finirSuivi() {
+    if (exportSuivi) clearInterval(exportSuivi.sonde);
+    exportSuivi = null;
+    $('#export-suivi').hidden = true;
+    exportModale.querySelector('[data-annuler-export]').disabled = false;
+}
+async function exporterPdf(masquees) {
+    const p = exportProjet;
+    if (!p || exportEnCours) return;
+    exportEnCours = true;
+    let suivi = null;
+    try {
+        const chemin = `/projets/${encodeURIComponent(p.projectId)}`;
+        const projet = await api('GET', chemin);   // révision enregistrée et slides masquées du projet choisi
+        const nbMasquees = (projet.slides || []).filter(s => s.hidden).length;
+        if (!masquees && nbMasquees) {   // choix explicite, comme dans le Workspace
+            $('#export-masquees-texte').textContent = `${nbMasquees} slide(s) masquée(s). Faut-il les inclure dans le PDF ?`;
+            $('#export-choix').hidden = true;
+            $('#export-masquees').hidden = false;
+            return;
+        }
+        suivi = exportSuivi = {id: idExport(), chemin, ctrl: new AbortController(), annule: false, sonde: null};
+        const corps = {revision: (projet.trame || {}).revision || 0, masquees: masquees || 'exclure', exportId: suivi.id};
+        $('#export-choix').hidden = true;
+        $('#export-masquees').hidden = true;
+        $('#export-suivi').hidden = false;
+        $('#export-etat').textContent = 'Préparation du PDF…';
+        suivi.sonde = setInterval(() => etatExport(chemin, suivi.id).then(e => {
+            if (e && !suivi.annule) $('#export-etat').textContent = ETAPES_PDF[e.etape] || e.etape;
+        }), 400);
+        const envoyer = async suite => {
+            const r = await fetch(`${window.TRAME_BASE_URL}/api${chemin}${suite}`, {method: 'POST',
+                headers: {'Content-Type': 'application/json'}, body: JSON.stringify(corps), signal: suivi.ctrl.signal});
+            if (!r.ok) {
+                let detail = 'Erreur ' + r.status;
+                try { detail = (await r.json()).detail || detail; } catch (e) { /* corps non JSON */ }
+                throw new Error(detail);
+            }
+            return r;
+        };
+        const rap = await (await envoyer('/export-pdf/controle')).json();
+        if (suivi.annule) return;
+        if (!rap.exportable) throw new Error('le PDF serait incomplet : ' + (rap.avertissements || [])
+            .filter(a => a.niveau === 'bloquant').map(a => a.message).join(' ; '));
+        const reponse = await envoyer('/export.pdf');
+        const m = /filename\*=UTF-8''([^;]+)/.exec(reponse.headers.get('Content-Disposition') || '');
+        const nom = m ? decodeURIComponent(m[1]) : 'presentation.pdf';
+        const blob = await reponse.blob();   // interrompu par l'annulation : jamais de fichier partiel
+        if (suivi.annule) return;
+        finirSuivi();
+        const url = URL.createObjectURL(blob);
+        const lien = Object.assign(document.createElement('a'), {href: url, download: nom});
+        document.body.appendChild(lien);
+        lien.click();
+        lien.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        const nAv = (rap.avertissements || []).filter(a => a.niveau === 'avertissement').length;
+        fermerExport();
+        showToast(`PDF exporté : ${nom} (${rap.pages} page(s))${nAv ? `, ${nAv} avertissement(s)` : ''}.`);
+    } catch (e) {
+        if (suivi && suivi.annule) return;   // l'annulation termine elle-même l'affichage
+        if (suivi) finirSuivi();
+        $('#export-choix').hidden = false;
+        $('#export-etat').textContent = '';
+        echec(new Error('Export PDF : ' + (e.message || e) + ' Aucun fichier téléchargé.'));
+    } finally {
+        exportEnCours = false;
+    }
+}
+exportModale.addEventListener('click', e => {
+    if (e.target === exportModale || e.target.closest('[data-fermer-export]')) fermerExport();
+    else if (e.target.closest('[data-export-pdf]:not(:disabled)')) exporterPdf(null);
+    else if (e.target.closest('[data-export-masquees]')) exporterPdf(e.target.closest('[data-export-masquees]').dataset.exportMasquees);
+    else if (e.target.closest('[data-annuler-export]:not(:disabled)')) annulerExport();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !exportModale.hidden) fermerExport(); });
+charger().catch(echec);
+</script>
+{% endblock %}

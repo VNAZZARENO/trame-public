@@ -1,0 +1,62 @@
+/* La barre occupe seulement la colonne du canvas, sous le ruban. */
+.dm-workspace-main--fx { grid-template-rows: auto minmax(0, 1fr); }
+.dm-workspace-main--fx > .dm-workspace-thumbs { grid-column: 1; grid-row: 1 / 3; }
+.dm-workspace-main--fx > .dm-workspace-canvas { grid-column: 2; grid-row: 2; }
+.dm-workspace-main--fx > .dm-workspace-panel { grid-column: 3; grid-row: 1 / 3; }
+.dm-fx { grid-column: 2; grid-row: 1; min-width: 0; padding: 5px 8px; background: var(--dm-color-surface); border-bottom: 1px solid var(--dm-color-border); }
+.dm-fx__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.dm-fx__address { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--dm-color-text-secondary); }
+.dm-fx__symbol { font-family: Georgia, serif; font-style: italic; font-size: 19px; color: var(--dm-color-text-secondary); }
+.dm-fx__input { flex: 1 1 120px; min-width: 32px; height: 32px; box-sizing: border-box; resize: none; border: 1px solid var(--dm-color-border); border-radius: 5px; padding: 6px 8px; background: var(--dm-color-surface); color: var(--dm-color-text-primary); font: 13px/18px var(--dm-font-family-ui); white-space: pre; overflow: auto; }
+.dm-fx__input:disabled { opacity: .65; }
+.dm-fx button { flex: none; border: 1px solid var(--dm-color-border); border-radius: 5px; padding: 5px 8px; color: var(--dm-color-text-primary); background: var(--dm-color-surface); cursor: pointer; font-size: 12px; }
+.dm-fx button:disabled { opacity: .45; cursor: default; }
+.dm-fx__calculation { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; color: var(--dm-color-text-secondary); font-size: 11px; }
+.dm-fx [hidden] { display: none; }
+/* PATCH 1 : barre masquée hors contexte de cellule — aucune hauteur (la grille perd aussi sa rangée fx : dm-workspace-main--fx retiré) */
+.dm-fx[hidden] { display: none !important; }
+.dm-fx__message { display: block; font-size: 12px; color: var(--dm-color-text-secondary); overflow-wrap: anywhere; }
+.dm-fx__message:empty { display: none; }
+.dm-fx__message--error { color: var(--dm-color-danger-600, #b42318); }
+.dm-workspace-cell--formula-error { color: var(--dm-color-danger-600, #b42318) !important; }
+.dm-fx__help { font-size: 11px; color: var(--dm-color-text-secondary); }
+/* P8-08 : aide contextuelle d'une fonction, posée SOUS la cellule ou la barre en cours de saisie (jamais dessus), sans clic. */
+.dm-fx__tip { position: fixed; z-index: var(--dm-z-tooltip, 700); max-width: 460px; padding: 4px 8px; pointer-events: none;
+  border: 1px solid var(--dm-color-border); border-radius: 5px; background: var(--dm-color-surface); color: var(--dm-color-text-secondary);
+  font: 12px/16px var(--dm-font-family-ui); box-shadow: 0 2px 6px rgba(16, 24, 40, .12); white-space: normal; }
+.dm-fx__tip-name { font-weight: 600; color: var(--dm-color-text-primary); }
+.dm-fx__tip-arg--on { font-weight: 700; color: var(--dm-color-text-primary); text-decoration: underline; }
+.dm-fx__tip-note { display: block; font-size: 11px; }
+/* P11-03 : autocomplétion des fonctions (référence Excel), charte TRAME : liste compacte, proposition active en couleur de marque. */
+.dm-fx__ac { position: fixed; z-index: var(--dm-z-tooltip, 700); min-width: 200px; max-height: 260px; overflow-y: auto; padding: 2px;
+  border: 1px solid var(--dm-color-border); border-radius: 5px; background: var(--dm-color-surface); box-shadow: 0 4px 12px rgba(16, 24, 40, .16);
+  font: 12px/18px var(--dm-font-family-ui); color: var(--dm-color-text-primary); }
+.dm-fx__ac-item { display: flex; align-items: center; gap: 6px; padding: 1px 8px 1px 4px; border-radius: 3px; cursor: default; white-space: nowrap; }
+.dm-fx__ac-item--on { background: var(--dm-color-brand-600, #5b3fd1); color: var(--dm-color-text-on-brand, #fff); }
+.dm-fx__ac-icon { width: 16px; height: 16px; flex: none; border: 1px solid currentColor; border-radius: 50%; font: italic 9px/14px Georgia, serif; text-align: center; opacity: .8; }
+.dm-fx__ac-desc { position: fixed; z-index: var(--dm-z-tooltip, 700); max-width: 340px; padding: 4px 8px; pointer-events: none;
+  border: 1px solid var(--dm-color-border); border-radius: 5px; background: var(--dm-color-surface); color: var(--dm-color-text-secondary);
+  font: 12px/16px var(--dm-font-family-ui); box-shadow: 0 2px 6px rgba(16, 24, 40, .12); }
+.dm-fx__ac-proto { display: block; font-weight: 600; color: var(--dm-color-text-primary); }
+.dm-fx__ac-text, .dm-fx__ac-note { display: block; }
+.dm-fx__ac-note { font-size: 11px; }
+@container dm-workspace (max-width: 1000px) {
+  .dm-fx { padding: 4px; }
+  .dm-fx__row { gap: 4px; }
+  .dm-fx__address { min-width: 30px; }
+  .dm-fx button { padding: 5px; }
+}
+/* Barre compacte (mode Calcul) : « B2 | fx | saisie » sur une seule ligne. Les anciens contrôles restent dans le DOM
+   (fonctions, transactions et raccourcis inchangés) mais ne s'affichent plus ; Entrée valide, Échap annule, F2 modifie. */
+.dm-fx--compact { display: flex; align-items: center; gap: 8px; position: relative; }
+.dm-fx--compact .dm-fx__row { flex: 1 1 auto; flex-wrap: nowrap; }
+.dm-fx--compact .dm-fx__apply, .dm-fx--compact .dm-fx__cancel, .dm-fx--compact .dm-fx__calculation,
+.dm-fx--compact .dm-fx__session { display: none !important; }
+/* E1 (Phase 8) : le menu « Insérer une fonction » reste visible sur la même ligne ; la syntaxe s'affiche dans l'aide (.dm-fx__tip). */
+.dm-fx--compact .dm-fx__help { flex: none; }
+.dm-fx--compact .dm-fx__help > span { display: none; }
+.dm-fx__help select { height: 28px; max-width: 190px; border: 1px solid var(--dm-color-border); border-radius: 5px; padding: 0 6px;
+  background: var(--dm-color-surface); color: var(--dm-color-text-primary); font: 12px var(--dm-font-family-ui); cursor: pointer; }
+.dm-fx--compact .dm-fx__message { flex: 0 1 auto; max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-fx--compact .dm-fx__message:not(.dm-fx__message--shown) { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); border: 0; }

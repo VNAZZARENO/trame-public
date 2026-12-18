@@ -1,0 +1,144 @@
+/* P10-26 : étape « Dates » des tableaux — styles du POC n°19 (docs/19 - TRAME_POC_Dates_Tableaux_PHASE_10_Multi_series.html), valeurs EFFECTIVES (feuille du POC après ses
+   surcharges de compactage). Thème sombre = palette exacte du POC ; thème clair = équivalents clairs (mêmes dimensions, mêmes espacements). */
+.dm-ds {
+  --ds-panel: #f6f7fb; --ds-card: #eef0f6; --ds-input: #fff; --ds-line: #cfd5e0; --ds-muted: #5b6678; --ds-text: #1d2433; --ds-purple: #6b4fd6; --ds-active: #e6defb; --ds-active-b: #8067b3; --ds-active-t: #3a2a73;
+  --ds-green: #12805c; --ds-orange: #b86e00; --ds-red: #c8324a; --ds-chart: var(--dm-color-surface, #fff); --ds-plot: var(--dm-color-surface, #fff); --ds-grid: var(--dm-color-border, #e4e7ec); --ds-switch-off: #a5afbd; --ds-switch-on: #6b4fd6;
+  --ds-warn-bg: #fff4dc; --ds-warn-b: #e2b758; --ds-warn-t: #7a5200; --ds-err-bg: #fde8ed; --ds-err-b: #e49aa8; --ds-err-t: #9c1f38; --ds-result: #eaedf4; --ds-bound: #f5f6fb; --ds-mode: #eef0f8;
+  color: var(--ds-text); font: 13px 'Segoe UI', Arial, sans-serif;
+}
+[data-theme="dark"] .dm-ds {
+  --ds-panel: #1e252e; --ds-card: #212936; --ds-input: #242c36; --ds-line: #394350; --ds-muted: #a4b1c2; --ds-text: #edf0f6; --ds-purple: #b49aff; --ds-active: #493c65; --ds-active-b: #8067b3; --ds-active-t: #e3d9ff;
+  --ds-green: #36cc96; --ds-orange: #f5a623; --ds-red: #ff7486; --ds-chart: var(--dm-color-surface, #1e252e); --ds-plot: var(--dm-color-surface, #1e252e); --ds-grid: var(--dm-color-border, #394350); --ds-switch-off: #495360; --ds-switch-on: #7755d4;
+  --ds-warn-bg: #3b3226; --ds-warn-b: #806027; --ds-warn-t: #f9d78b; --ds-err-bg: #392a35; --ds-err-b: #824452; --ds-err-t: #ff9eae; --ds-result: #252e37; --ds-bound: #202731; --ds-mode: #292637;
+}
+.dm-ds * { box-sizing: border-box; }
+.dm-ds.dm-tdp-foot { display: block; flex: none; border-top: 1px solid var(--ds-line); padding: 7px 14px; background: var(--ds-panel); }
+.dm-ds .hide { display: none !important; }
+.dm-ds .muted { color: var(--ds-muted); }
+.dm-ds .small { font-size: 11px; }
+.dm-ds button, .dm-ds input, .dm-ds select { font: inherit; color: inherit; }
+.dm-ds button { cursor: pointer; background: var(--ds-input); border: 1px solid var(--ds-line); border-radius: 5px; padding: 7px 10px; }
+.dm-ds button:hover:not(:disabled) { border-color: var(--ds-purple); }
+.dm-ds button:disabled { opacity: .45; cursor: not-allowed; }
+.dm-ds button:focus-visible, .dm-ds input:focus-visible, .dm-ds select:focus-visible, .dm-ds [tabindex]:focus-visible { outline: 2px solid var(--ds-purple); outline-offset: 2px; }
+.dm-ds .row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.dm-ds .modecard { margin: 0 0 14px; padding: 12px; border: 1px solid var(--ds-line); border-radius: 10px; background: var(--ds-card); }
+.dm-ds .mode.compact { margin: 0; padding: 0; border: 0; background: transparent; border-radius: 0; }
+.dm-ds .mode strong { font-size: 15px; }
+.dm-ds .subline { margin: 3px 0 0; font-size: 11px; color: var(--ds-muted); }
+.dm-ds .toggle { position: relative; border: 0; border-radius: 18px; width: 56px; height: 26px; background: var(--ds-switch-off); padding: 0; flex: none; }
+.dm-ds .toggle:after { content: ''; position: absolute; width: 18px; height: 18px; top: 4px; left: 4px; border-radius: 50%; background: #c5ceda; }
+.dm-ds .toggle[aria-checked=true] { background: var(--ds-switch-on); }
+.dm-ds .toggle[aria-checked=true]:after { left: 34px; background: #fff; }
+.dm-ds .toggle:before { content: 'OFF'; position: absolute; right: 6px; top: 7px; font-size: 9px; color: #fff; }
+.dm-ds .toggle[aria-checked=true]:before { content: 'ON'; left: 7px; right: auto; }
+.dm-ds .scopebar { display: flex; align-items: center; gap: 8px; margin: 11px 0 0; padding-top: 9px; border-top: 1px solid var(--ds-line); }
+.dm-ds .scopebar label { font-size: 11px; font-weight: 600; white-space: nowrap; }
+.dm-ds .scopebar select, .dm-ds .historyrow select { min-width: 0; background: var(--ds-input); border: 1px solid var(--ds-line); border-radius: 5px; padding: 6px 8px; outline-offset: 1px; font-size: 11px; }
+.dm-ds .scopebar select { flex: 1; }
+.dm-ds .scopebar [data-ds=inherit] { padding: 4px 8px; color: var(--ds-purple); font-size: 15px; line-height: 1.2; }
+.dm-ds .section { margin: 9px 0; }
+.dm-ds .section.slim { margin: 12px 0 0; }
+.dm-ds .label { font-size: 12px; font-weight: 600; display: block; margin: 0 0 5px; }
+.dm-ds .seg { display: flex; gap: 3px; background: var(--ds-input); border: 1px solid var(--ds-line); border-radius: 6px; padding: 3px; }
+.dm-ds .seg button { flex: 1; background: transparent; border: 1px solid transparent; padding: 8px 6px; font-size: 12px; }
+.dm-ds .seg button.active { background: var(--ds-active); border-color: var(--ds-active-b); color: var(--ds-active-t); font-weight: 600; }
+.dm-ds .hint { font-size: 11px; color: var(--ds-muted); line-height: 1.4; margin: 6px 0 0; }
+.dm-ds .quickhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+.dm-ds .quickhead .label { margin: 0; font-size: 12px; }
+.dm-ds .gear { padding: 4px 7px; min-width: 30px; line-height: 1; color: var(--ds-purple); background: transparent; font-size: 12px; }
+.dm-ds .presets { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.dm-ds .presets button { padding: 8px 3px; font-size: 10.5px; white-space: nowrap; }
+.dm-ds .presets button.active { background: var(--ds-active); border-color: var(--ds-purple); color: var(--ds-active-t); }
+.dm-ds .custombox, .dm-ds .advanced { background: var(--ds-bound); border: 1px solid var(--ds-line); border-radius: 6px; padding: 10px; margin-top: 10px; }
+.dm-ds .custombox h4, .dm-ds .advanced h4 { font-size: 12px; margin: 0 0 10px; }
+.dm-ds .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dm-ds .fields.single { grid-template-columns: 1fr; }
+.dm-ds .field label { font-size: 11px; color: var(--ds-muted); display: block; margin-bottom: 4px; }
+.dm-ds .field input, .dm-ds .field select { width: 100%; min-width: 0; background: var(--ds-input); border: 1px solid var(--ds-line); border-radius: 4px; padding: 6px 7px; font-size: 12px; }
+.dm-ds .offset { display: flex; gap: 4px; }
+.dm-ds .offset input { width: 64px; flex: none; }
+.dm-ds .offset select { flex: 1; }
+.dm-ds .advanced .field { margin-bottom: 9px; }
+.dm-ds .chartbox { position: relative; background: var(--ds-chart); border: 1px solid var(--ds-line); border-radius: 7px; padding: 8px 9px 6px; }
+.dm-ds .chartbox svg { display: block; width: 100%; height: 104px; overflow: visible; margin-top: 8px; touch-action: none; }
+.dm-ds .axis { position: relative; height: 16px; margin-top: 4px; }
+.dm-ds .axis span { position: absolute; top: 0; font-size: 11px; line-height: 16px; color: var(--ds-muted); white-space: nowrap; }
+.dm-ds .axis span.mid { transform: translateX(-50%); }
+.dm-ds .axis span.end { transform: translateX(-100%); }
+.dm-ds .chartempty { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); margin: 0; font: 12px/1.3 'Segoe UI', Arial, sans-serif; color: var(--ds-muted); white-space: nowrap; pointer-events: none; }
+.dm-ds .lotwarn { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 1px solid var(--dm-color-danger-border, var(--ds-err-b)); background: var(--dm-color-danger-bg, var(--ds-err-bg)); color: var(--dm-color-danger, var(--ds-err-t)); font-size: 12px; font-weight: 700; line-height: 16px; }
+.dm-ds-lot-tip { border-color: var(--dm-color-danger-border, var(--ds-err-b)); background: var(--dm-color-danger-bg, var(--ds-err-bg)); color: var(--dm-color-danger, var(--ds-err-t)); white-space: normal; }
+.dm-ds .chartbox .row strong { font-size: 12px; }
+.dm-ds .chartbox .row span { font-size: 10px; color: var(--ds-muted); }
+.dm-ds .chartbox svg { display: block; width: 100%; height: 104px; overflow: visible; margin-top: 8px; touch-action: none; }
+.dm-ds .chartbox .grip { cursor: ew-resize; }
+.dm-ds .axistext { fill: var(--ds-muted); font-size: 12px; }
+.dm-ds .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--ds-muted); margin: 8px 0 0; }
+.dm-ds .legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; }
+.dm-ds .charttools { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 4px; }
+.dm-ds .charttools button { font-size: 10px; padding: 4px 6px; background: transparent; }
+.dm-ds .coverage { font-size: 11px; color: var(--ds-muted); margin-top: 4px; line-height: 1.4; }
+.dm-ds .covline { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.dm-ds .covind { font-size: 11px; color: var(--ds-muted); margin-top: 4px; line-height: 1.4; white-space: nowrap; margin-left: auto; font-variant-numeric: tabular-nums; }
+.dm-ds .covind:empty { display: none; }
+.dm-ds .historyrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+.dm-ds .historyrow select { max-width: 49%; padding: 4px 6px; }
+.dm-ds .tooltipline { min-height: 15px; font-size: 10px; color: var(--ds-muted); }
+.dm-ds .tooltipline:empty { display: none; }
+.dm-ds .bounds { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.dm-ds .bounds.single { grid-template-columns: 1fr; }
+.dm-ds .boundcard { min-width: 0; border: 1px solid var(--ds-line); border-radius: 6px; padding: 6px 8px; background: var(--ds-bound); }
+.dm-ds .boundcard .cap { font-size: 11px; color: var(--ds-muted); }
+.dm-ds .boundcard b { display: block; font-size: 14px; margin: 3px 0; }
+.dm-ds .boundcard .data { font-size: 11px; line-height: 1.5; color: var(--ds-text); margin-top: 6px; }
+.dm-ds .boundcard .data strong { color: var(--ds-text); }
+.dm-ds .boundcard .val { font-size: 15px; font-weight: 600; margin-top: 3px; }
+.dm-ds .boundcard .gap { margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.25; color: var(--ds-red); }
+.dm-ds .warn { padding: 6px 8px; border: 1px solid var(--ds-warn-b); border-radius: 5px; background: var(--ds-warn-bg); color: var(--ds-warn-t); line-height: 1.45; font-size: 11px; margin-top: 5px; }
+.dm-ds .warn.error { border-color: var(--ds-err-b); background: var(--ds-err-bg); color: var(--ds-err-t); }
+.dm-ds .result { margin: 0 0 6px; padding: 7px 9px; background: var(--ds-result); border-radius: 6px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 8px; }
+.dm-ds .result .cap { font-weight: 600; font-size: 12px; }
+.dm-ds .result .number { grid-column: 2; grid-row: 1 / span 2; font-size: 13px; font-weight: 650; letter-spacing: 0; margin: 0; max-width: 180px; text-align: right; }
+.dm-ds .result .note { font-size: 10px; line-height: 1.25; color: var(--ds-muted); }
+.dm-ds .result.multi { display: block; padding: 7px 9px; }
+.dm-ds .resulthead { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+.dm-ds .resulthead span { font-size: 10px; color: var(--ds-muted); font-weight: 400; }
+.dm-ds .resultline { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 7px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--ds-line); border-radius: 0; background: transparent; padding: 5px 2px; font-size: 11px; }
+.dm-ds .resultline:hover:not(:disabled) { background: var(--ds-active); border-color: var(--ds-line); }
+.dm-ds .resultline .rname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dm-ds .resultline .rname b { color: var(--ds-muted); font-weight: 400; margin-right: 6px; }
+.dm-ds .resultline .rtype { color: var(--ds-muted); font-size: 10px; }
+.dm-ds .resultline .rvalue { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dm-ds .batchstatus { font-size: 11px; color: var(--ds-orange); margin: 0 0 6px; }
+.dm-ds .previewrow { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 600; border-top: 1px solid var(--ds-line); padding-top: 6px; }
+.dm-ds .actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dm-ds .actions-end { display: flex; align-items: center; gap: 8px; }
+.dm-ds .actions button { padding: 6px 10px; font-size: 12px; }
+.dm-ds .actions .lotwarn { padding: 0; width: 18px; height: 18px; }
+.dm-ds .primary { background: var(--ds-purple); color: #fff; font-weight: 650; border: 1px solid var(--ds-purple); }
+.dm-ds .primary:disabled { opacity: 1; background: var(--ds-line); color: var(--ds-muted); border-color: var(--ds-line); }
+.dm-ds .lotwarn { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 1px solid var(--dm-color-danger-border, var(--ds-err-b)); background: var(--dm-color-danger-bg, var(--ds-err-bg)); color: var(--dm-color-danger, var(--ds-err-t)); font-size: 12px; font-weight: 700; line-height: 16px; }
+@media (max-height: 950px) { .dm-ds .chartbox svg { height: 96px; } }
+@media (max-width: 1050px) { .dm-ds .presets { grid-template-columns: repeat(5, minmax(0, 1fr)); } .dm-ds .presets button.custom { grid-column: span 2; } }
+/* P10-25 : étape Dates des GRAPHIQUES (POC n°20) — mêmes styles que les tableaux, différences du POC seulement */
+.dm-ds .freqselect { display: block; width: 100%; margin-top: 5px; background: var(--ds-input); border: 1px solid var(--ds-line); border-radius: 5px; padding: 7px 9px; font-size: 12px; }
+.dm-ds--chart .scopebar select { font-size: 12px; }
+.dm-ds--chart .boundcard .val { font-size: 13px; }
+.dm-ds--chart .resultline .rvalue { color: var(--ds-green); }
+.dm-ds--chart [data-ds=chart] [data-handle=move] { touch-action: none; }
+.dm-ds .lotwarn.is-warn, .dm-ds .dm-ds-lot-tip.is-warn { border-color: var(--dm-color-warning-border, var(--ds-warn-b)); background: var(--dm-color-warning-bg, var(--ds-warn-bg)); color: var(--dm-color-warning, var(--ds-warn-t)); }
+.dm-partial-dialog { width: min(420px, calc(100vw - 32px)); }
+.dm-partial-dialog .dm-workspace-dialog__body { font-size: 13px; }
+.dm-partial-dialog .dm-workspace-dialog__body p { margin: 0 0 8px; }
+.dm-partial-facts { margin: 0 0 8px; display: grid; gap: 4px; }
+.dm-partial-facts div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; }
+.dm-partial-facts dt { margin: 0; color: var(--dm-color-text-secondary); font-weight: 500; }
+.dm-partial-facts dd { margin: 0; color: var(--dm-color-text-primary); font-variant-numeric: tabular-nums; text-align: right; }
+.dm-partial-list { margin: 0 0 8px; padding-left: 18px; }
+.dm-partial-list li { margin: 2px 0; }
+
+/* P12-23: single-date chart presentation, using the existing date controls. */
+.dm-ds--single .scopebar { margin-top: 0; padding-top: 0; border-top: 0; }
+.dm-ds--single .presets { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+.dm-ds--single .presets button { white-space: normal; min-width: 0; min-height: 32px; }

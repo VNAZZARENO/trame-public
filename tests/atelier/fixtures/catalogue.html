@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Catalogue — banc de test (données fictives)</title>
+<link rel="stylesheet" href="/static/css/main.css">
+<link rel="stylesheet" href="/static/css/trame.css">
+<link rel="stylesheet" href="/static/css/atelier/jetons.css">
+<link rel="stylesheet" href="/static/css/atelier/data-catalog.css">
+<style>html, body { height: 100%; margin: 0; } #racine { height: 100vh; }</style>
+</head>
+<body>
+<div id="racine"></div>
+<script src="/static/js/atelier/contrats.js"></script>
+<script src="/static/js/atelier/data-catalog.js"></script>
+<script src="/tests/atelier/fixtures/catalogue_synthetique.js"></script>
+<script>
+  // Banc de test : monte le catalogue sur les données fictives et trace les recherches exécutées.
+  window.__recherches = [];
+  window.__intentions = [];
+  document.addEventListener('dm:catalog:series-chosen', function (e) { window.__intentions.push(e.detail); });
+  window.monter = function (options) {
+    var o = options || {};
+    if (window.__instance) window.__instance.destroy();
+    window.__recherches = [];
+    var donnees = o.volume ? CATALOGUE_SYNTHETIQUE.volume(o.volume[0], o.volume[1], o.volume[2])
+      : { universes: CATALOGUE_SYNTHETIQUE.universes, series: CATALOGUE_SYNTHETIQUE.series };
+    if (o.sansUnite) {   // comme le DataLoader réel : unité et devise jamais renseignées
+      donnees.series = donnees.series.map(function (s) {
+        var c = JSON.parse(JSON.stringify(s)); c.metadata.unit = null; c.metadata.currency = null; return c;
+      });
+    }
+    var opts = { universes: donnees.universes, series: donnees.series, context: o.context || null,
+      onSearch: function (info) { window.__recherches.push(info); } };
+    Object.keys(o.extra || {}).forEach(function (k) { opts[k] = o.extra[k]; });
+    window.__instance = DeckMaker.catalog.mount(document.getElementById('racine'), opts);
+    return donnees.series.length;
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+﻿/* Oracles indépendants pour la projection des séries synthétiques. */
+const assert = require('node:assert/strict');
+global.window = global;
+for (const name of ['contrats', 'table-data', 'element-ops', 'synthetic-benchmarks']) require('../static/js/atelier/' + name);
+const { syntheticBenchmarks: B, utils: U, workspace } = DeckMaker;
+const model = { type: 'annual-target', id: 'm1', name: 'Objectif', rate: 4, method: 'linear' };
+const close = (actual, expected) => assert(Math.abs(actual - expected) < 1e-12, [actual, expected]);
+for (const [t, linear, compound] of [[0,0,0],[1,.04,.04],[2,.08,.0816],[3,.12,.124864]]) {
+  close(B.performance(model,t), linear);
+  close(B.performance({...model,method:'compound'},t),compound);
+}
+close(B.performance({...model,rate:10,method:'compound'},3),.331);
+close(B.performance({...model,rate:-2.5,method:'compound'},3),-.073140625);
+assert.equal(B.performance({...model,rate:0},42), 0);
+assert.throws(()=>B.performance({...model,rate:-100},1.00001), /hors domaine/);
+assert.throws(()=>B.performance({...model,rate:1e308,method:'compound'},2), /hors domaine/);
+assert(B.modelError({...model,method:'compound',rate:-100}));
+assert(B.modelError({...model,rate:Infinity}));
+assert.equal(B.years('2024-02-29','2025-02-28'),1);
+assert.equal(B.years('2024-02-29','2028-02-29'),4);
+assert.equal(B.years('2024-01-01','2024-07-02'),.5);
+close(B.years('2024-02-29','2025-03-01'),1+1/365);
+const element=U.createElement('chart');
+const add=workspace.ops07.addSeries;
+const config={...model,rule:{kind:'fixed',date:'2024-02-29',reference:'2026-02-28'},frequency:'monthly'};
+const only=B.configure(element,'s1',config,true,add,'2026-07-01');
+assert.equal(only.content.series[0].cachedPoints[0].y,0);
+close(only.content.series[0].cachedPoints.at(-1).y,.08);
+assert.equal(only.style.axisY.format.percentBasis,'fraction');
+const original=JSON.stringify(only);
+B.materialize(only,'2026-07-01');
+assert.equal(JSON.stringify(only),original);
+const second=B.configure(only,'s1',{...model,rate:10,rule:{kind:'offset',n:1,unit:'years'},frequency:'quarterly'},false,add,'2026-07-01');
+B.materialize(second,'2026-08-01');
+assert.equal(second.content.series[0].cachedPoints[0].x,'2025-08-01');
+close(second.content.series[0].cachedPoints.at(-1).y,.10);
+assert.equal(JSON.stringify(only),original);
+second.style.rebase=true;
+B.materialize(second);
+assert.equal(second.content.series[0].cachedPoints[0].y,100);
+close(second.content.series[0].cachedPoints.at(-1).y,110);
+const left=workspace.ops07.addSeries(element).replace;
+const dates=['2024-02-29','2024-04-15','2024-05-01','2024-10-19','2025-02-28'];
+left.content.series.forEach((s,i)=>s.cachedPoints=dates.filter((_,k)=>k!==(i?1:3)).map(x=>({x,y:42})));
+const raw=JSON.stringify(left.content.series);
+const multi=B.configure(left,'s1',config,false,add,'2026-07-01');
+assert.equal(JSON.stringify(multi.content.series.slice(0,2)),raw);
+assert.deepEqual(multi.content.series[2].cachedPoints.map(p=>p.x),[dates[0],dates[2],dates[4]]);
+assert.equal(multi.style.seriesStyles.s3.axis,'secondary');
+close(multi.content.series[2].cachedPoints.at(-1).y,.04);
+const quarterly=B.projectPoints(left,{...config,frequency:'quarterly'},'2026-07-01');
+for(const point of quarterly) assert.deepEqual(point,multi.content.series[2].cachedPoints.find(p=>p.x===point.x));
+console.log('P12-35 : formules, bornes, calendrier, fréquences, dates communes, base 100, réactualisation');
+

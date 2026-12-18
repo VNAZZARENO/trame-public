@@ -1,0 +1,149 @@
+{
+ "job_id": "6a4a752c9bc6",
+ "status": "done",
+ "created_at": 1796837421.442453,
+ "name": "Top 5 des positions par fonds",
+ "as_of": "2026-11-30",
+ "warnings": [],
+ "warning_blocks": [],
+ "provenance": [
+  {
+   "source": "positions",
+   "service": "PortfolioService (:5002)",
+   "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-11-30",
+   "requested_date": "2026-11-30",
+   "served_date": "2026-11-30",
+   "fetched_at": "2026-12-09T18:30:21",
+   "rows": 51,
+   "from_cache": false,
+   "warnings": [],
+   "scope": "",
+   "arrete": ""
+  }
+ ],
+ "columns": [
+  {
+   "name": "fonds",
+   "dtype": "str"
+  },
+  {
+   "name": "date",
+   "dtype": "str"
+  },
+  {
+   "name": "rang",
+   "dtype": "int"
+  },
+  {
+   "name": "isin",
+   "dtype": "str"
+  },
+  {
+   "name": "ticker",
+   "dtype": "str"
+  },
+  {
+   "name": "nom",
+   "dtype": "str"
+  },
+  {
+   "name": "asset_type",
+   "dtype": "str"
+  },
+  {
+   "name": "devise",
+   "dtype": "str"
+  },
+  {
+   "name": "pays",
+   "dtype": "str"
+  },
+  {
+   "name": "valeur_eur",
+   "dtype": "float"
+  },
+  {
+   "name": "poids",
+   "dtype": "float"
+  }
+ ],
+ "rows": [
+  [
+   "FUND_A",
+   "2026-11-30",
+   1,
+   "XX0000000204",
+   "DMO1 XX",
+   "Société fictive 06",
+   "Equity",
+   "EUR",
+   "DE",
+   997920.0,
+   7.450041
+  ],
+  [
+   "FUND_A",
+   "2026-11-30",
+   2,
+   "XX0000000207",
+   "DMO8 XX",
+   "Société fictive 42",
+   "Equity",
+   "EUR",
+   "FR",
+   558800.0,
+   4.17176
+  ],
+  [
+   "FUND_A",
+   "2026-11-30",
+   3,
+   "XX0000000203",
+   "DMO2 XX",
+   "Société fictive 10",
+   "Equity",
+   "EUR",
+   "NL",
+   443380.0,
+   3.310084
+  ],
+  [
+   "FUND_A",
+   "2026-11-30",
+   4,
+   "XX0000000208",
+   "DMO3 XX",
+   "Société fictive 41",
+   "Equity",
+   "EUR",
+   "DE",
+   443037.0,
+   3.307524
+  ],
+  [
+   "FUND_A",
+   "2026-11-30",
+   5,
+   "XX0000000209",
+   "DMO6 XX",
+   "Société fictive 20",
+   "Equity",
+   "EUR",
+   "DE",
+   359488.0,
+   2.683783
+  ]
+ ],
+ "n_rows": 5,
+ "error": null,
+ "elapsed_s": 0.13,
+ "rows_after": [
+  51,
+  51,
+  51,
+  5,
+  5,
+  5
+ ],
+ "branch_rows": {}
+}

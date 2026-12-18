@@ -1,0 +1,35 @@
+{
+  "categories": [
+    {"id":"actions","name":"Actions","description":"Indices, titres et secteurs","subs":[["europe","Europe"],["us","États-Unis"],["asie","Asie"],["indices","Indices boursiers"],["secteurs","Secteurs"]]},
+    {"id":"credit","name":"Obligations et crédit","description":"Crédit, convertibles et taux","subs":[["souv","Obligations souveraines"],["credit","Crédit"],["conv","Convertibles"],["taux","Taux"]]},
+    {"id":"macro","name":"Macroéconomie","description":"Indicateurs, inflation, change et matières premières","subs":[["inflation","Inflation"],["fx","Devises"],["commod","Matières premières"],["eco","Indicateurs économiques"]]},
+    {"id":"derives","name":"Produits dérivés","description":"Options, futures et swaps","subs":[["options","Options"],["futures","Futures"],["swaps","Swaps"]]},
+    {"id":"acme","name":"Acme AM","description":"Fonds, benchmarks et gestion","subs":[["fonds","Fonds"],["bench","Benchmarks"],["pos","Positions"],["gestion","Réunion de gestion"]]},
+    {"id":"recherche","name":"Recherche quantitative","description":"Univers de recherche et historiques longs","subs":[["univers","Univers de recherche"],["long","Historiques longs"]]},
+    {"id":"other","name":"Non classés","description":"Nouvelles données à classifier","subs":[["unknown","Univers non classés"]]}
+  ],
+  "universeRules": [
+    {"labels":["Actions détenues hors indice"],"paths":["acme/pos","actions/secteurs"]},
+    {"labels":["Benchmarks des fonds (ex benchmarks_bbg.xlsx)"],"paths":["acme/bench"]},
+    {"labels":["Convertibles détenues"],"paths":["credit/conv","acme/pos"]},
+    {"labels":["Crédit euro"],"paths":["credit/credit"]},
+    {"labels":["Global macro"],"paths":["macro/eco"]},
+    {"labels":["Global macro, historique long"],"paths":["recherche/long"]},
+    {"labels":["Hôtellerie France (INSEE, fréquentation mensuelle)"],"paths":["macro/eco"]},
+    {"labels":["Logiciel US"],"paths":["actions/us","actions/secteurs"]},
+    {"labels":["Japon (JPL Index)"],"paths":["actions/asie"]},
+    {"labels":["Macro (nowcasts d’inflation, marchés et consensus ECO)"],"paths":["macro/inflation","macro/eco"]},
+    {"labels":["Moniteur actions (Macro)"],"paths":["actions/secteurs","recherche/univers"]},
+    {"labels":["Nikkei 225"],"paths":["actions/asie","actions/indices"]},
+    {"labels":["Options Europe"],"paths":["derives/options"]},
+    {"labels":["FUND_C"],"paths":["acme/fonds"]},
+    {"labels":["Données Acme AM"],"paths":["acme/fonds","acme/pos"]},
+    {"labels":["Recherche quantitative"],"paths":["recherche/univers"]},
+    {"labels":["Réunion de gestion"],"paths":["acme/gestion"]},
+    {"labels":["S&P Listed Private Equity"],"paths":["actions/indices"]},
+    {"labels":["S&P 500"],"paths":["actions/us","actions/indices"]},
+    {"labels":["Euro Stoxx 50"],"paths":["actions/europe","actions/indices"]},
+    {"labels":["STOXX Europe 600"],"paths":["actions/europe","actions/indices"]}
+  ],
+  "seriesRules": []
+}

@@ -1,0 +1,496 @@
+@charset "UTF-8";
+/* =============================================================================
+   TRAME — jetons de l'atelier (repris du POC Deck Maker, 00_CONTRATS/DESIGN_TOKENS.css)
+   -----------------------------------------------------------------------------
+   Les noms --dm-* du POC sont conservés : les modules (Workspace, panneaux,
+   catalogue) les utilisent tels quels. Leurs valeurs pointent désormais sur la
+   charte Acme AM Tools de main.css (--indigo, --hausse, --or, --baisse, --papier,
+   --carte, --encre...) : l'atelier suit donc le thème clair et le thème sombre.
+
+   Exceptions volontaires, en valeurs fixes : la palette des graphiques, les
+   tableaux de slide et le fond de slide. Ils décrivent le contenu de la
+   présentation (une slide reste blanche en thème sombre, comme dans PowerPoint).
+
+   À charger APRÈS main.css. Ce fichier ne stylise aucun élément HTML global.
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------------------
+     1. COULEURS — dérivées de la charte (thème clair et sombre)
+     ------------------------------------------------------------------------ */
+
+  /* 1.1 Neutres : mélanges encre / carte, qui s'inversent avec le thème */
+  --dm-color-neutral-0:   var(--carte);
+  --dm-color-neutral-25:  color-mix(in srgb, var(--encre) 2%, var(--carte));
+  --dm-color-neutral-50:  color-mix(in srgb, var(--encre) 4%, var(--carte));
+  --dm-color-neutral-100: color-mix(in srgb, var(--encre) 7%, var(--carte));
+  --dm-color-neutral-200: color-mix(in srgb, var(--encre) 12%, var(--carte));
+  --dm-color-neutral-300: color-mix(in srgb, var(--encre) 20%, var(--carte));
+  --dm-color-neutral-400: var(--estompe);
+  --dm-color-neutral-500: var(--encre-3);
+  --dm-color-neutral-600: var(--encre-2);
+  --dm-color-neutral-700: var(--encre-2);
+  --dm-color-neutral-800: var(--encre);
+  --dm-color-neutral-900: var(--encre);
+
+  /* 1.2 Accent : l'indigo Acme AM */
+  --dm-color-brand-50:  color-mix(in srgb, var(--indigo) 7%, var(--carte));
+  --dm-color-brand-100: color-mix(in srgb, var(--indigo) 13%, var(--carte));
+  --dm-color-brand-200: color-mix(in srgb, var(--indigo) 25%, var(--carte));
+  --dm-color-brand-300: color-mix(in srgb, var(--indigo) 42%, var(--carte));
+  --dm-color-brand-400: var(--indigo-doux);
+  --dm-color-brand-500: var(--indigo);
+  --dm-color-brand-600: var(--indigo);
+  --dm-color-brand-700: var(--indigo-fort);
+  --dm-color-brand-800: var(--indigo-fort);
+  --dm-color-brand-900: color-mix(in srgb, var(--indigo-fort) 75%, #000);
+
+  /* 1.3 Repérage (indigo) et sélection active (or) — réservés à l'UI d'édition */
+  --dm-color-detection:        var(--indigo);
+  --dm-color-detection-strong: var(--indigo-fort);
+  --dm-color-detection-soft:   color-mix(in srgb, var(--indigo) 8%, var(--carte));
+  --dm-color-detection-hover:  color-mix(in srgb, var(--indigo) 55%, transparent);
+  --dm-color-selection:        var(--or);
+  --dm-color-selection-strong: color-mix(in srgb, var(--or) 78%, #000);
+  --dm-color-selection-soft:   color-mix(in srgb, var(--or) 12%, var(--carte));
+  --dm-color-fixed-frame:      #4FB3F0;   /* P12-33 : sélection d'un tableau en Cadre fixe (bleu clair, clair et sombre) */
+  --dm-color-fixed-frame-ink:  #0B2236;
+
+  /* 1.4 Statuts — toujours accompagnés d'un texte ou d'une icône */
+  --dm-color-success:        var(--hausse);
+  --dm-color-success-bg:     var(--success-bg);
+  --dm-color-success-border: color-mix(in srgb, var(--hausse) 35%, transparent);
+  --dm-color-warning:        color-mix(in srgb, var(--or) 80%, var(--encre));
+  --dm-color-warning-bg:     var(--warning-bg);
+  --dm-color-warning-border: color-mix(in srgb, var(--or) 40%, transparent);
+  --dm-color-danger:         var(--baisse);
+  --dm-color-danger-bg:      var(--danger-bg);
+  --dm-color-danger-border:  color-mix(in srgb, var(--baisse) 35%, transparent);
+  --dm-color-danger-hover:   color-mix(in srgb, var(--baisse) 80%, #000);
+  --dm-color-info:           var(--indigo);
+  --dm-color-info-bg:        var(--info-bg);
+  --dm-color-info-border:    color-mix(in srgb, var(--indigo) 30%, transparent);
+
+  /* 1.5 Fonctions non disponibles (l'export PowerPoint n'est pas encore branché) */
+  --dm-color-demo-text:          color-mix(in srgb, var(--or) 70%, var(--encre));
+  --dm-color-demo-bg:            var(--warning-bg);
+  --dm-color-demo-border:        var(--or);
+  --dm-color-unavailable-text:   var(--encre-2);
+  --dm-color-unavailable-bg:     var(--creux);
+  --dm-color-unavailable-border: var(--dm-color-neutral-300);
+
+  /* 1.6 Surfaces */
+  --dm-color-bg-app:          var(--papier);
+  --dm-color-surface:         var(--carte);
+  --dm-color-surface-sunken:  var(--creux);
+  --dm-color-surface-hover:   var(--dm-color-neutral-50);
+  --dm-color-surface-active:  var(--dm-color-brand-50);
+  --dm-color-surface-inverse: var(--encre);
+  --dm-color-canvas-backdrop: var(--creux);                 /* autour de la slide */
+  --dm-color-slide-bg:        #FFFFFF;                      /* fond par défaut d'une slide */
+  --dm-color-overlay:         rgba(23, 19, 31, 0.45);       /* fond de modale */
+
+  /* 1.7 Textes */
+  --dm-color-text-primary:   var(--encre);
+  --dm-color-text-secondary: var(--encre-2);
+  --dm-color-text-muted:     var(--encre-3);
+  --dm-color-text-disabled:  var(--estompe);
+  --dm-color-text-inverse:   var(--carte);
+  --dm-color-text-link:      var(--indigo);
+  --dm-color-text-on-brand:  #FFFFFF;
+
+  /* 1.8 Bordures */
+  --dm-color-border:        var(--dm-color-neutral-200);
+  --dm-color-border-strong: var(--dm-color-neutral-300);
+  --dm-color-border-focus:  var(--indigo);
+
+  /* 1.9 Actions */
+  --dm-color-action-primary:        var(--indigo);
+  --dm-color-action-primary-hover:  var(--indigo-fort);
+  --dm-color-action-primary-active: var(--indigo-fort);
+  --dm-focus-ring: 0 0 0 3px color-mix(in srgb, var(--indigo) 35%, transparent);
+
+  /* ---------------------------------------------------------------------------
+     2. PALETTE DES GRAPHIQUES — séries financières (cadrage § 14.2)
+     ---------------------------------------------------------------------------
+     5 couleurs catégorielles, ORDRE FIXE, jamais recyclées :
+     la série n reçoit --dm-chart-n. Au-delà de 5 séries : regrouper en
+     « Autres » (--dm-chart-other) ou scinder le graphique.
+     Validée par calcul (OKLab / simulation Machado 2009) sur fond blanc :
+     écart daltonisme entre voisines ≥ 9,1 (cible 8), vision normale ≥ 19,6
+     (seuil 15). Les 3 premières sont distinctes deux à deux.
+     Les couleurs 2, 3 et 4 ont un contraste < 3:1 sur blanc : une légende
+     (ou des étiquettes directes) est OBLIGATOIRE dès 2 séries.
+     Violet et orange exclus : réservés au repérage et à la sélection.
+     ------------------------------------------------------------------------ */
+  --dm-chart-1: #2A78D6;  /* bleu    */
+  --dm-chart-2: #1BAF7A;  /* aqua    */
+  --dm-chart-3: #EDA100;  /* jaune   */
+  --dm-chart-4: #E87BA4;  /* magenta */
+  --dm-chart-5: #008300;  /* vert    */
+  --dm-chart-other:    #98A2B3;  /* catégorie « Autres » */
+  --dm-chart-surface:  #FFFFFF;
+  --dm-chart-gridline: #E4E7EC;
+  --dm-chart-axis:     #98A2B3;
+  --dm-chart-text:     var(--dm-color-neutral-600);
+  --dm-chart-line-width: 2px;
+  --dm-chart-marker-size: 8px;
+  /* Tableaux de slide (valeurs par défaut des éléments de démonstration) */
+  --dm-table-header-bg:   #1D4274;
+  --dm-table-header-text: #FFFFFF;
+  --dm-table-zebra-bg:    #F5F7FA;
+  --dm-table-border:      #DFE4EA;
+
+  /* ---------------------------------------------------------------------------
+     3. TYPOGRAPHIE — polices de Acme AM Tools (chargées par base.html)
+     ------------------------------------------------------------------------ */
+  --dm-font-family-ui:    "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --dm-font-family-mono:  "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  /* Pile de repli pour le texte des slides ; la police réelle d'un élément est
+     portée par le modèle (element.style.fontFamily), pas par ce token. */
+  --dm-font-family-slide: Calibri, "Segoe UI", Arial, sans-serif;
+
+  --dm-font-size-2xs: 10px;
+  --dm-font-size-xs:  11px;
+  --dm-font-size-sm:  12px;
+  --dm-font-size-md:  13px;   /* taille de base de l'interface */
+  --dm-font-size-lg:  14px;
+  --dm-font-size-xl:  16px;
+  --dm-font-size-2xl: 18px;
+  --dm-font-size-3xl: 22px;
+  --dm-font-size-4xl: 28px;
+
+  --dm-font-weight-regular:  400;
+  --dm-font-weight-medium:   500;
+  --dm-font-weight-semibold: 600;
+  --dm-font-weight-bold:     700;
+
+  --dm-line-height-tight:   1.2;
+  --dm-line-height-normal:  1.45;
+  --dm-line-height-relaxed: 1.6;
+
+  --dm-letter-spacing-caps: 0.04em;  /* libellés en capitales */
+  --dm-font-numeric: tabular-nums;   /* colonnes de chiffres, axes */
+
+  /* ---------------------------------------------------------------------------
+     4. ESPACEMENTS — grille de 4 px (le suffixe = multiple de 4 px ;
+        05 = 2 px et 15 = 6 px sont les deux demi-pas)
+     ------------------------------------------------------------------------ */
+  --dm-space-0:  0;
+  --dm-space-05: 2px;
+  --dm-space-1:  4px;
+  --dm-space-15: 6px;
+  --dm-space-2:  8px;
+  --dm-space-3:  12px;
+  --dm-space-4:  16px;
+  --dm-space-5:  20px;
+  --dm-space-6:  24px;
+  --dm-space-8:  32px;
+  --dm-space-10: 40px;
+  --dm-space-12: 48px;
+  --dm-space-16: 64px;
+
+  /* ---------------------------------------------------------------------------
+     5. BORDURES, ARRONDIS, CONTOURS
+     ------------------------------------------------------------------------ */
+  --dm-border-width-thin:  1px;
+  --dm-border-width-thick: 2px;
+
+  --dm-radius-none: 0;
+  --dm-radius-xs:   2px;
+  --dm-radius-sm:   4px;
+  --dm-radius-md:   6px;
+  --dm-radius-lg:   8px;
+  --dm-radius-xl:   12px;
+  --dm-radius-pill: 999px;
+
+  /* Repérage (éléments détectés) : tirets violets — cf. schéma */
+  --dm-outline-detection-width:  1.5px;
+  --dm-outline-detection-style:  dashed;
+  --dm-outline-detection-offset: 3px;
+  /* Sélection active : trait orange plein, plus épais */
+  --dm-outline-selection-width:  2px;
+  --dm-outline-selection-style:  solid;
+  --dm-outline-selection-offset: 3px;
+  --dm-outline-selection-offset-frame: 6px;   /* TASK 25 : tableaux et graphiques, contour écarté de leurs propres traits */
+  /* Survol d'un élément sélectionnable */
+  --dm-outline-hover-width: 1px;
+
+  /* ---------------------------------------------------------------------------
+     6. OMBRES
+     ------------------------------------------------------------------------ */
+  --dm-shadow-none: none;
+  --dm-shadow-xs: var(--anneau);
+  --dm-shadow-sm: var(--anneau);
+  --dm-shadow-md: var(--shadow-md);
+  --dm-shadow-lg: var(--shadow-lg);
+  --dm-shadow-xl: var(--shadow-lg);
+  --dm-shadow-slide: 0 1px 3px rgba(23, 19, 31, 0.12), 0 8px 24px rgba(23, 19, 31, 0.10);
+
+  /* ---------------------------------------------------------------------------
+     7. DIMENSIONS DE RÉFÉRENCE
+     ------------------------------------------------------------------------ */
+  /* 7.1 Contrôles */
+  --dm-size-control-sm: 28px;
+  --dm-size-control-md: 32px;
+  --dm-size-control-lg: 40px;
+  --dm-size-icon-sm: 14px;
+  --dm-size-icon-md: 16px;
+  --dm-size-icon-lg: 20px;
+
+  /* 7.2 Structure commune */
+  --dm-layout-header-height:    48px;   /* en-tête de page */
+  --dm-layout-statusbar-height: 28px;   /* barre d'état (Workspace) */
+
+  /* 7.3 Accueil — barre latérale GAUCHE (valeurs de référence du lot A) */
+  --dm-layout-sidebar-width:           248px;
+  --dm-layout-sidebar-width-collapsed: 64px;
+  --dm-layout-sidebar-width-min:       200px;
+  --dm-layout-sidebar-width-max:       360px;
+
+  /* 7.4 Workspace (valeurs de référence du lot B) */
+  --dm-layout-ribbon-tabs-height: 36px;
+  --dm-layout-ribbon-height:      92px;   /* corps du ruban */
+  --dm-layout-thumbs-width:       208px;  /* colonne des miniatures */
+  --dm-layout-thumbs-width-min:   168px;
+  --dm-layout-thumbs-width-max:   280px;
+  --dm-layout-canvas-padding:     32px;   /* marge autour de la slide */
+
+  /* 7.5 Panneau droit (hôte = lot B ; contenu = lot C) */
+  --dm-layout-panel-width:     380px;
+  --dm-layout-panel-width-min: 340px;
+  --dm-layout-panel-width-max: 520px;
+
+  /* 7.6 Slide — proportions et référentiel logique (cf. UI_CONTRACTS § 5.4) */
+  --dm-slide-aspect-ratio: 16 / 9;
+  --dm-slide-ref-width-pt:  960;   /* nombre sans unité : 13,333 in × 72 */
+  --dm-slide-ref-height-pt: 540;   /* nombre sans unité :  7,5 in × 72 */
+
+  /* ---------------------------------------------------------------------------
+     8. POINTS DE RUPTURE
+     ---------------------------------------------------------------------------
+     Les variables CSS ne fonctionnent pas dans @media : écrire les valeurs en
+     dur dans les media queries, en reprenant celles-ci. Elles restent lisibles
+     en JS via getComputedStyle(document.documentElement).
+       Cibles validées : 1920×1080, 1440×900, 1366×768 (desktop-first).
+       Largeur minimale supportée : 1366 px — en dessous, pas de garantie.
+       Exemple : @media (max-width: 1439px) { ... }   → écrans 1366
+                 @media (max-width: 1919px) { ... }   → écrans 1440
+     ------------------------------------------------------------------------ */
+  --dm-bp-sm: 1366;
+  --dm-bp-md: 1440;
+  --dm-bp-lg: 1920;
+
+  /* ---------------------------------------------------------------------------
+     9. Z-INDEX — couches d'affichage (ne pas inventer d'autres valeurs)
+     ---------------------------------------------------------------------------
+     À l'intérieur d'une slide, l'ordre de superposition des éléments est donné
+     par l'ordre du tableau slide.elements (dernier = au-dessus) : le rendu
+     utilise des z-index locaux 1..n DANS le conteneur de la slide, qui crée
+     son propre contexte d'empilement (isolation: isolate).
+     ------------------------------------------------------------------------ */
+  --dm-z-base:          0;
+  --dm-z-canvas-overlay: 10;   /* contours, poignées, repères sur la slide */
+  --dm-z-sticky:        100;   /* en-têtes collants, ruban */
+  --dm-z-panel:         200;   /* panneaux latéraux superposés */
+  --dm-z-dropdown:      300;   /* listes déroulantes */
+  --dm-z-contextmenu:   400;   /* menu contextuel (clic droit) */
+  --dm-z-overlay:       500;   /* fond de modale */
+  --dm-z-modal:         510;   /* boîte de dialogue */
+  --dm-z-toast:         600;   /* notifications */
+  --dm-z-tooltip:       700;   /* infobulles */
+
+  /* ---------------------------------------------------------------------------
+     10. MOUVEMENT
+     ------------------------------------------------------------------------ */
+  --dm-duration-fast: 120ms;
+  --dm-duration-base: 180ms;
+  --dm-duration-slow: 260ms;
+  --dm-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --dm-easing-exit:     cubic-bezier(0.4, 0, 1, 1);
+  --dm-opacity-disabled: 0.45;
+}
+
+/* Thème sombre : l'indigo devient clair, le texte posé dessus doit foncer (comme .btn-primary). */
+[data-theme="dark"] {
+  --dm-color-text-on-brand: #17131f;
+  --dm-color-overlay: rgba(0, 0, 0, 0.6);
+  --dm-shadow-slide: 0 1px 3px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dm-duration-fast: 0.01ms;
+    --dm-duration-base: 0.01ms;
+    --dm-duration-slow: 0.01ms;
+  }
+}
+
+/* =============================================================================
+   11. COMPOSANTS DE BASE PARTAGÉS `.dm-ui-*` (optionnels)
+   -----------------------------------------------------------------------------
+   But : un rendu identique, sur les 3 pages, des boutons, champs et badges
+   (notamment le badge « DÉMO »). Chaque module peut les utiliser tels quels ou
+   les compléter avec SES propres classes préfixées ; il ne doit pas les
+   surcharger globalement.
+   ========================================================================== */
+
+/* Racine de page : à poser sur <body class="dm-ui-root"> (ou la racine du module) */
+.dm-ui-root {
+  margin: 0;
+  font-family: var(--dm-font-family-ui);
+  font-size: var(--dm-font-size-md);
+  line-height: var(--dm-line-height-normal);
+  color: var(--dm-color-text-primary);
+  background: var(--dm-color-bg-app);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.dm-ui-root,
+.dm-ui-root *,
+.dm-ui-root *::before,
+.dm-ui-root *::after {
+  box-sizing: border-box;
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.dm-ui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Boutons --------------------------------------------------------------- */
+.dm-ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dm-space-15);
+  height: var(--dm-size-control-md);
+  padding: 0 var(--dm-space-3);
+  border: var(--dm-border-width-thin) solid var(--dm-color-border-strong);
+  border-radius: var(--dm-radius-md);
+  background: var(--dm-color-surface);
+  color: var(--dm-color-text-primary);
+  font-family: inherit;
+  font-size: var(--dm-font-size-md);
+  font-weight: var(--dm-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dm-duration-fast) var(--dm-easing-standard),
+              border-color var(--dm-duration-fast) var(--dm-easing-standard),
+              box-shadow var(--dm-duration-fast) var(--dm-easing-standard);
+}
+.dm-ui-btn:hover { background: var(--dm-color-surface-hover); border-color: var(--dm-color-neutral-400); }
+.dm-ui-btn:focus-visible { outline: none; box-shadow: var(--dm-focus-ring); }
+.dm-ui-btn:disabled,
+.dm-ui-btn[aria-disabled="true"] {
+  opacity: var(--dm-opacity-disabled);
+  cursor: not-allowed;
+}
+.dm-ui-btn--primary {
+  background: var(--dm-color-action-primary);
+  border-color: var(--dm-color-action-primary);
+  color: var(--dm-color-text-on-brand);
+}
+.dm-ui-btn--primary:hover { background: var(--dm-color-action-primary-hover); border-color: var(--dm-color-action-primary-hover); }
+.dm-ui-btn--primary:active { background: var(--dm-color-action-primary-active); }
+.dm-ui-btn--ghost { background: transparent; border-color: transparent; }
+.dm-ui-btn--ghost:hover { background: var(--dm-color-surface-sunken); border-color: transparent; }
+.dm-ui-btn--danger {
+  background: var(--dm-color-danger);
+  border-color: var(--dm-color-danger);
+  color: var(--dm-color-text-inverse);
+}
+.dm-ui-btn--danger:hover { background: var(--dm-color-danger-hover); border-color: var(--dm-color-danger-hover); }
+.dm-ui-btn--sm { height: var(--dm-size-control-sm); padding: 0 var(--dm-space-2); font-size: var(--dm-font-size-sm); }
+.dm-ui-btn--lg { height: var(--dm-size-control-lg); padding: 0 var(--dm-space-4); font-size: var(--dm-font-size-lg); }
+.dm-ui-btn--icon { width: var(--dm-size-control-md); padding: 0; }
+.dm-ui-btn--icon.dm-ui-btn--sm { width: var(--dm-size-control-sm); }
+
+/* --- Champs de formulaire ------------------------------------------------- */
+.dm-ui-input,
+.dm-ui-select,
+.dm-ui-textarea {
+  width: 100%;
+  min-height: var(--dm-size-control-md);
+  padding: var(--dm-space-15) var(--dm-space-2);
+  border: var(--dm-border-width-thin) solid var(--dm-color-border-strong);
+  border-radius: var(--dm-radius-md);
+  background: var(--dm-color-surface);
+  color: var(--dm-color-text-primary);
+  font-family: inherit;
+  font-size: var(--dm-font-size-md);
+  line-height: var(--dm-line-height-tight);
+}
+.dm-ui-input::placeholder,
+.dm-ui-textarea::placeholder { color: var(--dm-color-text-muted); }
+.dm-ui-input:focus-visible,
+.dm-ui-select:focus-visible,
+.dm-ui-textarea:focus-visible {
+  outline: none;
+  border-color: var(--dm-color-border-focus);
+  box-shadow: var(--dm-focus-ring);
+}
+.dm-ui-input:disabled,
+.dm-ui-select:disabled,
+.dm-ui-textarea:disabled {
+  background: var(--dm-color-surface-sunken);
+  color: var(--dm-color-text-disabled);
+  cursor: not-allowed;
+}
+.dm-ui-input[aria-invalid="true"],
+.dm-ui-select[aria-invalid="true"],
+.dm-ui-textarea[aria-invalid="true"] { border-color: var(--dm-color-danger); }
+.dm-ui-field-error {
+  margin-top: var(--dm-space-1);
+  color: var(--dm-color-danger);
+  font-size: var(--dm-font-size-sm);
+}
+
+/* --- Badges et indicateurs d'état ----------------------------------------- */
+.dm-ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dm-space-1);
+  height: 20px;
+  padding: 0 var(--dm-space-2);
+  border: var(--dm-border-width-thin) solid var(--dm-color-border);
+  border-radius: var(--dm-radius-pill);
+  background: var(--dm-color-surface-sunken);
+  color: var(--dm-color-text-secondary);
+  font-size: var(--dm-font-size-xs);
+  font-weight: var(--dm-font-weight-semibold);
+  line-height: 1;
+  white-space: nowrap;
+}
+.dm-ui-badge--success { background: var(--dm-color-success-bg); border-color: var(--dm-color-success-border); color: var(--dm-color-success); }
+.dm-ui-badge--warning { background: var(--dm-color-warning-bg); border-color: var(--dm-color-warning-border); color: var(--dm-color-warning); }
+.dm-ui-badge--danger  { background: var(--dm-color-danger-bg);  border-color: var(--dm-color-danger-border);  color: var(--dm-color-danger); }
+.dm-ui-badge--info    { background: var(--dm-color-info-bg);    border-color: var(--dm-color-info-border);    color: var(--dm-color-info); }
+/* Badge d'une donnée ou d'une fonction provisoire */
+.dm-ui-badge--demo {
+  background: var(--dm-color-demo-bg);
+  border: var(--dm-border-width-thin) dashed var(--dm-color-demo-border);
+  color: var(--dm-color-demo-text);
+}
+/* Fonction visible mais pas encore branchée */
+.dm-ui-badge--unavailable {
+  background: var(--dm-color-unavailable-bg);
+  border-color: var(--dm-color-unavailable-border);
+  color: var(--dm-color-unavailable-text);
+}
+
+/* --- Barres de défilement internes (panneaux, listes) --------------------- */
+.dm-ui-scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dm-color-neutral-300) transparent;
+}

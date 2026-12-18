@@ -1,0 +1,1212 @@
+{
+ "description": "Contrat poc-2 v1.4 (T05.28) : base valide et cas refusés par le navigateur ET le serveur.",
+ "mode_d_emploi": "operations = [[\"set\", chemin, valeur] | [\"del\", chemin]], appliquées dans l'ordre sur une copie de base.",
+ "base": {
+  "schemaVersion": "poc-2",
+  "projectId": "prj-v14base",
+  "name": "Structure v1.4",
+  "isMock": true,
+  "sourceKind": "import",
+  "importedFileName": "structure.pptx",
+  "createdBy": null,
+  "createdAt": "2026-10-21T09:00:00Z",
+  "updatedAt": "2026-10-21T09:00:00Z",
+  "generatedAt": null,
+  "slideSize": {
+   "aspectRatio": "16:9",
+   "widthPt": 960,
+   "heightPt": 540
+  },
+  "layouts": [
+   {
+    "layoutId": "lay-titre",
+    "name": "Titre et contenu",
+    "origin": "pptx",
+    "background": "#FFFFFF",
+    "placeholders": [
+     {
+      "placeholderKey": "title-0",
+      "kind": "text",
+      "layout": {
+       "x": 0.05,
+       "y": 0.05,
+       "width": 0.9,
+       "height": 0.13,
+       "rotation": 0
+      },
+      "style": {
+       "fontFamily": "Calibri",
+       "fontSizePt": 32,
+       "bold": true,
+       "color": "#101828",
+       "align": "left",
+       "verticalAlign": "middle",
+       "background": null
+      },
+      "prompt": "Cliquez pour ajouter un titre"
+     },
+     {
+      "placeholderKey": "body-1",
+      "kind": "text",
+      "layout": {
+       "x": 0.05,
+       "y": 0.22,
+       "width": 0.9,
+       "height": 0.66,
+       "rotation": 0
+      },
+      "style": {
+       "fontSizePt": 18
+      },
+      "prompt": "Cliquez pour ajouter du texte"
+     },
+     {
+      "placeholderKey": "picture-2",
+      "kind": "object",
+      "layout": {
+       "x": 0.6,
+       "y": 0.22,
+       "width": 0.35,
+       "height": 0.5,
+       "rotation": 0
+      },
+      "style": {},
+      "prompt": ""
+     }
+    ],
+    "decor": [
+     {
+      "elementId": "el-decor-modele",
+      "kind": "shape",
+      "name": "Masque — bandeau",
+      "description": null,
+      "layout": {
+       "x": 0,
+       "y": 0.92,
+       "width": 1,
+       "height": 0.08,
+       "rotation": 0
+      },
+      "locked": true,
+      "detection": {
+       "detected": false,
+       "origin": "pptx-import"
+      },
+      "bindings": [],
+      "content": {
+       "shapeType": "rect"
+      },
+      "style": {
+       "fill": "#1D4274",
+       "stroke": null,
+       "strokeWidthPt": 0
+      },
+      "decor": true
+     }
+    ]
+   },
+   {
+    "layoutId": "lay-vierge",
+    "name": "Vierge",
+    "origin": "trame",
+    "background": null,
+    "placeholders": [],
+    "decor": []
+   }
+  ],
+  "sections": [
+   {
+    "sectionId": "sec-a",
+    "name": "Introduction",
+    "startSlideId": "sld-1"
+   },
+   {
+    "sectionId": "sec-b",
+    "name": "Marchés",
+    "startSlideId": "sld-3"
+   }
+  ],
+  "slides": [
+   {
+    "slideId": "sld-1",
+    "name": "Titre",
+    "background": "#FFFFFF",
+    "layoutId": "lay-titre",
+    "elements": [
+     {
+      "elementId": "el-1",
+      "kind": "shape",
+      "name": "Masque — bandeau",
+      "description": null,
+      "layout": {
+       "x": 0,
+       "y": 0.92,
+       "width": 1,
+       "height": 0.08,
+       "rotation": 0
+      },
+      "locked": true,
+      "detection": {
+       "detected": false,
+       "origin": "pptx-import"
+      },
+      "bindings": [],
+      "content": {
+       "shapeType": "rect"
+      },
+      "style": {
+       "fill": "#1D4274",
+       "stroke": null,
+       "strokeWidthPt": 0
+      },
+      "decor": true
+     },
+     {
+      "elementId": "el-2",
+      "kind": "text",
+      "name": "Numéro",
+      "description": null,
+      "layout": {
+       "x": 0.9,
+       "y": 0.94,
+       "width": 0.05,
+       "height": 0.04,
+       "rotation": 0
+      },
+      "locked": true,
+      "detection": {
+       "detected": false,
+       "origin": "pptx-import"
+      },
+      "bindings": [],
+      "content": {
+       "text": "1",
+       "paragraphs": [
+        {
+         "runs": [
+          {
+           "text": "1",
+           "style": {}
+          }
+         ],
+         "level": 0,
+         "list": null
+        }
+       ]
+      },
+      "style": {
+       "fontFamily": "Calibri",
+       "fontSizePt": 18,
+       "bold": false,
+       "italic": false,
+       "underline": false,
+       "color": "#101828",
+       "align": "left",
+       "verticalAlign": "top",
+       "background": null
+      },
+      "decor": true,
+      "slideNumber": true
+     },
+     {
+      "elementId": "el-3",
+      "kind": "text",
+      "name": "Titre",
+      "description": null,
+      "layout": {
+       "x": 0.05,
+       "y": 0.05,
+       "width": 0.9,
+       "height": 0.13,
+       "rotation": 0
+      },
+      "locked": false,
+      "detection": {
+       "detected": false,
+       "origin": "pptx-import"
+      },
+      "bindings": [],
+      "content": {
+       "text": "Synthèse",
+       "paragraphs": [
+        {
+         "runs": [
+          {
+           "text": "Synthèse",
+           "style": {}
+          }
+         ],
+         "level": 0,
+         "list": null
+        }
+       ]
+      },
+      "style": {
+       "fontFamily": "Calibri",
+       "fontSizePt": 18,
+       "bold": false,
+       "italic": false,
+       "underline": false,
+       "color": "#101828",
+       "align": "left",
+       "verticalAlign": "top",
+       "background": null
+      },
+      "placeholderKey": "title-0"
+     }
+    ]
+   },
+   {
+    "slideId": "sld-2",
+    "name": "Masquée",
+    "background": "#FFFFFF",
+    "layoutId": "lay-titre",
+    "hidden": true,
+    "elements": [
+     {
+      "elementId": "el-4",
+      "kind": "text",
+      "name": "Corps",
+      "description": null,
+      "layout": {
+       "x": 0.1,
+       "y": 0.3,
+       "width": 0.5,
+       "height": 0.5,
+       "rotation": 0
+      },
+      "locked": false,
+      "detection": {
+       "detected": false,
+       "origin": "pptx-import"
+      },
+      "bindings": [],
+      "content": {
+       "text": "Texte déplacé",
+       "paragraphs": [
+        {
+         "runs": [
+          {
+           "text": "Texte déplacé",
+           "style": {}
+          }
+         ],
+         "level": 0,
+         "list": null
+        }
+       ]
+      },
+      "style": {
+       "fontFamily": "Calibri",
+       "fontSizePt": 18,
+       "bold": false,
+       "italic": false,
+       "underline": false,
+       "color": "#101828",
+       "align": "left",
+       "verticalAlign": "top",
+       "background": null
+      },
+      "placeholderKey": "body-1"
+     },
+     {
+      "elementId": "el-5",
+      "kind": "image",
+      "name": "Image",
+      "description": null,
+      "layout": {
+       "x": 0.6,
+       "y": 0.22,
+       "width": 0.35,
+       "height": 0.5,
+       "rotation": 0
+      },
+      "locked": false,
+      "detection": {
+       "detected": false,
+       "origin": "pptx-import"
+      },
+      "bindings": [],
+      "content": {
+       "src": "api/images/0123456789abcdef01234567.png",
+       "alt": "",
+       "fileName": null
+      },
+      "style": {
+       "objectFit": "contain"
+      },
+      "placeholderKey": "picture-2"
+     }
+    ]
+   },
+   {
+    "slideId": "sld-3",
+    "name": "Ancienne slide",
+    "background": "#FFFFFF",
+    "elements": [
+     {
+      "elementId": "el-6",
+      "kind": "text",
+      "name": "Libre",
+      "description": null,
+      "layout": {
+       "x": 0.1,
+       "y": 0.1,
+       "width": 0.5,
+       "height": 0.2,
+       "rotation": 0
+      },
+      "locked": false,
+      "detection": {
+       "detected": false,
+       "origin": "pptx-import"
+      },
+      "bindings": [],
+      "content": {
+       "text": "Sans disposition",
+       "paragraphs": [
+        {
+         "runs": [
+          {
+           "text": "Sans disposition",
+           "style": {}
+          }
+         ],
+         "level": 0,
+         "list": null
+        }
+       ]
+      },
+      "style": {
+       "fontFamily": "Calibri",
+       "fontSizePt": 18,
+       "bold": false,
+       "italic": false,
+       "underline": false,
+       "color": "#101828",
+       "align": "left",
+       "verticalAlign": "top",
+       "background": null
+      }
+     }
+    ]
+   },
+   {
+    "slideId": "sld-4",
+    "name": null,
+    "background": null,
+    "layoutId": "lay-vierge",
+    "hidden": false,
+    "elements": []
+   }
+  ]
+ },
+ "cas": [
+  {
+   "nom": "sections n'est pas un tableau",
+   "regle": "S1",
+   "fragment": "sections doit être un tableau",
+   "operations": [
+    [
+     "set",
+     [
+      "sections"
+     ],
+     {
+      "a": 1
+     }
+    ]
+   ]
+  },
+  {
+   "nom": "sectionId dupliqué",
+   "regle": "S2",
+   "fragment": "sectionId dupliqué",
+   "operations": [
+    [
+     "set",
+     [
+      "sections",
+      1,
+      "sectionId"
+     ],
+     "sec-a"
+    ]
+   ]
+  },
+  {
+   "nom": "sectionId manquant",
+   "regle": "S2",
+   "fragment": "sectionId manquant",
+   "operations": [
+    [
+     "del",
+     [
+      "sections",
+      1,
+      "sectionId"
+     ]
+    ]
+   ]
+  },
+  {
+   "nom": "nom de section vide",
+   "regle": "S3",
+   "fragment": "nom de 1 à 120 caractères",
+   "operations": [
+    [
+     "set",
+     [
+      "sections",
+      0,
+      "name"
+     ],
+     ""
+    ]
+   ]
+  },
+  {
+   "nom": "nom de section avec espace final",
+   "regle": "S3",
+   "fragment": "nom de 1 à 120 caractères",
+   "operations": [
+    [
+     "set",
+     [
+      "sections",
+      0,
+      "name"
+     ],
+     "Intro "
+    ]
+   ]
+  },
+  {
+   "nom": "nom de section de 121 caractères",
+   "regle": "S3",
+   "fragment": "nom de 1 à 120 caractères",
+   "operations": [
+    [
+     "set",
+     [
+      "sections",
+      0,
+      "name"
+     ],
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ]
+   ]
+  },
+  {
+   "nom": "nom de section avec tabulation",
+   "regle": "S3",
+   "fragment": "nom de 1 à 120 caractères",
+   "operations": [
+    [
+     "set",
+     [
+      "sections",
+      0,
+      "name"
+     ],
+     "A\tB"
+    ]
+   ]
+  },
+  {
+   "nom": "slide de départ inconnue",
+   "regle": "S4",
+   "fragment": "slide de départ inconnue",
+   "operations": [
+    [
+     "set",
+     [
+      "sections",
+      1,
+      "startSlideId"
+     ],
+     "sld-x"
+    ]
+   ]
+  },
+  {
+   "nom": "slide de départ partagée",
+   "regle": "S4",
+   "fragment": "slide de départ déjà utilisée",
+   "operations": [
+    [
+     "set",
+     [
+      "sections",
+      1,
+      "startSlideId"
+     ],
+     "sld-1"
+    ]
+   ]
+  },
+  {
+   "nom": "sections dans le désordre",
+   "regle": "S5",
+   "fragment": "ordre différent de celui des slides",
+   "operations": [
+    [
+     "set",
+     [
+      "sections"
+     ],
+     [
+      {
+       "sectionId": "sec-b",
+       "name": "B",
+       "startSlideId": "sld-3"
+      },
+      {
+       "sectionId": "sec-a",
+       "name": "A",
+       "startSlideId": "sld-1"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "nom": "première section après la slide 1",
+   "regle": "S6",
+   "fragment": "la première section doit commencer à la première slide",
+   "operations": [
+    [
+     "set",
+     [
+      "sections"
+     ],
+     [
+      {
+       "sectionId": "sec-b",
+       "name": "B",
+       "startSlideId": "sld-3"
+      }
+     ]
+    ]
+   ]
+  },
+  {
+   "nom": "clé inconnue dans une section",
+   "regle": "S7",
+   "fragment": "clé inconnue « collapsed »",
+   "operations": [
+    [
+     "set",
+     [
+      "sections",
+      0,
+      "collapsed"
+     ],
+     true
+    ]
+   ]
+  },
+  {
+   "nom": "hidden n'est pas un booléen",
+   "regle": "H1",
+   "fragment": "hidden doit être un booléen",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      1,
+      "hidden"
+     ],
+     "oui"
+    ]
+   ]
+  },
+  {
+   "nom": "layouts n'est pas un tableau",
+   "regle": "L1",
+   "fragment": "layouts doit être un tableau",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts"
+     ],
+     {}
+    ]
+   ]
+  },
+  {
+   "nom": "layoutId dupliqué",
+   "regle": "L1",
+   "fragment": "layoutId dupliqué",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      1,
+      "layoutId"
+     ],
+     "lay-titre"
+    ]
+   ]
+  },
+  {
+   "nom": "layoutId manquant",
+   "regle": "L1",
+   "fragment": "layoutId manquant",
+   "operations": [
+    [
+     "del",
+     [
+      "layouts",
+      1,
+      "layoutId"
+     ]
+    ]
+   ]
+  },
+  {
+   "nom": "nom de disposition vide",
+   "regle": "L1",
+   "fragment": "nom de 1 à 120 caractères",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "name"
+     ],
+     ""
+    ]
+   ]
+  },
+  {
+   "nom": "origine inconnue",
+   "regle": "L1",
+   "fragment": "origin pptx ou trame",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "origin"
+     ],
+     "word"
+    ]
+   ]
+  },
+  {
+   "nom": "fond de disposition invalide",
+   "regle": "L1",
+   "fragment": "background #RRGGBB ou null",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "background"
+     ],
+     "red"
+    ]
+   ]
+  },
+  {
+   "nom": "clé inconnue dans une disposition",
+   "regle": "L1",
+   "fragment": "clé inconnue « theme »",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "theme"
+     ],
+     "x"
+    ]
+   ]
+  },
+  {
+   "nom": "placeholderKey mal formée",
+   "regle": "L2",
+   "fragment": "placeholderKey invalide",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      1,
+      "placeholderKey"
+     ],
+     "Body 1"
+    ]
+   ]
+  },
+  {
+   "nom": "index d'emplacement au-delà de 32 bits",
+   "regle": "L2",
+   "fragment": "placeholderKey invalide",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      1,
+      "placeholderKey"
+     ],
+     "body-42949672950"
+    ]
+   ]
+  },
+  {
+   "nom": "placeholderKey dupliquée",
+   "regle": "L2",
+   "fragment": "placeholderKey dupliquée",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      1,
+      "placeholderKey"
+     ],
+     "title-0"
+    ]
+   ]
+  },
+  {
+   "nom": "kind d'emplacement inconnu",
+   "regle": "L2",
+   "fragment": "kind text ou object",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      1,
+      "kind"
+     ],
+     "chart"
+    ]
+   ]
+  },
+  {
+   "nom": "cadre d'emplacement hors slide",
+   "regle": "L2",
+   "fragment": "layout incomplet ou hors de la slide",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      1,
+      "layout",
+      "x"
+     ],
+     1.5
+    ]
+   ]
+  },
+  {
+   "nom": "clé de style inconnue",
+   "regle": "L2",
+   "fragment": "clé de style inconnue « shadow »",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      0,
+      "style",
+      "shadow"
+     ],
+     true
+    ]
+   ]
+  },
+  {
+   "nom": "style d'emplacement qui n'est pas un objet",
+   "regle": "L2",
+   "fragment": "style doit être un objet",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      2,
+      "style"
+     ],
+     "gras"
+    ]
+   ]
+  },
+  {
+   "nom": "couleur d'emplacement invalide",
+   "regle": "L2",
+   "fragment": "color #RRGGBB",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      0,
+      "style",
+      "color"
+     ],
+     "bleu"
+    ]
+   ]
+  },
+  {
+   "nom": "taille de police d'emplacement nulle",
+   "regle": "L2",
+   "fragment": "fontSizePt de 1 à 4 000",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      0,
+      "style",
+      "fontSizePt"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "consigne avec retour chariot",
+   "regle": "L2",
+   "fragment": "prompt de 0 à 500 caractères",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      0,
+      "prompt"
+     ],
+     "a\rb"
+    ]
+   ]
+  },
+  {
+   "nom": "consigne absente",
+   "regle": "L2",
+   "fragment": "prompt de 0 à 500 caractères",
+   "operations": [
+    [
+     "del",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      0,
+      "prompt"
+     ]
+    ]
+   ]
+  },
+  {
+   "nom": "clé inconnue dans un emplacement",
+   "regle": "L2",
+   "fragment": "clé inconnue « idx »",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "placeholders",
+      0,
+      "idx"
+     ],
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "decor n'est pas un tableau",
+   "regle": "L2",
+   "fragment": "decor doit être un tableau",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "decor"
+     ],
+     null
+    ]
+   ]
+  },
+  {
+   "nom": "élément du décor sans decor: true",
+   "regle": "L2",
+   "fragment": "un élément du décor porte decor: true",
+   "operations": [
+    [
+     "del",
+     [
+      "layouts",
+      0,
+      "decor",
+      0,
+      "decor"
+     ]
+    ]
+   ]
+  },
+  {
+   "nom": "élément du décor avec placeholderKey",
+   "regle": "L2",
+   "fragment": "un élément du décor n'a pas de placeholderKey",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "decor",
+      0,
+      "placeholderKey"
+     ],
+     "title-0"
+    ]
+   ]
+  },
+  {
+   "nom": "identifiant du décor déjà pris par une slide",
+   "regle": "L2",
+   "fragment": "dupliqué",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "decor",
+      0,
+      "elementId"
+     ],
+     "el-1"
+    ]
+   ]
+  },
+  {
+   "nom": "élément du décor invalide",
+   "regle": "L2",
+   "fragment": "couleur",
+   "operations": [
+    [
+     "set",
+     [
+      "layouts",
+      0,
+      "decor",
+      0,
+      "style",
+      "fill"
+     ],
+     "url(x)"
+    ]
+   ]
+  },
+  {
+   "nom": "layoutId de slide inconnu",
+   "regle": "L3",
+   "fragment": "layoutId inconnu",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      3,
+      "layoutId"
+     ],
+     "lay-absente"
+    ]
+   ]
+  },
+  {
+   "nom": "placeholderKey sur une slide sans disposition",
+   "regle": "L4",
+   "fragment": "placeholderKey sans disposition",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      2,
+      "elements",
+      0,
+      "placeholderKey"
+     ],
+     "title-0"
+    ]
+   ]
+  },
+  {
+   "nom": "placeholderKey inconnue de la disposition",
+   "regle": "L4",
+   "fragment": "placeholderKey inconnue de la disposition",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      0,
+      "elements",
+      2,
+      "placeholderKey"
+     ],
+     "footer-9"
+    ]
+   ]
+  },
+  {
+   "nom": "emplacement de texte occupé par une image",
+   "regle": "L4",
+   "fragment": "attend une zone de texte",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      1,
+      "elements",
+      1,
+      "placeholderKey"
+     ],
+     "body-1"
+    ],
+    [
+     "del",
+     [
+      "slides",
+      1,
+      "elements",
+      0,
+      "placeholderKey"
+     ]
+    ]
+   ]
+  },
+  {
+   "nom": "placeholderKey utilisée deux fois sur une slide",
+   "regle": "L4",
+   "fragment": "déjà utilisée sur la slide",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      1,
+      "elements",
+      0,
+      "placeholderKey"
+     ],
+     "picture-2"
+    ]
+   ]
+  },
+  {
+   "nom": "élément de décor sur un emplacement",
+   "regle": "L4",
+   "fragment": "un élément du décor n'a pas de placeholderKey",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      0,
+      "elements",
+      0,
+      "placeholderKey"
+     ],
+     "body-1"
+    ]
+   ]
+  },
+  {
+   "nom": "decor n'est pas un booléen",
+   "regle": "E1",
+   "fragment": "decor doit être un booléen",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      0,
+      "elements",
+      0,
+      "decor"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "slideNumber n'est pas un booléen",
+   "regle": "E1",
+   "fragment": "slideNumber doit être un booléen",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      0,
+      "elements",
+      1,
+      "slideNumber"
+     ],
+     "oui"
+    ]
+   ]
+  },
+  {
+   "nom": "slideNumber sur une forme",
+   "regle": "E1",
+   "fragment": "slideNumber réservé aux zones de texte",
+   "operations": [
+    [
+     "set",
+     [
+      "slides",
+      0,
+      "elements",
+      0,
+      "slideNumber"
+     ],
+     true
+    ]
+   ]
+  }
+ ]
+}

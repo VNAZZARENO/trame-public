@@ -1,0 +1,49 @@
+/* =============================================================================
+   DECK MAKER — TABLEAUX ET GRAPHIQUES AVANCÉS (TASK 07, Agent 2)
+   Rendu : table-render.js, chart-render.js ; contrôles : customize-panel.js, chart-data-editor.js.
+   Jetons : jetons.css.
+   ========================================================================== */
+
+/* --- Graphiques ------------------------------------------------------------- */
+.dm-workspace-chart__axis-title { fill: var(--dm-chart-text); font-weight: 600; }
+.dm-workspace-chart__datalabel { font-variant-numeric: tabular-nums; }
+
+/* --- Tableaux ---------------------------------------------------------------- */
+/* cellule d'origine d'une fusion : le texte peut occuper plusieurs lignes */
+.dm-workspace-table td.dm-workspace-table__merged { white-space: pre-wrap; overflow-wrap: anywhere; }   /* P7-20 : même renvoi que toute cellule */
+/* TASK 10 : texte plus haut que le cadre même sans marges (table-render.js) — signalé au bas du cadre, jamais masqué en silence */
+.dm-workspace-table-host--overflow::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--dm-color-danger) 0 6px, transparent 6px 10px);
+}
+
+/* --- Éditeur des données d'un camembert / d'un nuage (chart-data-editor.js) -------- */
+.dm-cde-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.dm-cde-table th { text-align: left; font-weight: 600; padding: 4px 6px; border-bottom: 1px solid var(--dm-color-border); }
+.dm-cde-table td { padding: 3px 6px; border-bottom: 1px solid var(--dm-color-neutral-100); vertical-align: middle; }
+.dm-cde-table input[type="text"], .dm-cde-table input[type="number"] { width: 100%; box-sizing: border-box; }
+.dm-cde-table tr.dm-cde-row--linked td { background: var(--dm-color-neutral-50); color: var(--dm-color-text-secondary); }
+.dm-cde-lock { font-size: 11px; color: var(--dm-color-text-secondary); white-space: nowrap; }
+.dm-cde-lock__icon { width: 12px; height: 12px; margin-right: 4px; vertical-align: -2px; }
+.dm-cde-body { max-height: 52vh; overflow: auto; }
+.dm-cde-msg { margin: 6px 0 0; font-size: 12px; color: var(--dm-color-danger); min-height: 1em; }
+.dm-cde-msg--info { color: var(--dm-color-text-secondary); }   /* T05.27 : série ajoutée ou retirée (en attente) */
+.dm-cde-note { margin: 0 0 8px; font-size: 12px; color: var(--dm-color-text-secondary); }
+
+/* TASK 14 : galerie des graphiques (aperçus du moteur réel, variantes prises en charge seulement) */
+.dm-workspace-gallery { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; }
+.dm-workspace-gallery .dm-workspace-dialog__title { padding: var(--dm-space-4) var(--dm-space-5) 0; }
+.dm-workspace-gallery__hint { margin: var(--dm-space-2) var(--dm-space-5) 0; font-size: var(--dm-font-size-sm); color: var(--dm-color-text-secondary); }
+.dm-workspace-gallery__family { padding: var(--dm-space-3) var(--dm-space-5) 0; }
+.dm-workspace-gallery__name { margin: 0 0 var(--dm-space-2); font-size: var(--dm-font-size-sm); font-weight: var(--dm-font-weight-semibold); color: var(--dm-color-text-primary); }
+.dm-workspace-gallery__row { display: flex; flex-wrap: wrap; gap: var(--dm-space-2); }
+.dm-workspace-gallery__tile { display: flex; flex-direction: column; align-items: center; gap: var(--dm-space-1); width: 150px; padding: var(--dm-space-2);
+  border: var(--dm-border-width-thin) solid var(--dm-color-border); border-radius: var(--dm-radius-md); background: var(--dm-color-surface); cursor: pointer;
+  color: var(--dm-color-text-primary); font: inherit; }
+.dm-workspace-gallery__tile:hover:not(:disabled) { border-color: var(--dm-color-brand-500); }
+.dm-workspace-gallery__tile:focus-visible { outline: none; box-shadow: var(--dm-focus-ring); }
+.dm-workspace-gallery__tile[aria-pressed="true"] { border-color: var(--dm-color-brand-500); background: var(--dm-color-brand-50); box-shadow: inset 0 0 0 1px var(--dm-color-brand-500); }
+.dm-workspace-gallery__tile:disabled { opacity: 0.45; cursor: not-allowed; }
+.dm-workspace-gallery__preview { width: 132px; height: 76px; pointer-events: none; }
+.dm-workspace-gallery__preview svg { width: 100%; height: 100%; display: block; }
+.dm-workspace-gallery__label { font-size: var(--dm-font-size-xs); text-align: center; }

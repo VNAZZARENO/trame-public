@@ -1,0 +1,295 @@
+{
+ "job_id": "e2893a98b497",
+ "name": "Poids du top 10 par mois",
+ "as_of": "2026-11-30",
+ "status": "done",
+ "chart": {
+  "format": 1,
+  "type": "line",
+  "title": "",
+  "notes": [],
+  "stats": [
+   {
+    "series": "FUND_A",
+    "kind": "linear",
+    "per": "jour",
+    "slope": 0.002643329816878098,
+    "intercept": 28.703375794922998,
+    "r2": 0.029503214055261462,
+    "n": 13
+   }
+  ],
+  "options": {
+   "area": false,
+   "base100": false,
+   "trend": {
+    "kind": "linear",
+    "window": 3
+   }
+  },
+  "x": {
+   "col": "arrete",
+   "kind": "date",
+   "bucket": null,
+   "unit": null
+  },
+  "categories": [
+   "2025-11-30",
+   "2025-12-31",
+   "2026-01-31",
+   "2026-02-28",
+   "2026-03-31",
+   "2026-04-30",
+   "2026-05-31",
+   "2026-06-30",
+   "2026-07-31",
+   "2026-08-31",
+   "2026-09-30",
+   "2026-10-31",
+   "2026-11-30"
+  ],
+  "series": [
+   {
+    "name": "FUND_A",
+    "role": "measure",
+    "unit": "percent-points",
+    "values": [
+     29.283348,
+     30.142768999999998,
+     31.279646,
+     26.450066,
+     30.195873,
+     28.012777,
+     26.689106000000002,
+     28.140171,
+     28.379346,
+     28.33319,
+     31.310062000000002,
+     28.6619,
+     32.530323
+    ]
+   },
+   {
+    "name": "FUND_A · tendance",
+    "role": "trend",
+    "unit": "percent-points",
+    "of": "FUND_A",
+    "values": [
+     28.703375794922998,
+     28.78531901924622,
+     28.86726224356944,
+     28.941275478442027,
+     29.02321870276525,
+     29.10251859727159,
+     29.184461821594812,
+     29.263761716101154,
+     29.345704940424376,
+     29.4276481647476,
+     29.50694805925394,
+     29.588891283577162,
+     29.668191178083504
+    ]
+   }
+  ],
+  "unit": "percent-points",
+  "y": {
+   "label": "poids du top 10 (%)",
+   "unit": "percent-points"
+  }
+ },
+ "n_rows": 13,
+ "warnings": [],
+ "provenance": [
+  {
+   "query": "Concentration mensuelle des fonds",
+   "items": [
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2025-11-28",
+     "requested_date": "2025-11-30",
+     "served_date": "2025-11-28",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 44,
+     "from_cache": true,
+     "warnings": [
+      "demandé 2025-11-30, servi 2025-11-28"
+     ],
+     "scope": "",
+     "arrete": "2025-11-30"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2025-12-31",
+     "requested_date": "2025-12-31",
+     "served_date": "2025-12-31",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 43,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": "2025-12-31"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-01-30",
+     "requested_date": "2026-01-31",
+     "served_date": "2026-01-30",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 42,
+     "from_cache": true,
+     "warnings": [
+      "demandé 2026-01-31, servi 2026-01-30"
+     ],
+     "scope": "",
+     "arrete": "2026-01-31"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-02-27",
+     "requested_date": "2026-02-28",
+     "served_date": "2026-02-27",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 50,
+     "from_cache": true,
+     "warnings": [
+      "demandé 2026-02-28, servi 2026-02-27"
+     ],
+     "scope": "",
+     "arrete": "2026-02-28"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-03-31",
+     "requested_date": "2026-03-31",
+     "served_date": "2026-03-31",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 48,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": "2026-03-31"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-04-30",
+     "requested_date": "2026-04-30",
+     "served_date": "2026-04-30",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 52,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": "2026-04-30"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-05-29",
+     "requested_date": "2026-05-31",
+     "served_date": "2026-05-29",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 55,
+     "from_cache": true,
+     "warnings": [
+      "demandé 2026-05-31, servi 2026-05-29"
+     ],
+     "scope": "",
+     "arrete": "2026-05-31"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-06-30",
+     "requested_date": "2026-06-30",
+     "served_date": "2026-06-30",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 53,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": "2026-06-30"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-07-31",
+     "requested_date": "2026-07-31",
+     "served_date": "2026-07-31",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 54,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": "2026-07-31"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-08-31",
+     "requested_date": "2026-08-31",
+     "served_date": "2026-08-31",
+     "fetched_at": "2026-12-10T11:19:25",
+     "rows": 55,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": "2026-08-31"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-09-30",
+     "requested_date": "2026-09-30",
+     "served_date": "2026-09-30",
+     "fetched_at": "2026-12-10T11:19:26",
+     "rows": 53,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": "2026-09-30"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-10-30",
+     "requested_date": "2026-10-31",
+     "served_date": "2026-10-30",
+     "fetched_at": "2026-12-10T11:19:26",
+     "rows": 56,
+     "from_cache": true,
+     "warnings": [
+      "demandé 2026-10-31, servi 2026-10-30"
+     ],
+     "scope": "",
+     "arrete": "2026-10-31"
+    },
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-11-30",
+     "requested_date": "2026-11-30",
+     "served_date": "2026-11-30",
+     "fetched_at": "2026-12-10T11:19:26",
+     "rows": 51,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": "2026-11-30"
+    }
+   ]
+  }
+ ],
+ "queries": [
+  {
+   "id": "646aea41f1",
+   "name": "Concentration mensuelle des fonds",
+   "n_rows": 13
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "job_id": "56507db100cd",
+ "name": "Exposition par devise (test)",
+ "as_of": "2026-11-30",
+ "status": "done",
+ "chart": {
+  "format": 1,
+  "type": "bar",
+  "title": "",
+  "notes": [],
+  "stats": [],
+  "options": {
+   "stack": "none",
+   "horizontal": false,
+   "sort": "value_desc",
+   "top": 20,
+   "others": true
+  },
+  "x": {
+   "col": "devise",
+   "kind": "category",
+   "bucket": null,
+   "unit": null
+  },
+  "categories": [
+   "EUR",
+   "SEK",
+   "DKK",
+   "GBP",
+   "CHF",
+   "NOK"
+  ],
+  "series": [
+   {
+    "name": "poids (%)",
+    "role": "measure",
+    "unit": "percent-points",
+    "values": [
+     71.603918,
+     8.509896000000001,
+     8.102355,
+     5.760626,
+     3.449556,
+     1.089581
+    ]
+   }
+  ],
+  "unit": "percent-points",
+  "y": {
+   "label": "poids (%)",
+   "unit": "percent-points"
+  }
+ },
+ "n_rows": 6,
+ "warnings": [],
+ "provenance": [
+  {
+   "query": "Exposition par devise (test)",
+   "items": [
+    {
+     "source": "positions",
+     "service": "PortfolioService (:5002)",
+     "url": "http://localhost:5002/api/fund/FUND_A/holdings?date=2026-11-30",
+     "requested_date": "2026-11-30",
+     "served_date": "2026-11-30",
+     "fetched_at": "2026-12-10T11:19:26",
+     "rows": 51,
+     "from_cache": true,
+     "warnings": [],
+     "scope": "",
+     "arrete": ""
+    }
+   ]
+  }
+ ],
+ "queries": [
+  {
+   "id": "9358050fc6",
+   "name": "Exposition par devise (test)",
+   "n_rows": 6
+  }
+ ]
+}
